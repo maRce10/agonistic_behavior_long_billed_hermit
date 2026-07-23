@@ -1,0 +1,1044 @@
+ Capture ID , Bander , Status (cap/recap) , Day , Time ,Bandingsite, Bird ID , Band , Body molt , Wing molt , Parasites ,Corrugation length, Corrugations % , DFA score , Predicted sex (DFA) , 1st color  , 2nd color , 3rd color , Color code , Weight , Exposed culmen , Total culmen , Bill base width , Bill base height , Tarsus 1 , Tarsus 2 , Tarsus 3 , Mean tarsus length , Unflattened wing length , Flattened wing length , Central rectriz , External rectriz , # initial pic (cam 1) , # final pic (cam 1) , Feathers , Wing profile , Bill profile , Bill shape , Mandible color value , Comments 
+128,MAS,RC,6-Jul-11,13:13,CCE,23, A49287 ,,,,,4,0.41, m , P , W , O , PWO ,5.81,37.95,37.97,4.91,3.32,5.8,,,5.8,59,59,66,24,,, taken ,,,,,
+130,MAS,RC,7-Jul-11,15:38,CCE,23, A49287 ,,,,,0,,, P , W , O , PWO ,,,,,,,,,,,,,,,,, N , N , N ,," BANDED DAY BEFORE, LEG NOT SWOLLEN "
+136,MAS,RC,8-Jul-11,9:20,CCE,23, A49287 ,,,,,0,,, P , W , O , PWO ,,,,,,,,,,,,,,,,,,,,,
+137,MAS,RC,11-Jul-11,9:30,CCE,23, A49287 ,,,,,0,,, P , W , O , PWO ,,,,,,,,,,,,,,,,,,,,,
+142,MAS,RC,14-Jul-11,8:25,CCE,23, A49287 ,,,,,0,,, P , W , O , PWO ,,,,,,,,,,,,,,,,,,,,,
+127,MAS,NC,6-Jul-11,13:13,CCE,63, A49387 ,,,,,7,4.28, m , B , G , P , BGP ,6.6,38.94,39.96,4.95,3.48,5.8,,,5.8,62,63,,,,, taken ,,,,," LOST TAIL FEATHERS DURING PROCESSING, MOLTING PRIMARIES 1,2,3 "
+131,MAS,RC,8-Jul-11,8:50,CCE,63, A49387 ,,,,,0,,, B , G , P , BGP ,,,,,,,,,,,,,,,,, N , N , N ,," BANDED 2 DAYS AGO, LEG NOT SWOLLEN "
+129,MAS,NC,6-Jul-11,15:38,CCE,64, A49389 ,,,,,0,2.88, m , Y , P ,W, YPW ,6.68,36.73,38.71,5.28,3.45,5.25,,,5.25,61,62,65,26,,, taken ,,,,,
+148,MAS,RC,15-Jul-11,10:20,CCE,64, A49389 ,,,,,0,,, Y , P ,W, YPW ,,,,,,,,,,,,,,,,,,,,,
+132,MAS,NC,8-Jul-11,9:20,CCE,65, A49386 ,,,,,0,0.48, m , O , B , W , OBW ,6.65,38.48,39.47,4.9,3.28,5.93,,,5.93,56,56,65,28,,, taken ,,,,," MOLTING PRIMARIES 8 AND 9 AND RETRICIES 3 AND 4 SYMMETRICAL MOLT, BOTH "
+208,MAS,RC,10-Mar-12,7:30,CCE,65, A49386 ,,,,,0,1.78, m , B , P , G , BPG ,6.02,37.88,38.16,,3.51,,,,,61,61,65,27.5,30,45,,,,,14, Blood sample was taken 
+133,MAS,NC,8-Jul-11,9:20,CCE,66, A49388 ,,,,,4,1.49, m , G , P , O , GPO ,5.93,37.56,38.48,4.3,3.49,5.86,,,5.86,60,61,66,27,,, taken ,,,,,
+140,MAS,RC,12-Jul-11,8:30,CCE,66, A49388 ,,,,,0,,, G , P , O , GPO ,,,,,,,,,,,,,,,, taken ,,,,, BILL AND WING PROFILE PICTURES WERE TAKEN 
+134,MAS,NC,8-Jul-11,9:20,CCE,67, A49385 ,,,,,5,0.48, m , B , Y , O , BYO ,5.83,38.02,39.15,4.77,3.12,5.78,,,5.78,58,59,,,,, taken ,,,,, TAIL FEATHERS ARE GROWING 
+135,MAS,NC,8-Jul-11,9:20,CCE,68, A49390 ,,,,,20,0.74, m , O , G , O , OGO ,6.19,36.11,37.29,4.28,3.61,5.64,,,5.64,60,60,67,25,,, taken ,,,,,
+138,MAS,NC,11-Jul-11,8:12,CCE,69, A49391 ,,,,,0,3.37, m , B , O , Y , BOY ,6.35,37.28,39.58,4.58,3.48,5.82,,,5.82,63,63.5,66,27,,, taken ,,,,," MOLTING BODY FEATHERS (5%)SYMMETRICAL MOLT IN WINGS, MOLTING PRIMARY 6 AND LESSER COVERTS "
+139,MAS,NC,11-Jul-11,8:12,CCE,70, A49392 ,,,,,40,0.75, m , O , G , B , OGB ,5.7,36.78,38.19,4.45,3.22,5.91,,,5.91,60,61,,26,,, taken ,,,,,
+202,MAS,RC,28-Feb-12,10:00,CCE,70, A49392 ,,,,,0,1.28, m , B , P , Y , BPY ,5.66,36.94,37.77,4.28,3.51,5.82,,,5.82,61,62,,,28,37, taken ,,,,11, Blood sample was taken. No tail feathers (rectrices). 
+393,MAS,RC,26-Feb-13,8:40,CCE,70,A49392,0,0,1,,0,2.01,m,Y,B, Y ,YBY,5.78,37.52,38.37,4.15,3.06,5.45,,,5.45,62,62.5,69.5,27,8,17,,,,,11,"band deformed but not remove, lost four external and 2 central rectrices"
+400,AVQ,RC,5-Mar-13,8:00,CCE,70,A49392,0,0,2,,0,-25.21,,Y,B, Y ,YBY,,,,,,,,,,61,61.5,,,,,,,,,,Does not have rectrices
+617,AVQ,RC,13-Aug-13,9:10,CCE,70,XV,0,0,2,0,0,,,,,,,5.65,,,,,,,,,,,,,43,49,,,yes,yes,,cambio de anillo el A49392 por el XV por estar arrugado y mal cerrado
+834,AVQ,RC,9-Jul-14,10:00,CCE,70,XV,1,0,0,7.2,10,1.385178247,m,R,P,Y,RPY,5.52,37.8,38.94,,,5.31,5.33,5.41,5.35,61.9,62,,28,,,,,yes,yes,12,retained corrugations
+843,MAS,RC,28-Jul-14,8:00,CCE,70,XV,,,,,,,,R,P,Y,RPY,,,,,,,,,,,,,,,,,,,,,we just glue tag
+141,MAS,NC,14-Jul-11,8:15,CCE,71, A49393 ,,,,,7,0.42, m , B , Y , G , BYG ,5.83,35.57,37.32,4.62,3.53,5.68,,,5.68,60,61,65,25,,, taken ,,,,," CP IS 4 MOLTING PRIMARIES 1-4, 10% OF BODY MOLT CENTRAL RETRICIES PRETTY TATTERED "
+154,MAS,RC,19-Jul-11,7:44,CCE,71, A49393 ,,,,,0,,, B , Y , G , BYG ,,,,,,,,,,,,,,,,,,,,,
+143,MAS,NC,14-Jul-11,8:30,CCE,72, A49394 ,,,,,0,1.55, m , Y , O ,W, YOW ,6.02,37.38,37.98,4.22,3.71,5.44,,,5.44,60,61,65,26.5,,, taken ,,,,,
+152,MAS,RC,17-Jul-11,8:10,CCE,72, A49394 ,,,,,0,,, Y , O ,W, YOW ,,,,,,,,,,,,,,,,,,,,,
+200,MAS,RC,28-Feb-12,9:00,CCE,72, A49394 ,,,,,0,2.33, m , G , P , O , GPO ,6.21,36.66,37.45,3.98,2.96,5.65,,,5.65,62,62.5,64.5,24.5,1,12, taken ,,,,13, Blood sample was taken 
+144,MAS,NC,14-Jul-11,8:25,CCE,73, A49397 ,,,,,6,2.94, m , B , P , O , BPO ,6.31,37.05,37.99,4.54,3.4,5.36,,,5.36,62,63,,27,,, taken ,,,,, LOST CENTRAL RETRICIES DURING HANDLING 
+145,MAS,NC,14-Jul-11,8:30,CCE,74, A49395 ,,,,,7,4.86, m , B , W , P , BWP ,6.1,39.73,40.41,3.99,3.67,5.38,,,5.38,64,65,68,28,,, taken ,,,,, MOLTING PRIMARIES 1-6 
+146,MAS,NC,14-Jul-11,8:30,CCE,75, A49398 ,,,,,40,1.97, m , W ,B, P , WBP ,6.07,36.96,38.19,4.34,3.52,5.26,,,5.26,61,62,68,27,,, taken ,,,,,
+147,MAS,NC,14-Jul-11,8:30,CCE,76, A49396 ,,,,,7,0.78, m , B , P , G , BPG ,5.54,36.85,37.87,4.26,3.31,5.26,,,5.26,61,61.5,63.5,27.5,,, taken ,,,,,
+149,MAS,NC,15-Jul-11,7:50,CCE,77, A49399 ,,,,,25,2.09, m , G , W , G , GWG ,5.68,37.5,38.11,4.65,3.13,6.85,,,6.85,63,63,64,26,,, taken ,,,,,
+150,MAS,NC,15-Jul-11,8:40,CCE,78, A49400 ,,,,,80,0.85, m , G , Y , O , GYO ,5.9,36.26,37.33,3.84,3.23,5.63,,,5.63,60,61,62,26,,, taken ,,,,,
+151,MAS,NC,16-Jul-11,7:30,CCE,79, A49289 ,,,,,50,-2.23, f ,,,,,5.05,34.91,35.93,4.07,3.41,5.38,,,5.38,58.5,59,63.5,25,,, taken ,,,,," Very calm, no flag, bill tip rounded (not pointy) "
+153,MAS,NC,19-Jul-11,9:30,CCE,80, A49214 ,,,,,30,3.02, m , Y , O , P , YOP ,6.65,37.71,38.48,4.72,3.55,5.67,,,5.67,61,61.5,67.5,24,,, taken ,,,,, CORRUGATIONS SEEM TO REACH ~90 TO TIP BUT NOT STRONGLY CORRUGATED 
+196,MAS,NC,21-Feb-12,8:30,CCE,96, A56886 ,,,,,0,3.59, m , G , Y ,W, GYW ,6.39,38.77,39.67,4.44,2.95,5.82,,,5.82,62,62.5,65.5,27,1,17,,,,,11," Blood sample was taken, missing right leg then probably territorial form last year "
+197,MAS,NC,21-Feb-12,8:30,CCE,97, A56885 ,,,,,0,0.86, m , B , G , B , BGB ,6.57,36.15,36.63,4.44,2.89,5.66,,,5.66,58,59,66,25,18,30,,,,,13," Blood sample was taken, missing right leg then probably territorial form last year? This needs t be confirm "
+398,MAS,RC,1-Mar-13,9:30,CCE,97,CR2326,1,0,0,,7,1.95,m,Y,W, G ,YWG,6.57,36.24,37.4,4.17,3.37,5.6,,,5.6,60.5,61,63,29,1,6,,,,,13,Old band changed (A56885). New is CR2326. No blood taken
+198,MAS,NC,21-Feb-12,10:00,CCE,98, A56883 ,,,,,0,2.9, m , O , B , P , OBP ,6.26,38.89,39.59,4.21,3.08,5.72,,,5.72,61,61.5,69.5,27,31,47,,,,,13, Blood sample was taken 
+199,MAS,NC,21-Feb-12,10:00,CCE,99, A56882 ,,,,,0,0.75, m , O , W , P , OWP ,6.13,36.93,37.73,4.14,3.14,6.15,,,6.15,59,59.5,65,27,48,66,,,,,12, Blood sample was taken 
+201,MAS,NC,28-Feb-12,9:30,CCE,100, A56884 ,,,,,0,2.24, m , B , O , Y , BOY ,6.2,38.23,38.72,4.01,3.04,5.41,,,5.41,61,61,66,26,13,27,,,,,12, Blood sample was taken 
+203,MAS,NC,28-Feb-12,10:30,CCE,101, A56900 ,,,,,0,0.53, m , B , W , O , BWO ,6.03,37.4,37.7,2.98,3.85,6.1,,,6.1,59,59,65,23,38,48, taken ,,,,9, Blood sample was taken 
+204,MAS,NC,1-Mar-12,7:45,CCE,102, A56898 ,,,,,0,1.18, m , O , B , G , OBG ,6.08,36.34,36.52,4.05,2.99,6.12,,,6.12,60.5,61,62,24.5,51,62, taken ,,,,13, Blood sample was taken 
+205,MAS,RC,8-Mar-12,8:00,CCE,102, A56881 ,,,,,0,1.39, m , G , B , W , GBW ,5.93,36.76,37.26,,,,,,,61.5,61.5,,,2,2,,,,,, This individual lost its flag (previously OBG). It was given a new flag (GBW). A new band (A56881) was also placed on the left leg in addition to the old band (A56898) that remains on the right leg. 
+620,AVQ,RC,14-Aug-13,10:30,CCE,102,XVII,4,"S,A",2,0,0,,,,,,,7.13,37.41,38.38,4.16,3.38,5.85,5.88,5.22,5.65,60.5,61,63,25,,,yes,yes,yes,yes,foto,"simetrica P6-3, asimetrica derecha T1 y 8. Cambio de anillo A56898 por XVII por estar arrugado y mal cerrado"
+841,MAS,RC,27-Jul-14,10:15,CCE,102,CR5747,0,0,3,0,0,0.85850465,m,W,R,B,WRB,6.41,36.73,37.71,,,5.53,5.35,5.55,5.48,59,59.5,65,,,,yes,,yes,yes,13,"old band was on left leg, no external rectriz"
+206,MAS,NC,8-Mar-12,8:30,CCE,103, A56897 ,,,,,8,2.91, m , G , W , G , GWG ,6.45,38.2,39.3,3.9,3.28,5.84,,,5.84,61,61.5,69,27,3,15,,,,,12, Blood sample was taken 
+207,MAS,NC,8-Mar-12,9:15,CCE,104, A56896 ,,,,,3,1.36, m , B , W , B , BWB ,6.12,36.58,37.71,4.1,3.18,5.98,,,5.98,60.5,61,65,25,16,29,,,,,10, Blood sample was taken 
+209,MAS,NC,12-Mar-12,10:00,CCE,105, A56895 ,,,,,0,1.46, m , B , Y , G , BYG ,6.41,36.9,,,3.24,,,,,59,60,64,23.5,46,64,,,,,8, Blood sample was taken 
+210,MAS,NC,13-Mar-12,8:45,CCE,106, A56894 ,,,,,0,2.09, m , G , B , P , GBP ,6.14,37.53,37.96,4.05,3.16,5.33,,,5.33,61,61.5,66.5,26,65,79,,,,,13, Blood sample was taken 
+211,MAS,NC,20-Mar-12,10:00,CCE,107, A56892 ,,,,,0,0.54, m , B , G ,W, BGW ,5.53,36.37,37.32,4.13,3.08,5.44,,,5.44,61,61.5,61,27,80,93,,,,,14, Blood sample was taken 
+236,MAS,NC,21-Apr-12,8:00,CCE,132, CR2658 ,,,,,50,,,,,,,6.4,,,,,,,,,63,63.5,65,28.5,2,9,,,,,," 10 on mandible color, blood taken "
+388,MAS,RC,25-Feb-13,6:50,CCE,132,CR2658,0,0,1,,0,1.95,m,G,W, R ,GWR,6.09,38.56,39,4.04,3.19,5.46,,,5.46,60,60.5,66,,12,27,,,,,11,Se cayo la rectriz derecha nose midio
+822,MAS,RC,3-Jul-14,9:00,CCE,132,CR2658,0,0,0,0,0,,,Y,B,W,YBW,6.35,39.34,40.83,,,5.46,5.38,5.55,5.46,61,61.5,65,27,,,,,yes,yes,14,"Uplift power, Pollen sample"
+237,MAS,NC,21-Apr-12,8:45,CCE,133, CR2680 ,,,,,90,1.69, m ,,,,,5.98,37.83,38.43,4.15,2.94,5.66,,,5.66,60.5,61,64.5,27,10,26,,,,,," 10 on mandible color, blood taken "
+238,MAS,NC,21-Apr-12,8:45,CCE,134, CR2698 ,,,,,90,3.06, m ,,,,,6.7,37.04,38.11,4.01,3.17,5.8,,,5.8,61.5,62,71,29,27,40,,,,,," 10 on mandible color, blood taken "
+239,MAS,NC,21-Apr-12,8:45,CCE,135, CR2608 ,,,,,75,1.26, m ,,,,,6.27,36.98,,3.9,3.24,5.3,,,5.3,59.5,60,67,24,41,51,,,,,," 11 on mandible color, blood taken "
+240,MAS,NC,21-Apr-12,9:30,CCE,136, CR2638 ,,,,,40,1.75, m ,,,,,6.14,36.21,,,,,,,,61.5,62,63.5,26,52,64,,,,,," 11 on mandible color, blood taken "
+241,MAS,NC,21-Apr-12,9:30,CCE,137, CR2648 ,,,,,90,2.1, m ,,,,,6.46,36.97,38.23,3.82,3.14,6.2,,,6.2,61,61,66,27,65,78,,,,,," 10 on mandible color, blood taken "
+242,MAS,NC,22-Apr-12,9:30,CCE,138, CR2667 ,,,,,80,2.12, m ,,,,,6.05,37.36,37.55,3.89,3.07,5.5,,,5.5,61.5,62,65,27,,,,,,,, no pictures were taken 
+244,MAS,NC,23-Apr-12,10:30,CCE,140, CR2678 ,,,,,0,1.35, m ,,,,,5.86,36.93,37.74,4.25,3.19,5.81,,,5.81,61,61.5,66,26.5,,,,,,,,
+387,MAS,NC,25-Feb-13,6:00,CCE,192,CR2366,1,0,1,,0,2.73,m,P,Y, P ,PYP,5.98,38.87,39.13,4.38,3.13,4.91,,,4.91,62,62.5,66.5,,5,11,,,,,12,falta menique y una de dedo gordo izq y una dedo gordo der. Rectriz der quebrada e izq mudando
+392,MAS,RC,26-Feb-13,8:40,CCE,192,CR2366,,,,,0,,,P,Y, P ,PYP,,,,,,,,,,,,,,,,,,,,,tags intact
+401,AVQ,RC,5-Mar-13,8:00,CCE,192,CR2366,2,0,,5.83,0,,,P,Y, P ,PYP,5.61,39.2,40.77,4.05,2.7,4.93,,,4.93,59,60,,,,,,,,,11,molting r5 symetric
+612,AVQ,RC,11-Aug-13,9:50,CCE,192,CR2366,4,"S P1,7",1,0,0,,,,,,,6.14,,,,,,,,,,,68,25,,,,,,,,
+389,MAS,NC,25-Feb-13,8:44,CCE,193,CR2639,0,0,0,,0,1.92,m,G,B,G,GBG,6.05,38.08,38.99,4.14,3.09,5.64,,,5.64,61,61,67,27,28,36,,,,,13,
+390,MAS,NC,25-Feb-13,8:44,CCE,194,,,,,,0,,,,,,,,36.96,37.96,4.06,2.88,5.31,,,5.31,,,,,37,46,,,,,,"dead in net, seemed to be attacked in the net (blood in head), not banded "
+391,MAS,NC,26-Feb-13,8:53,CCE,195,CR2346,1,0,0,,0,0.97,m,Y, P ,W,YPW,6.08,37.61,37.73,4.41,3.15,5.5,,,5.5,59,59.5,65,25,1,7,,,,,12,amdible color pic no taken
+394,MAS,NC,26-Feb-13,9:20,CCE,196,CR2377,0,0,0,,0,1.1,m, R ,B,W,RBW,5.91,37.37,38.28,4.14,2.95,4.91,,,4.91,60,60.5,64,25,18,23,,,,,11,"6.2 band di not fit, polen on bill"
+395,MAS,NC,26-Feb-13,9:20,CCE,197,CR2348,1,0,2,,0,1.35,m,G, R , P ,GRP,6.29,35.93,37.19,3.98,3.1,4.9,,,4.9,60.5,61,62,25.5,24,33,,,,,11,
+605,AVQ,RC,9-Aug-13,9:00,CCE,197,CR2348,3,S P10-9,0,0,0,,,,,,,6.59,,,,,,,,,,,,,80,86,,,,,,"SIMETRICAL TAIL izq R1,2,3,4;    der R1 almost finish, R2,3,4.      "
+608,AVQ,RC,11-Aug-13,8:00,CCE,197,CR2348,3,SP 9 R1-3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+396,MAS,NC,26-Feb-13,11:15,CCE,198,CR2659,1,0,0,,0,1.3,m, R , P , R ,RPR,6.26,35.93,37.38,3.99,2.97,6.01,,,6.01,61,61,63.5,26,34,41,,,,,11,band a little loose. Left external rectriz was measured
+403,AVQ,RC,10-Mar-13,9:10,CCE,198,CR2659,,,,3.56,5,,,R,P,R,RPR,5.74,,,,,4.6,5.54,5.46,5.2,,,,,,,,,,,,took tarsus again fo accurate average
+622,AVQ,RC,15-Aug-13,8:20,CCE,198,CR2659,3,"S P10-9, T4, R1-4",0,0,0,,,,,,,6.47,,,,,,,,,,,,,,,no,yes,yes,yes,7,
+397,AVQ,NC,28-Feb-13,7:15,CCE,199,CR2321,2,0,0,,90,2.88,m,B,W, B ,BWB,6.76,35.85,38,3.94,3.17,5.53,,,5.53,62,62.5,63,27,1,7,,,,,12,"banded by Agustin, moltin central rectrices, checked by MAS, pics of plumage and bill corrugations"
+399,MAS,NC,1-Mar-13,10:00,CCE,200,CR2303,2,0,1,,2,1.66,m,W, R , Y ,WRY,6.5,36.42,37.72,4.12,3.41,5.27,5.15,5.53,5.32,60.5,60.5,63,26,7,15,,,,,11,first guy tarsus was measured 3 times
+616,AVQ,RC,13-Aug-13,9:10,CCE,200,CR2303,3,"S,A",0,3.13,4,,,,,,,6.67,,,,,,,,,,,,42,,,,,yes,yes,,Simetrica P10y8 Asimetrica P3 izq; T3 derecha; rectrices todas menos R4 izq
+402,MAS,NC,5-Mar-13,9:30,CCE,201,CR2324,0,0,1,3.39,5,0.217774218,m,P,G,W,PGW,6.05,36.64,37.18,3.87,2.99,5.03,5.36,4.95,5.11,58.5,59,64.5,24.5,1,10,taken,,,,9,
+602,AVQ,RC,8-Aug-13,9:15,CCE,239,CR2310,1,0,2,0,0,,,,,,,6.76,,,,,,,,,,,,,,,,,,,,
+614,AVQ,RC,13-Aug-13,8:10,CCE,239,CR2310,2,0,1,0,0,,,,,,,6.22,,,,,,,,,,,,,19,28,,,,,,
+838,AVQ,RC,11-Jul-14,9:18,CCE,245,CR2308,3,,0,0,0,1.567698432,m,W,P,G,WPG,6.46,37.76,38.83,,,5.46,5.26,5.25,5.32,59.3,60,,,,,,,yes,yes,11,mot-mot on miss net
+603,AVQ,NC,9-Aug-13,8:00,CCE,274,V,1,0,2,16.64,55,1.827145541,m,,,,,6.64,35.13,36.88,4.13,3.11,5.5,5.43,5.62,5.52,61.5,62,67,26,,71,yes,yes,yes,yes,foto,blood sample taken
+604,AVQ,NC,9-Aug-13,8:00,CCE,275,VI,1,0,1,33.37,95,1.840255674,m,,,,,6.07,38.98,39.69,4.23,3.1,5.74,5.4,5.45,5.53,60,61,65,25.5,72,79,yes,yes,yes,yes,foto,blood sample taken
+623,AVQ,NC,9-Aug-13,9:00,CCE,276,VII,1,0,1,"30,41",95,2.376610155,m,,,,,6.25,37.19,38.49,4.36,3.24,5.49,5.54,5.56,5.53,62,62.5,67,27,87,93,yes,yes,yes,yes,11 foto,blood sample taken
+624,AVQ,RC,15-Aug-13,8:50,CCE,276,XII,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+607,AVQ,NC,10-Aug-13,8:10,CCE,277,VIII,0,0,0,19.54,60,0.573509564,m,,,,,6.46,35.92,36.6,4.65,3.2,5.93,5.69,5.62,5.75,59,60,63,25,1,18,yes,yes,yes,yes,6,blood sample taken
+613,AVQ,RC,12-Aug-13,9:40,CCE,277,VIII,1,0,0,21.4,60,,,,,,,,,,,,,,,,,,,,1,18,,,,,,
+609,AVQ,NC,11-Aug-13,8:20,CCE,278,IX,2,0,2,0,0,0.891537188,m,,,,,6,37.15,37.98,4.49,3.02,5.32,5.32,5.62,5.42,60,60.5,66,26.5,,,yes,yes,yes,yes,11,blood sample taken
+829,AVQ,RC,7-Jul-14,9:28,CCE,278,IX,0,0,0,0,0,3.221855815,m,P,R,P,PRP,6.7,37.4,37.8,,,5.9,4.96,5.14,5.33,62,63,65,26.1,,,,,,,8,"rain, wet humminbird"
+610,AVQ,NC,11-Aug-13,9:00,CCE,279,XII,2,0,0,0,0,1.160655208,m,,,,,5.92,36.88,37.85,4.56,3.08,5.1,5.27,5.32,5.23,61,61.5,64,26,,,yes,yes,yes,yes,9,blood sample taken
+618,AVQ,RC,13-Aug-13,10:00,CCE,279,XII,2,0,0,0,0,,,,,,,6.17,,,,,,,,,62,63,63,25,50,,,,,,,
+827,AVQ,RC,6-Jul-14,8:22,CCE,279,XII,3,S P8,0,4.75,4,3.263949936,m,Y,P,Y,YPY,6.32,37.73,38.46,,,5.49,5.47,,5.48,63,63.5,67,,,,yes,,yes,yes,11,"rain, retained corrugations,molting  central rectriz asimetrical R1 left, R5 symetrical, R2 right asymetrical. "
+611,AVQ,NC,11-Aug-13,9:00,CCE,280,XIII,2,0,0,34.71,97,2.610319361,m,,,,,6.74,37.41,37.58,4.56,3.47,5.9,5.87,5.42,5.73,60.7,61.5,63,25.5,,,yes,yes,yes,yes,7,blood sample
+615,AVQ,NC,13-Aug-13,8:10,CCE,281,XIV,1,0,1,0,0,1.208167102,m,,,,,6.13,37.37,38.66,4.31,3.31,5.57,5.39,5.55,5.5,60,60.5,67,25,,,yes,yes,yes,yes,7,"blood sample taken, 30% estriacion retenida"
+619,AVQ,NC,14-Aug-13,10:00,CCE,282,XVI,2,0,0,0,0,-0.318086574,f,,,,,6.12,36.36,37.61,4.43,3.04,5.37,5.57,5.47,5.47,58,59,66,24,,,yes,yes,yes,yes,4,"cicatriz en pico, puntas rectriz pegadas con tela araña"
+821,MAS,NC,3-Jul-14,8:10,CCE,344,CR5778,0,0,1,26.82,80,0.360744611,m,G,Y,R,GYR,5.94,36.78,37.98,,,5.16,5.58,5.37,5.37,59.5,60,62,24,,,yes,,yes,yes,10," Uplift power, Blood and Pollen sample"
+828,AVQ,RC,7-Jul-14,9:20,CCE,344,CR5778,,,,,,NC,NC,G,Y,P,GYP,5.99,,,,,,,,,,,,,,,,,,,,"rain, wet humminbird"
+833,AVQ,RC,9-Jul-14,9:26,CCE,344,CR5778,,,,,,NC,NC,G,Y,R,GYR,,,,,,,,,,,,,,,,,,yes,yes,,
+823,MAS,NC,3-Jul-14,9:20,CCE,345,CR5758,0,0,0,27.22,90,0.996019839,m,R,P,B,RPB,6.09,37.05,38.33,,,5.31,5.51,5.22,5.35,60,60,65,26,,,yes,,yes,yes,8,Uplift powe and blood sample
+824,AVQ,NC,4-Jul-14,8:30,CCE,346,CR5768,1,0,0,6.63,8,-0.76180467,f,Y,B,P,YBP,5.78,36.63,36.8,,,4.39,5.16,5.16,4.9,58,59,60.5,26.1,,,yes,,yes,yes,13," Uplift power, Blood and Pollen sample"
+837,AVQ,RC,11-Jul-14,9:08,CCE,346,CR5768,,,,,,NC,NC,Y,P,B,YPB,5.94,,,,,,,,,,,,,,,,,,,,"rain, uplift"
+825,AVQ,NC,5-Jul-14,8:40,CCE,347,CR5748,1,S P2-1,1,0,0,0.227185809,m,W,G,W,WGW,6.1,38.21,39.17,,,5.56,5.42,5.46,5.48,57.5,58,65.5,26.1,,,yes,,yes,yes,7,central rectroces uneven
+844,MAS,RC,28-Jul-14,8:40,CCE,347,CR5748,,,,,,,,W,G,W,WGW,,,,,,,,,,,,,,,,,,,,,we just glue tag and took pollen
+826,AVQ,NC,5-Jul-14,8:55,CCE,348,CR5738,0,0,1,34.75,93,0.074637697,m,G,P,G,GPG,5.96,37.81,38.33,,,5.25,5.4,5.39,5.35,58,59,69.5,25.1,,,yes,,yes,yes,9,
+830,AVQ,NC,9-Jul-14,8:15,CCE,349,CR5728,1,S P8-9,0,0,0,2.261083835,m,R,W,Y,RWY,6.14,37.57,37.74,,,5.38,5.23,4.91,5.17,61.8,62,,26,,,yes,,yes,yes,8,"both R1 broken, asymetrical R1,2,3 L"
+835,AVQ,RC,10-Jul-14,9:20,CCE,349,CR5728,,,,,,NC,NC,R,W,Y,RWY,6.14,,,,,,,,,,,,,,,,,,,,YWR on back
+831,AVQ,NC,9-Jul-14,8:37,CCE,350,CR5749,0,0,2,0,0,1.777474563,m,B,R,P,BRP,6.31,38.54,38.86,,,5.39,5.25,5.13,5.26,59.5,60,,26,,,yes,,yes,yes,10,lost central rectriz in bag
+832,AVQ,NC,9-Jul-14,9:02,CCE,351,CR5757,0,0,2,24.76,90,0.058212209,m,P,B,P,PBP,5.74,36.27,37.66,,,5.8,5.26,5.34,5.47,60,60.2,,25.1,,,yes,,yes,yes,11,no central rectriz
+845,MAS,RC,28-Jul-14,8:40,CCE,351,CR5757,,,,,,,,P,B,P,PBP,,,,,,,,,,,,,,,,,,,,,"we just glue tag and took pollen, band tight but not remove, leg was working ok"
+836,AVQ,NC,10-Jul-14,9:29,CCE,352,CR5777,1,0,0,"22,58",80,2.789861012,m,B,G,Y,BGY,6.31,38.11,38.84,,,5.69,5.4,5.41,5.5,61.8,62.5,70.5,26.7,,,yes,,yes,yes,9,abnormal corrugation could be retained
+842,MAS,NC,27-Jul-14,10:30,CCE,354,CR5727,0,0,0,25.25,90,0.14178701,m,R,G,Y,RGY,5.55,34.84,36.12,,,5.22,5.21,5.09,5.17,62,62,68.5,25,,,yes,,yes,yes,8,
+27,MAS,NC,22-May-10,15:00,CCL,16, A49271 ,,,,,4,,, V , A ,, VA ,6,38.9,43.15,5.3,3.4,6.1,,,6.1,60.9,,63.2,30.5,1,15, taken , x , x , x ,, Atrapado en su territorio 
+28,MAS,NC,23-May-10,7:10,CCL,17, A49272 ,,,,,4,,, C , R ,, CR ,6.25,38.4,43.6,5.3,3.8,6.4,,,6.4,62.4,,70.2,36.5,1,18, taken , x , x , x ,,
+29,MAS,NC,23-May-10,7:10,CCL,18, A49273 ,,,,,0,,, R ,,, R ,5.85,37.65,42.4,5.65,3.4,5.4,,,5.4,64.5,,68.2,35.2,19,51,, x , x , x ,, regenerado pico. Ver foto. Nudando p4 3 y 2 simetrico 
+40,MAS,RC,24-May-10,8:00,CCL,18, A49273 ,,,,,0,,, R ,,, R ,6.45,,,,,,,,,,,,,51,57, taken ,,, x ,, se pinto cola y tomo rectriz externa 
+30,MAS,NC,23-May-10,7:10,CCL,19, A49332 ,,,,,0,,, A ,,, A ,6.3,40.2,45.1,5.45,3.3,6.5,,,6.5,64.5,,71.1,41,52,69, taken , x , x , x ,," Se pintó la cola. Was recapture 26 may 2011. Band was changed old band number was A49274, now it has the new band number. "
+41,MAS,RC,24-May-10,8:00,CCL,19, A49332 ,,,,,0,,, A ,,, A ,6.4,,,,,,,,,,,,,103,110, taken ,,, x ,," Original band number was A49274, was changed when recap in 26-may-2011 "
+84,MAS,RC,26-May-11,8:05,CCL,19, A49332 ,,,,,4,,, O , W , P , OWP ,,,,,,,,,,,,,,,,,,,,, reca from last year. Original band number was A49274 
+118,MAS,RC,14-Jun-11,7:30,CCL,19, A49332 ,,,,,0,3.12, m , O , W , P , OWP ,6.4,39.42,41.05,4.85,3.72,6,,,6,60,61,,,,,,,,,, LOST ITS FLAG; it was BGY. reca from last year. Original band number was A49274 
+31,MAS,NC,23-May-10,7:10,CCL,20, A49275 ,,,,,0,,, R , V ,, RV ,5.8,36.7,41.25,5.4,3.3,5.95,,,5.95,60.1,,65.5,37.2,70,83, taken , x , x , x ,,
+32,MAS,NC,23-May-10,7:10,CCL,21, A49311 ,,,,,5,,, A , R ,, AR ,5.75,38.9,41.9,5.35,3.5,6.1,,,6.1,60.8,,60.3,35.9,84,101, taken , x , x , x ,," old band was A49276, changed on 14-Jun-2011 "
+44,MAS,RC,26-May-10,8:20,CCL,21, A49311 ,,,,,0,,, A , R ,, AR ,6.9,,,,,,,,,,,,,12,14, taken ,,, x ,," old band was A49276, changed on 14-Jun-2011 "
+81,MAS,RC,25-May-11,8:05,CCL,21, A49311 ,,,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,," data got lost when notebook crashed and file got damaged, but recap on 14-Jun-2011; old band was A49276 "
+115,MAS,RC,14-Jun-11,7:30,CCL,21, A49311 ,,,,,0,,, w , G ,W, WGW ,,,,,,,,,,,,,,,, taken ,,,,," BRP BAD BAND, SWOLLEN LEG, NEW BAND ON LEFT LEG A49311, OLD BAND A49276 OLD FLAG BRP "
+33,MAS,NC,23-May-10,7:10,CCL,22, A49277 ,,,,,4,,, C ,,, C ,5.8,37.6,42.7,5.43,3.22,5.8,,,5.8,59.7,,66.8,37.7,102,119, taken , x , x , x ,,
+34,MAS,NC,24-May-10,7:17,CCL,23, A49287 ,,,,,0,,, A , V ,, AV ,5.7,38.3,41.9,5.2,3.24,5.62,,,5.62,58.7,,64.4,33.8,1,17, taken , x , x , x ,,
+43,MAS,RC,26-May-10,7:40,CCL,23, A49287 ,,,,,0,,, A , V ,, AV ,5.9,,,,,,,,,,,,,1,11,,,, n ,, cerca de 1400-100 en territorio de NM 
+35,MAS,NC,24-May-10,7:17,CCL,24, A49286 ,,,,,4,,, V , R ,, VR ,6.05,37.5,41.94,5.36,3,5.9,,,5.9,61.3,,68,38.2,18,35, taken , x , x , x ,,
+122,MAS,RC,14-Jun-11,9:30,CCL,24, A49286 ,,,,,4,1.63, m , P , W , P , PWP ,5.9,36.82,38.51,4.64,3.03,6.42,,,6.42,61,62,68,23,,, taken ,,,,, A49286 
+186,MAS,RC,6-Feb-12,8:30,CCL,24, A49286 ,,,,,0,2, m , G , P , G , GPG ,5.99,37.32,38.92,4.45,3.21,6.5,,,6.5,62,62,67,26.5,,,,,,,15, Blood sample was taken 
+190,MAS,RC,9-Feb-12,8:30,CCL,24, A49286 ,,,,,0,0.4, m , G , P , G , GPG ,5.97,37.33,,,,,,,,,59,,,,,,,,,,
+192,MAS,RC,14-Feb-12,9:40,CCL,24, A49286 ,,,,,0,,, G , P , G , GPG ,,,,,,,,,,,,,,21,27,,,,,,
+280,MAS,RC,9-May-12,7:00,CCL,24, A49286 ,,,,,0,,, R , G ,W, RGW ,,,,,,,,,,,,,,88,94,,,,,, plasma was taken 
+286,MAS,RC,23-May-12,7:30,CCL,24, a49286 ,,,,,0,,, R , G ,W, RGW ,,,,,,,,,,,,,,11,20,,,,,,
+36,MAS,NC,24-May-10,7:17,CCL,25, A49284 ,,,,,0,,, A , R ,C, ARC ,5.65,38.2,44.5,5.82,3.58,5.55,,,5.55,62.2,,,37.4,46,50, taken , x , x , x ,,
+37,MAS,NC,24-May-10,8:00,CCL,26, A49283 ,,,,,4,,, C , Z ,, cZ ,,39.4,43.2,5.9,3.3,6.3,,,6.3,60.9,,62.8,33.9,58,72, taken , x , x , x ,,
+126,MAS,RC,5-Jul-11,7:42,CCL,26, A49283 ,,,,,0,2.93, m , O , G , P , OGP ,6.02,38.1,38.86,4.9,3.34,5.93,,,5.93,62,63,66.5,26,,, taken , y , y , y ,, tarsus from left leg. Was CZ in 2010. Caught n his territory 
+38,MAS,NC,24-May-10,8:00,CCL,27, A49281 ,,,,,7,,, A , Z ,, AZ ,5.75,36.4,41.4,5.98,3.38,5.7,,,5.7,58.9,,63.9,33.9,73,89,, x , x , x ,,
+45,MAS,RC,26-May-10,8:20,CCL,27, A49281 ,,,,,0,,, A , Z ,, AZ ,6.7,,,,,,,,,,,,,15,20,,,, x ,,
+39,MAS,NC,24-May-10,8:00,CCL,28, A49288 ,,,,,4,,, Z , A ,, ZA ,5.7,38.15,41,5.35,3.15,5.9,,,5.9,59.4,,63.6,32.7,90,102, taken , x , x , x ,,
+42,MAS,NC,25-May-10,6:50,CCL,29, A49261 ,,,,,4,,, C ,,, C ,6.35,39.6,43.15,5.9,3.6,5.91,,,5.91,62.4,,70.5,40.1,1,22, taken , x , x , x ,,
+46,MAS,NC,27-May-10,5:40,CCL,30, A49241 ,,,,,4,,,,,,,6.8,36,39.5,5.4,2.9,5.6,,,5.6,60.6,,65.4,32.6,1,21, taken , x , x , x ,,
+90,MAS,RC,28-May-11,9:20,CCL,31, A49339 ,,,,,4,2.58, m , Y , R , B , YRB ,6.33,38.51,40.32,4.62,3.79,6.19,,,6.19,60,61,66,26,,, taken ,,,,, Already banded but leg was swollen. Put a new band and flag in left leg. Old band: A49248 (left on right leg). Flag removed and new one attached to other leg (right leg swollen and slightly bleeding after flag removal) Old flaf: Purple-Orange-Green 
+120,MAS,RC,14-Jun-11,8:30,CCL,41, A49220 ,,,,,50,0.76, m , O , W , G , OWG ,5.61,35.98,37.51,4.43,3.27,6.02,,,6.02,61,62,63,26,,,,,,,, this guy lost his flag. Old flag was GBY 
+82,MAS,NC,25-May-11,8:30,CCL,42, A49331 ,,,,,70,4.48, m , B , Y , B , BYB ,7.23,37.08,37.68,4.69,3.45,5.54,,,5.54,62.5,63,66,28,,,,,,,, boca rivers hummer 
+83,MAS,NC,26-May-11,8:05,CCL,43, A49333 ,,,,,60,2.39, m , B , O , R , BOR ,6.69,36.76,38.59,5.27,3.57,6.12,,,6.12,60,61,66,24,,, taken ,,,,," In data forms was confused with A49332, but this is a new capture "
+187,MAS,RC,6-Feb-12,9:40,CCL,43, A49333 ,,,,,0,0.2, m , G , O , B , GOB ,5.83,37.41,37.66,3.92,3.33,5.52,,,5.52,58,59,64,24,315,320,,,,,11, Blood sample was taken 
+85,MAS,NC,26-May-11,9:20,CCL,44, A49383 ,,,,,4,2.98, m , W ,B,W, WBW ,6.49,38.8,39.5,5.11,3.36,6.76,,,6.76,60,61,69,28,,, taken ,,,,," pictures from this bird were taken after the pictures of A49335, recaptured and band and flag replaced, now on left leg, old band partially removed, old colors were yrg and old band was a49334 "
+125,MAS,RC,15-Jun-11,10:50,CCL,44, A49383 ,,,,,0,,, W ,B,W, WBW ,,38.34,39.6,4.75,3.41,6.12,,,6.12,61,62,68,,,, taken ,,,,," OLD COLORS WERE YRG, VERY SWOLLEN LEG, BAND PARTIALLY REMOVED BUT SOME REMAINED STUCK IN THE WOUND. MISSING BOTH EXTERNAL RETRICES, BLUE COLOR IN FLAG IS TRIANGULAR, NEW BAND AND FLAG ARE ON LEFT LEG "
+86,MAS,NC,26-May-11,9:20,CCL,45, A49335 ,,,,,7,3.07, m , Y , R , P , YRP ,6.68,39.45,40.38,5.44,3.83,6.38,,,6.38,59,60,53,26,,,,,,,, pictures from this bird were taken before the pictures of A49334 
+117,MAS,RC,14-Jun-11,7:30,CCL,45, A49335 ,,,,,0,,, Y , R , P , YRP ,,,,,,,,,,,,,,,, taken ,,,,,
+124,MAS,RC,15-Jun-11,9:00,CCL,45, A49335 ,,,,,4,1.29, m , Y , R , P , YRP ,6.2,38.44,39.42,5.07,3.67,5.94,,,5.94,58,59,59,25.5,,,,,,,,
+87,MAS,NC,26-May-11,10:00,CCL,46, A49336 ,,,,,7,-0.81, f , B , P , Y , BPY ,6.35,35.59,37.56,4.58,3.05,5.22,,,5.22,55,57,,27,,, taken ,,,,, Did not have central rectriz. A little of brood patch so seemed to be a female 
+88,MAS,NC,27-May-11,7:20,CCL,47, A49379 ,,,,,0,3.35, m , B , W , R , BWR ,6.15,39.7,41.6,5.37,3.5,5.61,,,5.61,61,62,67,26,,, taken ,,,,," One central rectriz broken. It was BWR A49337, band flag fell off in the net so flag and band were changed "
+121,MAS,RC,14-Jun-11,8:30,CCL,47, A49379 ,,,,,4,2.29, m , P , O ,W, POW ,5.87,38.4,39.54,4.6,3.54,5.78,,,5.78,61,62,67,26,,, taken , dc , y , y ,," It was BWR A49337, band flag fell off in the net so flag and band were changed "
+89,MAS,NC,28-May-11,9:20,CCL,48, A49338 ,,,,,7,-2.27, f ,,,,,5.5,34.34,35.57,5.08,3.37,5.78,,,5.78,58,58,61,23,,, taken ,,,,, female. Was flagged but the flag was removed 
+91,MAS,NC,28-May-11,10:00,CCL,49, A49340 ,,,,,0,3.17, m , B , R , Y , BRY ,6.78,36.99,40.92,5.22,3.33,5.34,,,5.34,61,62,61,29,,, taken ,,,,," Molting : primerie 9 longer than 10, It was measured twice, the measurements here are the one taken by MAS, two feather samples, one with only band on it "
+116,MAS,NC,14-Jun-11,7:30,CCL,61, A49312 ,,,,,4,0.89, m , w , P , G , WPG ,6.06,36.93,39.07,4.59,3.63,5.83,,,5.83,59,60,,,,, taken , y , y , y ,," SCAR ON RIGHT LEG, MAY BE A RECAP BUT LOST BAND, CHECK DNA. BAND ON LEFT A49312 "
+123,MAS,RC,15-Jun-11,8:06,CCL,61, A49312 ,,,,,0,,, W , P , G , WPG ,,,,,,,,,,,,,,,,,,,,,
+119,MAS,NC,14-Jun-11,7:30,CCL,62, A49378 ,,,,,40,1.26, m , W , O ,W, WOW ,5.93,35.9,37.55,4.76,3.35,6.1,,,6.1,62,62,63,23,,, taken , y , y , y ,, BILL COLOUR CLEAR AT TIP 
+181,MAS,NC,28-Jan-12,8:20,CCL,88, A49207 ,,,,,3,2.73, m , G , B , O , GBO ,6.22,38.08,39.67,4.4,3.08,6.08,,,6.08,62,62,67,27.5,45,60, taken ,,,,9,
+185,MAS,RC,6-Feb-12,8:09,CCL,88, A49207 ,,,,,0,,, G , B , O , GBO ,6.43,38.04,,,,,,,,,63,,,,,,,,,, Blood sample was taken 
+283,MAS,RC,9-May-12,7:00,CCL,88, CR2671 ,,,,,0,,, G , P ,W, GPW ,,,,,,,,,,,,,,118,125,,,,,, old band A49207 replaced 
+182,MAS,NC,28-Jan-12,8:20,CCL,89, A49206 ,,,,,0,2.88, m , G , O , P , GOP ,6.32,38.04,38.62,4.13,3.16,6.39,,,6.39,61,62,68,27,61,76,,,,,11, Blood sample was taken 
+183,MAS,NC,28-Jan-12,9:00,CCL,90, A49205 ,,,,,0,2.32, m , B , Y , B , BYB ,6.13,37.5,38.14,4.18,3.16,5.95,,,5.95,61,62,69,28,77,91,,,,,13, Blood sample was taken 
+188,MAS,RC,6-Feb-12,,CCL,90, A49205 ,,,,,0,,, B , Y , B , BYB ,,,,,,,,,,,,,,,,,,,,,
+184,MAS,NC,29-Jan-12,9:00,CCL,91, A49204 ,,,,,0,-0.99, f , P , G , P , PGP ,5.87,35.8,37.15,4.25,3.29,5.64,,,5.64,58,58,70,25,44,54,,,,,13, Blood sample was taken 
+189,MAS,NC,9-Feb-12,8:30,CCL,92, A49203 ,,,,,0,0.69, m , B , O , G , BOG ,5.93,36.97,37.21,4.65,3.55,5.64,,,5.64,59,60,69.5,26,1,7, taken ,,,,9, Blood sample was taken 
+191,MAS,NC,14-Feb-12,8:40,CCL,93, A49202 ,,,,,0,-0.77, f , Y , W , O , YWO ,5.81,35.35,35.84,3.99,2.77,5.32,,,5.32,58.5,59,62.5,27,1,20,,,,,12, Blood sample was taken 
+281,MAS,RC,9-May-12,7:00,CCL,135, CR2608 ,,,,,0,,, Y ,,, Y ,,,,,,,,,,,,,,95,104,,,,,," Still had yellow tag on back from cage experiments, put a yellow tag on chest "
+288,MAS,RC,23-May-12,9:30,CCL,141, CR2640 ,,,,,0,,, Y , P , Y , YPY ,,,,,,,,,,,,,,44,55,,,,,,
+278,MAS,RC,9-May-12,7:00,CCL,144, CR2688 ,,,,,0,,, R , W , R , RWR ,,,,,,,,,,,,,,71,77,,,,,," tag fell off while retrieving from net, replaced with same color combination "
+284,MAS,RC,23-May-12,7:30,CCL,144, CR2688 ,,,,,0,,, R , W , R , RWR ,,,,,,,,,,,,,,21,27,,,,,, lost back tag and we did not replace it 
+279,MAS,RC,9-May-12,7:00,CCL,146, CR2690 ,,,,,0,,, G , P , B , GPB ,,,,,,,,,,,,,,78,87,,,,,," missing tag on back, was replaced "
+285,MAS,RC,23-May-12,7:30,CCL,146, CR2690 ,,,,,0,,, G , P , B , GPB ,,,,,,,,,,,,,,1,10,,,,,,
+282,MAS,NC,9-May-12,7:00,CCL,153, CR2697 ,,,,,0,1.73, m , B , W , B , BWB ,5.75,37.02,37.64,2.76,4.08,5.18,,,5.18,62,62.5,65,27,105,117,,,,,,
+287,MAS,NC,23-May-12,7:30,CCL,154, CR2663 ,,,,,20,-1.1, f , P , R , P , PRP ,5.71,34.99,35.84,3.71,2.87,5.66,,,5.66,59,59,65,25,28,43,,,,,10,
+385,MAS,RC,12-Feb-13,11:00,CCL,144,CR2688,0,0,2,,0,3.38,m,Y, G , Y ,YGY,6.41,37.65,38.25,3.82,3.07,,,,,63,63,71,28.5,45,49,,,,,14,"feather only, missing left foot"
+378,MAS,RC,12-Feb-13,8:00,CCL,146,CR2690,0,0,0,,0,2.87,m,W, R , P ,WRP,6.67,36.74,38,3.9,2.52,5.56,,,5.56,61.5,62,67,25,16,18,,,,,12,"feather but no blood, eyelah not sticking well, color tag not flued thoughtly, band over tarsus"
+381,MAS,RC,12-Feb-13,8:30,CCL,164,CR2623,0,0,0,,0,1.97,m,P, G ,W,PGW,5.78,37.44,38.9,3.8,2.96,5.18,,,5.18,62,62.5,68,27,29,32,,,,,12,blood and feather
+487,MAS,RC,15-Jun-13,8:38,CCL,164,CR2623,3,s P1-4,,,,,,P,G,W,PGW,,,,,,,,,,,,,,104,108,,,,,,
+376,MAS,NC,12-Feb-13,7:45,CCL,184,CR2351,0,0,1,,0,1.67,m,P, G , P ,PGP,5.87,37.03,37.7,3.79,3.01,5.45,,,5.45,61.5,62,69,26,1,6,,,,,11,"Band deformed, missing toe on legt foot, need to measure central rectriz again"
+377,MAS,NC,12-Feb-13,8:00,CCL,185,CR2352,0,0,0,,0,1.3,m,W, R ,W,WRW,6.32,38.03,38.46,4.04,3.15,5.99,,,5.99,58.5,59,67.8,26.2,7,15,,,,,11,"Pliers scratched off ""3 on band"
+379,MAS,NC,12-Feb-13,8:00,CCL,186,CR2353,0,0,2,,0,1.07,m,B,W, B ,BWB,6.09,37.22,38.85,3.85,2.92,5.96,,,5.96,59.5,60,62.5,25.1,19,23,,,,,10,"blood and feather, parasites in back and throat, pliers scratched ""3"" and ""2"" as well"
+380,MAS,NC,12-Feb-13,8:00,CCL,187,CR2330,1,0,0,,0,-0.53,f,W,B,G,WBG,5.83,36.96,37.36,4.16,3.05,5.95,,,5.95,57.5,58,,,24,28,,,,,13,"blood and feather, drop rectrices, ""33"" scratched off"
+491,MAS,RC,16-Jun-13,8:53,CCL,187,CR2330,3,s p4-5,,,,,,,,,WBG,6.47,,,,,,,,,,,,,124,129,,,,,,molting p4-5
+382,MAS,NC,12-Feb-13,8:30,CCL,188,CR2329,0,0,0,,0,0.06,m,B, R , P ,BRP,5.8,37.78,38.3,3.81,2.84,5.48,,,5.48,58,58.5,65.5,24,33,36,,,,,12,"blood and feather, band large"
+752,MAS,RC,16-Apr-14,8:50,CCL,188,CR2329,0,0,0,0,0,0.466168265,m,R,B,R,RBR,5.51,38.01,38.72,,,5.28,5.6,5.2,5.36,60,60.5,65,25.5,,,,,,,14,perdio rectriz central en la bolsa cuando se puso a secar el tag
+914,KWJ,RC,20-Jun-15,9:15,CCL,188,CR2329,0,0,0,,0,,,B,Y,R,BYR,5.9,37.38,39.53,,,6.22,5.58,6.21,,61.5,62,64,29,,,,,yes,no,13,Bird caught in net close to the table.
+383,MAS,NC,12-Feb-13,9:30,CCL,189,CR2342,2,0,0,,0,2.67,m,W,Y,W,WYW,6.22,37.37,37.79,3.75,3.31,5.19,,,5.19,62,62.5,62.5,24.5,37,40,,,,,11,blood and feather
+384,MAS,NC,12-Feb-13,11:00,CCL,190,CR2344,0,0,0,,0,0.75,m,W,B,W,WBW,5.65,37.55,38.4,3.97,2.88,5.59,,,5.59,60,60.5,67,26,41,44,,,,,11,blood and feather
+386,MAS,NC,12-Feb-13,11:00,CCL,191,CR2619,0,0,0,,0,2.09,m, R ,Y, R ,RYR,5.85,36.86,38,3.78,3.28,5.51,,,5.51,62.5,63,63.5,25,50,53,,,,,12,feather only
+488,MAS,NC,15-Jun-13,8:40,CCL,236,CR2385,1,0,0,13.96,60,-0.273364506,f,G,R,G,GRG,6.46,35.79,36.57,4.28,2.91,5.19,5.39,5.07,5.22,57.5,58,67.5,26,109,114,yes,yes,yes,yes,8,Blood sample taken
+742,MAS,RC,15-Apr-14,7:20,CCL,236,CR2385,0,0,0,0,0,-0.962358814,f,G,R,P,GRP,5.88,36.4,37.39,,,5.51,5.48,5.69,5.56,57.5,58,63,26,,,,,,,13,hongo en punta de pico
+750,MAS,RC,16-Apr-14,8:50,CCL,236,CR2385,0,0,0,0,0,-0.599996559,f,G,R,P,GRP,6.12,35.74,36.63,,,5.22,5.15,5.18,5.18,58,59,65,25,,,,,,,11,hongo en el pico
+757,AVQ,RC,18-Apr-14,10:00,CCL,236,CR2385,,,,,,NC,NC,G,R,P,GRP,6.18,,,,,,,,,,,,,,,,,,,,"Fungus at the tip of the bill, left rectriz is cut/shorter"
+489,MAS,NC,15-Jun-13,8:45,CCL,237,CR2390,1,0,0,0,0,0.185171245,m,P,Y,P,PYP,6.07,35.34,35.58,4.36,2.96,4.79,4.92,4.84,4.85,60,60.5,66,24,115,119,yes,yes,yes,yes,10,"Blood sample taken, long buffy crown feather tips"
+490,MAS,NC,15-Jun-13,9:10,CCL,238,CR2397,3,0,0,0,0,0.418914214,m,G,P,R,GPR,5.76,36.99,37.89,4.05,3.12,5.46,5.37,5,5.28,60,60.5,67,37,120,123,yes,yes,yes,yes,11,Blood sample taken
+743,MAS,RC,15-Apr-14,8:00,CCL,306,CR5710,,,,,,NC,NC,P,W,B,PWB,6.27,,,,,,,,,,,,,,,,,,,,
+754,MAS,RC,16-Apr-14,9:50,CCL,306,CR5710,,,,,,NC,NC,P,W,B,PWB,6.07,,,,,,,,,,,,,,,,,,,,
+895,MAS,RC,10-Jun-15,8:20,CCL,306,CR5710,1,P4-P5,0,,0,,,P,G,P,PGP,5.13,37.13,37.43,,,5.19,5.46,5.24,,60.5,61,62.5,26,,,,,yes,yes,12,highly worn central rectriz
+909,MAS,RC,15-Jun-15,8:28,CCL,306,CR5710,,,,,,,,P,G,P,PGP,,,,,,,,,,,,,,,,,,,,,
+741,MAS,NC,15-Apr-14,7:20,CCL,310,CR5732,0,0,0,0,0,1.260983057,m,W,R,P,WRP,6,36.23,36.72,,,5.51,5.66,5.33,5.5,61.5,62,65,31.5,,,yes,,,,14,
+751,MAS,RC,16-Apr-14,8:50,CCL,310,CR5732,,,,,,NC,NC,W,R,P,WRP,5.87,,,,,,,,,,,,,,,,,,,,
+761,AVQ,RC,20-Apr-14,8:03,CCL,310,CR5732,,,,,,NC,NC,W,R,P,WRP,5.9,,,,,,,,,,,,,,,,,,,,
+901,KWJ,RC,12-Jun-15,7:24,CCL,310,CR5732,1,P4-P5,0,,0,,,W,P,R,WPR,6.26,37.64,36.34,,,6.26,6.36,6.3,,64,64.5,65,32,,,,,yes,yes,14,
+906,KWJ,RC,14-Jun-15,7:58,CCL,310,CR5732,,,,,,,,W,P,R,WPR,6.09,,,,,,,,,,,,,,,,,,,,
+912,KWJ,RC,18-Jun-15,8:55,CCL,310,CR5732,,,,,,,,W,P,R,WPR,6.36,,,,,,,,,,,,,,,,,,,,
+744,MAS,NC,15-Apr-14,8:00,CCL,311,CR5722,1,0,0,0,0,1.225086728,m,G,B,G,GBG,5.9,38.25,38.9,,,5.39,5.4,5.26,5.35,60,60,,26.5,,,yes,,,,13,"se peso despues de darle bastante nectar, procesado 930, no rectriz central"
+745,MAS,NC,15-Apr-14,8:00,CCL,312,CR5792,0,0,0,4.82,5,-0.37683174,f,B,P,R,BPR,5.79,35.13,37.23,,,4.93,4.99,4.78,4.9,60,61,66,28,,,yes,,,,14,buen video de upliftpower
+746,MAS,NC,15-Apr-14,8:00,CCL,313,CR5762,2,0,0,0,0,-1.052711666,f,P,W,P,PWP,5.69,36.32,37.8,,,5.34,5.22,5.21,5.26,58,59,65.5,25,,,yes,,,,12,procesado a las 9:45
+759,AVQ,RC,19-Apr-14,7:36,CCL,313,CR5762,,,,,,NC,NC,P,W,P,PWP,5.81,,,,,,,,,,,,,,,,,,,,
+905,KWJ,RC,14-Jun-15,7:58,CCL,313,CR5762,2,P1-P2,0,,0,,,R,Y,R,RYR,6.21,36.32,38.28,,,5.63,5.81,5.79,,62,62.5,68,28,,,,,yes,no,11,No picture of bill shape!
+910,KWJ,RC,17-Jun-15,7:30,CCL,313,CR5762,,,,,,,,R,Y,R,RYR,6.21,,,,,,,,,,,,,,,,,,,,Caught in vertical trap at the feeder
+747,MAS,NC,15-Apr-14,8:00,CCL,314,CR5782,2,0,0,0,0,0.524111415,m,B,P,B,BPB,6.24,36.04,37.29,,,5.3,5.26,5.32,5.29,59.5,60,61,26,,,yes,,,,14,processed at 10:10
+758,AVQ,RC,18-Apr-14,10:00,CCL,314,CR5782,,,,,,NC,NC,B,P,B,BPB,6.25,,,,,,,,,,,,,,,,,,,,
+748,MAS,NC,15-Apr-14,8:00,CCL,315,CR5742,2,R1 S,0,6.45,8,-0.957183899,f,B,G,R,BGR,5.66,34.33,36.11,,,5.4,5.15,5.47,5.34,60,60.5,,26,,,yes,,,,11,"procesado a 9:20 No volo en video uplift power se estreso, R1 simentrico R3 izquierdo asimetrico"
+749,MAS,NC,15-Apr-14,8:00,CCL,316,CR5772,0,0,0,13.45,25,0.458051932,m,Y,G,P,YGP,6.01,36.16,37.5,,,5.44,5.69,5.47,5.53,60,60.5,64,25.5,,,yes,,,,13,"Prominencia en pico interior, deformidad en primera parte mandibula superior irregularmente ancho, el color de mandibula se tomo una vez pero se puso de acuerdo a el dato que recordamos"
+756,MAS,RC,18-Apr-14,9:10,CCL,316,CR5772,,,,,,NC,NC,Y,G,P,YGP,,,,,,,,,,,,,,,,,,,,,Se escapo sin poder tomar ningun dato
+753,MAS,NC,16-Apr-14,8:50,CCL,317,CR5752,0,0,0,28.41,90,0.312024029,m,B,Y,G,BYG,5.79,37.8,38.15,,,4.48,5.09,4.8,4.79,59,60,62.5,26,,,yes,,,,6,
+755,MAS,NC,18-Apr-14,8:30,CCL,318,CR5713,1,P1-2 A,0,4.3,3,1.819154105,m,G,Y,G,GYG,5.97,36.99,38.16,,,5.08,5.45,5.27,5.27,62,62.5,66,25,,,yes,,,,11,
+760,AVQ,NC,19-Apr-14,8:20,CCL,319,CR5750,2,0,0,3.06,3,0.614099725,m,W,B,G,WBG,6.06,38.63,39.11,,,5.05,5.62,5.33,5.33,58,58.5,65,24,,,yes,,,,9,"GBW in the front, WBG om back, retained corrugations"
+762,MAS,NC,20-Apr-14,8:05,CCL,320,CR5800,0,0,0,0,0,1.615870012,m,B,R,G,BRG,5.79,37.78,38.72,,,5.36,5.08,5.08,5.17,61.5,62,64,25,,,yes,,,,12,could be Juan
+899,MAS,RC,11-Jun-15,8:10,CCL,320,CR5800,1,0,0,,0,,,G,Y,P,GYP,6.31,38.25,38.5,,,5.6,5.67,5.59,,60.5,61,65,26,,,,,yes,yes,13,
+911,KWJ,RC,18-Jun-15,7:30,CCL,320,CR5800,,,,,,,,G,Y,P,GYP,6.54,,,,,,,,,,,,,,,,,,,,
+763,MAS,NC,20-Apr-14,8:25,CCL,321,CR5730,2,0,0,29.1,90,-0.0328285,f,G,P,Y,GPY,6.18,36.19,36.74,,,5.11,5.48,5.01,5.2,58.5,59,62.5,25,,,yes,,,,8,
+764,MAS,NC,20-Apr-14,8:45,CCL,322,CR5760,0,0,2,22.53,80,-0.117753291,f,R,P,W,RPW,5.88,35.37,37.12,,,5.13,4.85,5.1,5.03,60,60,66,26,,,yes,,,,8,deformity on the bill (upper mandible mid) see picture.
+894,MAS,NC,10-Jun-15,8:01,CCL,366,CR5852,0,0,0,,60,2.086477586,m,Y,B,R,YBR,6.14,38.11,37.81,,,5.62,5.73,5.63,,61,62,66,25,,,,,yes,yes,13,
+908,KWJ,RC,14-Jun-15,8:56,CCL,366,CR5852,,,,,,,,Y,B,R,YBR,6.27,,,,,,,,,,,,,,,,,,,,
+896,MAS,NC,10-Jun-15,8:20,CCL,367,CR5842,0,0,0,,95,0.719661917,m,R,P,R,RPR,6.21,36.58,37.81,,,5.26,5.29,5.15,,59.5,60,67,28,,,,,yes,yes,13,
+900,MAS,RC,11-Jun-15,8:10,CCL,367,CR5842,,,,,,,,R,P,R,RPR,,,,,,,,,,,,,,,,,,,,,"Added glue to tag, has highly worn central rectriz. Not 100% sure about band number, did not check it. We suspect is a different bird with the same color code."
+902,KWJ,RC,12-Jun-15,8:13,CCL,367,CR5842,,,,,,,,R,P,R,RPR,6.06,,,,,,,,,,,,,,,,,,,,Glued tag. Kept between  8:13-8:49
+897,MAS,NC,10-Jun-15,8:20,CCL,368,CR5882,1,0,0,,60,0.968092499,m,G,P,B,GPB,6.69,34.79,35.09,,,5.13,5.12,5.06,,60,60,67,26,,,,,yes,yes,11,
+913,KWJ,RC,18-Jun-15,9:59,CCL,368,CR5882,,,,,,,,G,P,B,GPB,6.9,,,,,,,,,,,,,,,,,,,,
+898,MAS,NC,11-Jun-15,7:20,CCL,369,CR5892,0,0,0,,95,1.590990789,m,B,Y,G,BYG,6.02,37.46,37.99,,,5.32,5.25,5.08,,61,61,65.5,27,,,,,yes,yes,12,
+907,KWJ,RC,14-Jun-15,7:58,CCL,369,CR5892,,,,,,,,B,Y,G,BYG,5.81,,,,,,,,,,,,,,,,,,,,
+915,KWJ,RC,20-Jun-15,9:45,CCL,369,CR5892,,,,,,,,B,Y,G,BYG,6,,,,,,,,,,,,,,,,,,,,
+903,KWJ,NC,12-Jun-15,8:13,CCL,370,CR5872,1,P5,0,,0,1.903788318,m,W,B,G,WBG,6.54,36.82,37.89,,,5.91,5.26,5.69,,60.5,61,64,,,,,,yes,yes,15,"Bird lost his right leg (acropodium + tarsus). Bird was entangled in net with tongue, had blood in beak, could be only external. Central rectriz was measured, but only after bird has lost these feathers. If possible, do Uplift Experiment again."
+904,MAS,NC,13-Jun-15,9:56,CCL,371,CR5862,0,0,0,,0,1.379848654,m,B,G,B,BGB,6.1,37.28,37.86,,,5.42,5.43,5.46,,60.5,61,63,27,,,,,yes,yes,13,Central rectriz worn 
+1036,MAS,RC,21-Feb-21,8:50,CCL,424,CR6519,,,,,,,,G,Y,W,GYW,6.32,,,,,,,,,,,,,,,,,,,,Was captured at SUR this year
+1039,MAS,RC,21-Feb-21,8:50,CCL,431,CR6599,,,,,,,,W,R,W,WRW,6.75,,,,,,,,,,,,,,,,,,,,no front tag
+1037,MAS,NC,21-Feb-21,8:50,CCL,442,CR5835,0,0,0,,0,,,P,Y,P,PYP,5.8,37.46,38.7,,,,,,,61,62,64,26,,,,,,,,
+1038,MAS,NC,21-Feb-21,8:50,CCL,443,CR5875,,,,,,,,Y,,,Y,6.22,38.22,39.38,,,,,,,60,61,65,26.5,,,,,,,,
+1040,MAS,NC,21-Feb-21,8:50,CCL,444,CR5885,0,0,0,,,,,G,,,G,6.19,37.66,38.28,,,,,,,60.5,61,69,26,,,,,,,,
+1041,MAS,NC,21-Feb-21,8:50,CCL,445,CR5813,0,0,0,,0,,,P,,,P,5.73,37.06,37.92,,,,,,,59,59,65,26,,,,,,,,
+1042,MAS,NC,21-Feb-21,8:50,CCL,446,CR5803,0,0,0,,0,,,B,R,W,BRW,6.29,40.88,41.98,,,,,,,60,60.5,65.5,25,,,,,,,,
+1043,MAS,NC,21-Feb-21,8:50,CCL,447,CR6569,0,0,0,,0,,,G,R,P,GRP,5.45,38.34,39.42,,,,,,,58,58.5,64,25,,,,,,,,stayed a long time in the bag
+1044,MAS,NC,21-Feb-21,9:40,CCL,448,CR6559,0,0,0,,0,,,Y,W,R,YWR,5.4,39.2,40.3,,,,,,,58,58,63,26,,,,,,,,"stayed a long time in the bag, looked bad when taken out of bag but recovered after nectar was given"
+1045,MTA,NC,21-Feb-21,9:40,CCL,449,CR6549,0,0,0,,3,,,G,P,G,GPG,5.66,37.92,39,,,,,,,61,61.5,64,26,,,,,,,,
+1046,MAS,NC,21-Feb-21,12:00,CCL,450,CR6539,0,0,0,,5,,,Y,G,Y,YGY,6.75,38,39,,,,,,,60,61,64.5,25,,,,,,,,"""R6"" part of band code was blurry"
+501,AVQ,NC,3-Jul-13,14:50,SUR,242,,0,A,0,6.5,10,NC,NC,,,,,,37.57,37.85,3.53,2.77,5.82,5.68,5.32,5.61,58,60,,,,,yes,yes,yes,yes,,"wing molt asimetric right R3-4, blood sample taken, dead?"
+508,AVQ,NC,6-Jul-13,,SUR,244,,0,0,0,0,0,NC,NC,,,,,,36.64,37.85,4.02,2.88,5.17,5.15,5.18,5.17,60,61,67,27,19,21,yes,yes,yes,yes,no,blood sample taken
+679,MAS,NC,17-Mar-14,10:29,SUR,309,CR5718,1,,0,,90,,,,,,,6.68,,,,,,,,,60,60.5,64.5,26,,,,,,,,it hit window at the lab
+212,MAS,NC,25-Mar-12,8:15,LOC,108, A56899 ,,,,,0,2.6, m , G , O , G , GOG ,6.1,39.39,39.74,4.26,3.39,5.72,,,5.72,61,61,60,25.5,94,108,,,,,11, Blood sample was taken 
+344,MAS,RC,25-Jun-12,7:10,LOC,108,A56899,0,p1-p6,,,0,,,G, O ,G,GOG,6.32,,,,,,,,,,,,,213,227,,,,,,the band is a litthe embeded in skin
+213,MAS,NC,25-Mar-12,8:15,LOC,109, A56893 ,,,,,0,0.45, m , B , W , Y , BWY ,5.69,37.31,37.73,3.85,3.14,5.34,,,5.34,59.5,60,68,23,109,126,,,,,13, Blood sample was taken; Recap on March 27 
+214,MAS,NC,26-Mar-12,7:45,LOC,110, A56891 ,,,,,3,2.43, m , W ,B,W, WBW ,6.02,39.31,39.79,4.02,3.12,5.9,,,5.9,60.5,61,66,25.5,2,12, taken ,,,,13, Blood sample was taken 
+342,MAS,RC,25-Jun-12,7:10,LOC,110,A56891,0,p1-p3,,,15,,,W,B,W,WBW,6.87,,,,,,,,,,,,,192,203,,,,,,"band was embeded in right tarsus,was removed alcohol applied, can be id by right leg see pic"
+215,MAS,NC,27-Mar-12,8:15,LOC,111, A49282 ,,,,,10,-1.3, m , G , B , W , GBW ,5.48,35.4,36.44,3.77,2.7,5.13,,,5.13,58.5,59,65,24,13,22,,,,,8," Blood sample was taken; though a negative DFA score, this bird was seen guarding a territory and singing.  "
+216,MAS,NC,27-Mar-12,8:45,LOC,112, A49249 ,,,,,80,2.88, m , Y , P , O , YPO ,6.67,37.34,37.6,4.11,3.29,5.84,,,5.84,61,61.5,,27,23,39,,,,,12," Blood sample was taken; only one central rectriz (which is broken at the end). The A49249 band is attached to the right leg, and A49245 is on the left leg. The flag is attached to the left leg. We double-banded this bird since the first band was wonky. "
+346,MAS,RC,25-Jun-12,8:00,LOC,112,A49249,0,0,,,0,,,,,,,6.71,,,,,,,,,,,,,240,247,,,,,,"had 2 bands removed band a49245, still had plastic tag. Only 2 trials puncture plastic, listen to video to verify"
+217,MAS,NC,27-Mar-12,9:45,LOC,113, A49290 ,,,,,0,1.46, m , P , Y , P , PYP ,5.97,36.21,36.97,3.99,3.08,5.85,,,5.85,62,62,68,25,40,55,,,,,12, Blood sample was taken 
+218,MAS,NC,27-Mar-12,9:45,LOC,114, A49278 ,,,,,2,2.42, m , O , B , Y , OBY ,5.97,38.32,38.68,3.79,3.19,6.19,,,6.19,61.5,62,67,25.5,56,69,,,,,12, Blood sample was taken 
+219,MAS,NC,7-Apr-12,9:10,LOC,115, CR2630 ,,,,,70,1.63, m , P , W , P , PWP , ,37.52,38.36,4.05,2.96,5.53,,,5.53,60.5,61,69,26,70,82,,,,,12, Blood sample was taken; first bird with foam color tags instead of flag. 
+343,MAS,RC,25-Jun-12,7:10,LOC,115,CR2630,0,0,,,0,,,P,W, P ,PWP,6.58,,,,,,,,,,,,,204,212,,,,,,"Did not puncture plastic, bill tip bent"
+220,MAS,NC,9-Apr-12,8:05,LOC,116, CR2687 ,,,,,75,-2.21, f , G , R , G , GRG ,5.5,33.31,34.31,3.93,3.06,5.68,,,5.68,58.5,59,66,24,83,98,,,,,10, Blood sample was taken; Foam tag 
+221,MAS,NC,9-Apr-12,8:45,LOC,117, CR2696 ,,,,,0,4.14, m , R , W , B , RWB ,6.35,38.98,39.49,3.81,3.06,6.25,,,6.25,63,63.5,68,28,99,115,,,,,, Blood sample was taken; Foam tag; Mandible color was not determined 
+347,MAS,RC,25-Jun-12,8:00,LOC,117,CR2696,0,0,,,0,,,,,,,6.06,,,,,,,,,,,,,248,260,,,,,,
+350,MAS,RC,25-Jun-12,10:00,LOC,160,CR2606,0,0,,,20,,,,,,,6.13,,,,,,,,,,,,,284,295,,,,,,
+345,MAS,NC,25-Jun-12,8:00,LOC,173,CR2634,0,0,,,8,-0.16, f ,,,,,6.09,33.35,34.53,3.16,2.52,5.65,,,5.65,61,61,64,28,228,239,,,,,11,"Only 2 and 5 puncture plastic, bill tip bent"
+348,MAS,NC,25-Jun-12,8:00,LOC,174,CR2683,0,0,,,10,2.95, m ,,,,,6.54,37.96,38.67,3.91,3.24,5.56,,,5.56,61,61.5,68,27,261,269,,,,,12,Prob is a FY cause corrugation
+349,MAS,NC,25-Jun-12,8:00,LOC,175,CR2675,0,0,,,60,2.07, m ,,,,,6.13,37.53,37.9,4.08,2.94,5.63,,,5.63,61,61.5,69,27.5,270,283,,,,,12,
+440,MAS,RC,25-Mar-13,7:45,LOC,108,A56899,0,0,0,0,0,0.351807476,m,G,R,G,GRG,5.44,39.17,39.91,4.27,3.5,5.34,5.22,5.17,5.24,59,59.6,,27,58,64,yes,yes,yes,yes,,central rectriz broken was 61.5
+667,MAS,RC,10-Mar-14,9:00,LOC,108,CR5706,0,0,0,0,0,0.287559386,m,Y,G,Y,YGY,5.98,39.36,40.78,,,5.13,5.31,5.7,5.38,57,57,62,26,,,,,,,10,"Anillo viejo A56899, se anillo nuevamente en tarso izquierda"
+438,MAS,RC,25-Mar-13,7:45,LOC,115,CR2630,0,0,0,0,0,0.69669654,m,P,G,P,PGP,6.07,37.62,38.77,4.02,3.05,5.18,5.27,5.42,5.29,59,59,65.5,26,39,47,yes,yes,yes,yes,11,Central rectriz had heavy wear
+545,AVQ,RC,17-Jul-13,7:40,LOC,115,CR2630,0,0,0,0,0,,,,,,,6.14,,,,,,,,,,,,,,,,,,,,
+554,AVQ,RC,18-Jul-13,8:30,LOC,115,CR2630,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+441,MAS,RC,29-Mar-13,8:00,LOC,117,CR2696,0,0,0,0,0,4.472595712,m,B,W,B,BWB,6.4,38.94,40.3,4.32,3.01,5.16,4.99,5.11,5.09,64,64.5,68.5,27.5,1,17,yes,yes,yes,yes,14,Pancho!!
+552,AVQ,RC,18-Jul-13,8:30,LOC,117,CR2696,0,0,0,0,0,,,,,,,6.94,,,,,,,,,,,,,,,,,,,,
+555,AVQ,RC,19-Jul-13,7:30,LOC,117,CR2696,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+671,MAS,RC,11-Mar-14,8:35,LOC,117,CR2696,0,0,0,0,0,3.215132495,m,P,B,Y,PBY,6.26,38.42,39.1,,,5.26,5.07,5.28,5.2,62.5,63,69,28,,,,,,,13,Es Pancho
+436,MAS,RC,24-Mar-13,7:26,LOC,174,CR2683,0,0,0,0,8,1.540480364,m,W,R,W,WRW,6.47,38.01,39.28,3.97,3.48,5.39,5.1,5.46,5.32,59,59,71,31,,,yes,yes,yes,yes,12,
+541,AVQ,RC,16-Jul-13,8:40,LOC,174,CR2327,1,A,,,,,,,,,,6.29,,,,,,,,,,,,,,,,,,,,"Cambio de anillo CR2383 por estar abierto y con lados mal cortados, se anillo en otra garra por observarse la del anillo un poco lastimada, R1 derecha y R3 izquierda"
+674,MAS,RC,12-Mar-14,8:54,LOC,174,CR2327,0,0,0,0,0,2.450130401,m,R,Y,W,RYW,6.58,39.03,40.06,,,5.27,5.75,5.66,5.56,59.5,60,55,27,,,,,,,13,
+433,MAS,NC,24-Mar-13,7:26,LOC,208,CR2332,0,0,0,0,0,0.860326332,m,G,B,G,GBG,6.48,35.9,37.08,2.89,3.95,5.17,5.17,5.07,5.14,59.5,60,62,27.5,,,yes,yes,yes,yes,12,
+446,AVQ,RC,3-Apr-13,9:00,LOC,208,CR2332,,,,,,,,G,B,G,GBG,,,,,,,,,,,,,,,,no,no,no,no,,tag reglued
+538,AVQ,RC,16-Jul-13,7:50,LOC,208,CR2332,4,"S P7, T2",,,,,,,,,,6.56,,,,,,,,,,,,,,,,,,,,T5 izquierda creciendo asimetricamente
+557,AVQ,RC,19-Jul-13,9:00,LOC,208,CR2332,4,"S P8, T1-4",0,0,0,,,,,,,6.47,37.13,37.79,,,,,,,59.5,60,63,,,,,,,,,R1 broken
+665,MAS,RC,10-Mar-14,8:10,LOC,208,CR2332,0,0,0,0,0,0.488939924,m,W,Y,W,WYW,5.83,36.31,37.01,,,5.34,5.03,5.31,5.23,60.5,61,66,28.5,,,,,,,12,
+434,MAS,NC,24-Mar-13,7:26,LOC,209,CR2336,0,0,1,5,0,1.714015885,m,R,B,R,RBR,6.48,37.2,37.42,4.33,3.18,5.9,5.39,5.23,5.51,60,60.5,64.5,26,,,yes,yes,yes,yes,10,
+437,MAS,RC,25-Mar-13,7:45,LOC,209,CR2336,,,,,0,,,R,B,R,RBR,6.18,,,,,,,,,,,,,33,38,,,,,,
+435,MAS,NC,24-Mar-13,7:26,LOC,210,CR2393,2,0,0,0,0,3.428671875,m,R,Y,R,RYR,6.76,38.79,39.25,4.51,3.55,5.37,5.39,5.12,5.29,61,61.5,66.5,24.5,,,yes,yes,yes,yes,13,
+444,AVQ,RC,4-Apr-13,8:00,LOC,210,CR2393,,,,,,,,R,Y,R,RYR,,,,,,,,,,,,,,,,no,no,no,no,,tag reglued
+546,AVQ,RC,17-Jul-13,8:15,LOC,210,CR2393,,,,,,,,R,Y,R,RYR,,,,,,,,,,,,,,,,,,,,,
+563,AVQ,RC,21-Jul-13,9:40,LOC,210,CR2393,3,S P5,0,0,0,,,,,,,6.95,,,,,,,,,,,,,12,18,,,,,,
+657,MAS,RC,8-Mar-14,8:30,LOC,210,CR2393,,,,,,,,B,Y,B,BYB,,,,,,,,,,,,,,,,,,,,,uplifting power video taken
+670,MAS,RC,11-Mar-14,8:20,LOC,210,CR2393,,,,,,,,B,Y,B,BYB,,,,,,,,,,,,,,,,,,,,,
+439,MAS,RC,25-Mar-13,7:45,LOC,211,CR2374,2,0,1,0,0,2.409148556,m,W,Y,W,WYW,6.29,38.27,39.98,4.09,2.97,5.44,5.34,5.2,5.33,61,61.5,,26,48,57,yes,yes,yes,yes,14,external rectriz broken
+442,MAS,RC,29-Mar-13,8:30,LOC,211,CR2374,,,,,,,,W,Y,W,WYW,,,,,,,,,,,,,,,,,,,,11,"front tag missing, was replaced"
+445,AVQ,RC,3-Apr-13,9:00,LOC,211,CR2374,,,,,,,,W,Y,W,WYW,,,,,,,,,,,,,,,,no,no,no,no,,tag reglued
+544,AVQ,RC,17-Jul-13,7:40,LOC,211,CR2374,2,S P6,0,0,0,,,W,Y,W,WYW,6.75,,,,,,,,,,,,,,,,,,,,
+553,AVQ,RC,18-Jul-13,8:30,LOC,211,CR2374,,,,,,,,W,Y,W,WYW,6.4,,,,,,,,,,,62,,,,,,,,,
+663,MAS,RC,10-Mar-14,8:10,LOC,211,CR2374,2,0,0,3.06,3,3.371646834,m,P,Y,P,PYP,6.24,38.26,39.64,,,5.07,4.87,5.26,5.07,63,64,63,27,,,,,,,12,Corrugacion retenida
+443,PGG,NC,3-Apr-13,9:30,LOC,212,CR2629,2,0,0,5.24,7,,,P,R,W,PRW,,38.98,37.52,3.7,2.68,6.22,,,6.22,59,60,63,29,,,yes,no,no,no,9,
+669,MAS,RC,10-Mar-14,10:02,LOC,212,CR2629,,,,,,,,B,G,P,BGP,,,,,,,,,,,,,,,,,,,,,"uplifting power video taken, pollen sample taken"
+548,AVQ,RC,17-Jul-13,8:50,LOC,223,CR2613,2,0,0,0,0,,,,,,,6.08,,,,,,,,,,,,,,,,,,,,
+540,AVQ,RC,16-Jul-13,8:40,LOC,234,CR2335,3,A,0,,,,,,,,,6.47,,,,,,,,,,,,,,,,,,,,"Plumas cola r1-5 izquierdas, cañones color rosado"
+661,MAS,RC,8-Mar-14,11:00,LOC,234,CR2335,,,,,,,,G,W,R,GWR,,,,,,,,,,,,,,,,,,,,,"en la red estaba con WBP, debido a persecucion"
+664,MAS,RC,10-Mar-14,8:10,LOC,255,CR2376,0,0,0,0,0,-0.924645499,f,R,W,P,RWP,5.7,35.41,36.1,,,5.13,5.06,5.36,5.18,59,60,63,25.5,,,,,,,13,
+539,AVQ,NC,16-Jul-13,7:50,LOC,256,CR2350,0,0,0,28.72,95,1.10387817,m,,,,,5.86,38.13,38.52,4.17,3.15,5.45,5.73,5.35,5.51,60,61,65,25,1,25,yes,yes,yes,yes,5,"R1 tips broken, blood sample taken"
+542,AVQ,NC,16-Jul-13,7:50,LOC,257,CR2320,1,0,0,0,0,1.856197314,m,,,,,6.04,40.28,42.3,4.41,3.12,5.45,5.7,5.43,5.53,59,60,67,27,26,32,yes,yes,yes,yes,12.5,blood sample taken
+551,AVQ,RC,18-Jul-13,8:30,LOC,257,CR2320,,,,,,,,,,,,,,,,,,,,,,,,,26,40,,,,,,
+561,AVQ,RC,21-Jul-13,8:20,LOC,257,CR2320,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+659,MAS,RC,8-Mar-14,8:30,LOC,257,CR2320,0,0,,0,0,0.690752343,m,W,R,W,WRW,5.96,38.01,39.34,,,5.1,4.99,5.35,5.15,59,60,64,25,,,,,,,11,
+666,AVQ,RC,10-Mar-14,9:00,LOC,257,CR2320,,,,,,,,W,R,W,WRW,,,,,,,,,,,,,,,,,,,,,
+543,AVQ,NC,16-Jul-13,8:40,LOC,258,CR2319,2,0,0,0,0,2.641139113,m,,,,,6.2,39.11,40.94,4.36,2.94,5.47,5.09,5.32,5.29,61,62,64,27,33,39,yes,yes,yes,yes,10,blood sample taken
+550,AVQ,RC,18-Jul-13,8:30,LOC,258,CR2319,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+556,AVQ,RC,19-Jul-13,9:00,LOC,258,CR2319,2,0,0,0,0,,,,,,,,38.43,38.97,,,,,,,61.5,62,64,,,,,,,,,
+658,MAS,RC,8-Mar-14,8:30,LOC,258,CR2319,1,S P1-3,0,0,0,2.205579028,m,P,G,W,PGW,6.03,37.62,38.74,,,5.76,5.53,5.31,5.53,62,63,67.5,28,,,,,,,11,
+668,MAS,RC,10-Mar-14,10:02,LOC,258,CR2319,,,,,,,,P,G,W,PGW,,,,,,,,,,,,,,,,,,,,,pollen sample taken
+672,MAS,RC,11-Mar-14,9:30,LOC,258,CR2319,,,,,,,,P,G,W,PGW,,,,,,,,,,,,,,,,,,,,,
+547,AVQ,NC,17-Jul-13,8:15,LOC,259,CR2318,2,0,1,19.28,50,1.879882386,m,,,,,6.22,37.94,38.03,3.67,3,5.73,5.33,5.4,5.49,60.5,61.5,63,25,8,12,yes,yes,yes,yes,8,blood sample taken
+558,AVQ,RC,20-Jul-13,8:00,LOC,259,CR2318,2,0,0,,50,,,,,,,,,,,,,,,,,,,,,,,,,,,
+549,AVQ,NC,17-Jul-13,8:50,LOC,260,CR2312,0,0,0,24.92,86,1.485401007,m,,,,,6.25,37.54,38.46,4.21,3.28,5.63,5.27,5.2,5.37,60,61,65,25,13,18,yes,yes,yes,yes,10,blood sample
+559,AVQ,NC,20-Jul-13,8:40,LOC,261,CR2311,2,0,0,0,0,2.78345908,m,,,,,6.34,38.91,39.85,3.85,2.96,4.9,5.01,5.04,4.98,61,61.5,65,26,1,13,yes,yes,yes,yes,9,blood sample taken
+560,AVQ,NC,20-Jul-13,9:40,LOC,262,,2,0,0,33.64,97,,m,,,,,7.04,36.23,36.32,3.98,3.25,5.06,5.48,5.38,5.31,60,61,70,24.5,no,no,yes,no,no,no,no,Murio por estres del anillador y de los sonidos causados por la escopeta usada para obtener muestras de hojas; Muestra en refrigerador de -20°C
+562,AVQ,NC,21-Jul-13,9:00,LOC,263,CR2314,2,A,0,0,0,0.25340756,m,,,,,6.04,35.6,36.21,4.09,3.09,4.99,5.08,5.04,5.04,60,61,60.5,22,1,11,yes,yes,yes,yes,7,R1-5 derecha
+660,MAS,RC,8-Mar-14,9:10,LOC,263,CR2314,0,0,0,0,0,-1.044811498,f,R,P,G,RPG,5.4,35.09,36.19,,,5.47,5.19,5.1,5.25,60,60,67.5,23.5,,,,,,,9,puntas de rectriz central muy desgastadas
+662,MAS,NC,8-Mar-14,11:16,LOC,295,CR5781,0,0,0,0,0,0.51293802,m,W,B,P,WBP,5.71,37.38,38.38,,,5.46,5.32,5.04,5.27,60,60,67,26,,,yes,,,,,"en la red estaba con GWR, debido a persecucion"
+673,MAS,RC,12-Mar-14,8:35,LOC,295,CR5781,,,,,,,,W,B,P,WBP,,,,,,,,,,,,,,,,,,,,,
+483,MAS,RC,24-May-13,9:00,LSU,114,A49278,0,0,0,0,0,3.634815513,m,G,W,G,GWG,6.4,38.83,39.11,4.04,3.02,5.24,4.98,5.27,5.16,62.5,63,66,28,63,69,yes,yes,yes,yes,13.5,"Blood sample taken, band was removed toes lost movement can be identified by the leg pictures were taken"
+485,AVQ,RC,26-May-13,8:00,LSU,156,CR2653,3,s P7-6,0,0,0,1.273216313,m,R,G,R,RGR,6.59,37.56,38.7,3.93,3.1,5.75,5.86,5.44,5.68,58.5,59,68,24,79,85,YES,yes,yes,yes,11,"Blood sample taken, band was removed toes lost movement can be identified by the leg pictures were taken"
+654,MAS,RC,5-Mar-14,8:40,LSU,197,CR2348,1,0,0,2.54,2,2.667001017,m,P,R,B,PRB,6.12,37.15,37.84,,,5.7,5.36,5.24,5.43,63,63.5,59,36,1,23,,,,,10,
+652,MAS,RC,4-Mar-14,11:10,LSU,210,CR2393,0,0,0,0,0,2.586253025,m,B,Y,B,BYB,6.5,37.89,38.34,,,5.43,5.45,5.62,5.5,61,61,66,26,34,38,,,,,14,
+482,MAS,RC,24-May-13,9:00,LSU,212,CR2629,,,,,,,,P,R,W,PRW,5.78,,,,,,,,,,,,,61,64,,yes,yes,yes,,Has both tags
+650,MAS,RC,4-Mar-14,10:10,LSU,212,CR2629,0,0,1,4.1,5,-0.406198021,f,B,G,P,BGP,5.61,36.88,37.39,,,5.22,5.13,4.98,5.11,59,59,61,26,29,33,,,,,,
+484,MAS,NC,24-May-13,9:45,LSU,234,CR2335,1,0,0,21.04,60,2.752188796,m,R,P,G,RPG,6.53,36.99,37.71,4.24,3.09,5.52,5.68,5.68,5.63,62,62,68,26.5,68,74,yes,yes,yes,yes,9,Blood sample taken
+653,MAS,RC,4-Mar-14,11:10,LSU,234,CR2335,1,0,0,0,0,2.29917327,m,G,W,R,GWR,6.37,38.89,39.28,,,5.62,5.69,5.58,5.63,60,61,62,26,39,45,,,,,11,rectriz central MUY desgastada
+655,MAS,RC,5-Mar-14,8:40,LSU,234,CR2335,,,,,,,,G,W,R,GWR,,,,,,,,,,,,,,,,,,,,,uplifting power video taken
+486,AVQ,NC,26-May-13,8:40,LSU,235,CR2396,0,0,0,9.84,15,1.825346753,m,Y,G,Y,YGY,5.84,39.79,39.76,3.56,2.74,5.19,5.04,5.18,5.14,60,61,66.5,26,87,92,yes,yes,yes,yes,10,Blood sample taken
+648,MAS,RC,4-Mar-14,8:00,LSU,235,CR2396,0,0,0,0,0,2.784818911,m,G,R,G,GRG,6.83,38.85,39.6,,,4.59,5.34,5.38,5.1,59.5,60,64.5,25,1,11,,,,,,no se tomo foto de tag
+649,MAS,NC,4-Mar-14,8:00,LSU,293,CR5708,0,0,0,0,0,0.555193126,m,R,B,W,RBW,5.88,36.85,37.59,,,5.4,5.65,5.38,5.48,60,60,65,25,12,21,yes,,,,11,
+656,MAS,RC,5-Mar-14,9:00,LSU,293,CR5708,,,,,,,,R,B,W,RBW,,,,,,,,,,,,,,,,,,,,,
+651,MAS,NC,4-Mar-14,10:10,LSU,294,CR5709,0,0,0,0,0,3.906695769,m,W,B,W,WBW,6.57,37.65,39.61,,,5.68,5.25,5.45,5.46,63.5,64,66,27,22,28,yes,,,,10,el video de uplifting power se menciono como si fuera cr2326
+473,MAS,NC,17-May-13,9:10,SAT,226,CR2400,0,0,2,0,0,-0.864460495,f,R,W,G,RWG,5.41,35.45,36.8,3.63,2.87,5.4,5.35,5.03,5.26,60,61,66,27,`1,13,yes,yes,yes,yes,9,Blood sample taken
+476,AVQ,RC,20-May-13,9:00,SAT,226,CR2400,,,,,,,,R,W,G,RWG,,,,,,,,,,,,,,14,27,,,,,,
+575,AVQ,RC,24-Jul-13,9:10,SAT,226,CR2400,4,S P7-5,1,0,0,,,,,,,6.4,,,,,,,,,,,,,16,24,,,,,,
+583,AVQ,RC,1-Aug-13,8:10,SAT,226,CR2400,4,S P7-6 T1y5,1,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,
+474,AVQ,NC,18-May-13,8:51,SAT,227,CR2399,0,0,1,31.3,90,2.032822631,m,Y,G,Y,YGY,6.35,37.8,39.75,3.91,3.33,5.22,5.4,4.79,5.14,60.5,62,69,26,,,yes,yes,yes,yes,9,Blood sample taken
+570,AVQ,RC,23-Jul-13,7:40,SAT,227,CR2399,2,0,1,,,,,,,,,6.4,,,,,,,,,,,,,1,8,,,,,,30% de corrugacion retenida
+579,AVQ,RC,1-Aug-13,7:30,SAT,227,CR2399,,,,,,,,,,,,,,,,,,,,,,,,,1,5,,yes,yes,yes,,
+795,AVQ,RC,8-May-14,9:50,SAT,227,CR2399,1,0,1,0,0,1.741749506,m,R,,,R,6.06,38.8,39.05,,,5.52,5.57,5.47,5.52,60,60.5,71,27,,,YES,,,,15,left rectriz is shorter than right
+797,AVQ,RC,9-May-14,8:30,SAT,227,CR2399,,,,,,NC,NC,R,,,,6.48,,,,,,,,,,,,,,,,,,,,
+475,AVQ,NC,18-May-13,8:51,SAT,228,CR2369,1,0,0,20.98,60,0.161555442,m,P,W,G,PWG,6.18,36.04,37.39,3.1,2.98,5.18,5.12,5.45,5.25,59,60.5,62,25,,,yes,yes,yes,yes,10,Blood sample. Pluma cola con un pedazo extra medio 62
+477,MAS,NC,20-May-13,10:15,SAT,229,CR2363,0,0,2,0,0,-0.122987634,f,G,Y,B,GYB,5.81,36.77,37.61,4.07,2.98,4.93,4.99,4.97,4.96,59,59.5,,,28,32,yes,yes,yes,yes,13,Lost central rectrices. NO external or central rectriz will be measured because of molting
+478,MAS,NC,21-May-13,8:10,SAT,230,CR2371,0,0,2,0,0,0.080587038,m,W,Y,W,WYW,5.72,36.97,38.52,3.9,2.9,5.41,5.12,5.61,5.38,59.5,60,65.5,27.5,35,38,yes,yes,yes,yes,15,Blood sample taken
+571,AVQ,RC,23-Jul-13,7:40,SAT,230,CR2371,1,S P2,3,,,,,,,,,6.31,,,,,,,,,,,,,9,,,,,,,
+574,AVQ,RC,24-Jul-13,9:10,SAT,230,CR2371,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,P3 con hueco pero sin cañon en aparente crecimiento
+479,MAS,NC,21-May-13,8:50,SAT,231,CR2381,1,0,3,0,0,1.816262723,m,Y,B,P,YBP,5.84,37.46,38.51,3.9,2.87,5.38,5.21,5.21,5.27,62,63,58,27,39,43,yes,yes,yes,yes,8,Blood sample taken
+568,AVQ,RC,22-Jul-13,9:00,SAT,231,CR2381,4,S P7 A ,3,,,,,,,,,6.35,,,,,,,,,,,,,,,,,,,,muda asimetrica T4 derecha y T4 y T1 izquierda
+573,AVQ,RC,24-Jul-13,8:10,SAT,231,CR2381,4,S P7,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"T1 y 5 izquierda; T5 derecha, T4 izquierda sin plumas en el raquiz"
+796,AVQ,RC,8-May-14,9:50,SAT,231,CR2381,0,0,3,0,0,1.362048351,m,Y,R,B,YRB,5.74,38.56,39.33,,,5.07,5.25,5.29,5.2,60.5,61,64,27,,,YES,,,,14,"no claw in central finger, took flight video but 0 good flights"
+480,MAS,NC,21-May-13,8:50,SAT,232,CR2373,3,S,1,0,0,-1.090961889,f,G,W,G,GWG,5.98,37.31,37.78,3.86,2.95,5.04,5.15,4.82,5,56.15,57,64,29,44,47,yes,yes,yes,yes,13,Blood sample taken
+481,MAS,NC,22-May-13,7:40,SAT,233,CR2375,1,S P5-3,2,0,0,-0.131307078,f,B,P,B,BPB,5.79,37.98,38.33,3.97,2.89,6.15,5.88,5.99,6.01,58,60,65.5,25,48,53,yes,yes,yes,yes,14,Blood sample taken
+564,AVQ,NC,22-Jul-13,8:10,SAT,264,PG0113,0,0,1,31,90,0.820377204,m,,,,,5.93,37.25,37.73,3.83,3.07,5.24,5.36,5.03,5.21,60,60.5,66,26.5,19,39,yes,yes,yes,yes,no,
+565,AVQ,NC,22-Jul-13,8:10,SAT,265,CR2313,0,0,0,0,0,0.304068548,m,,,,,5.51,38,38.05,4.49,3.09,5.14,5.23,5.13,5.17,59.7,60.1,64.3,26.1,4x,47,yes,yes,yes,yes,12,blood sample taken
+584,AVQ,RC,1-Aug-13,8:10,SAT,265,CR2313,0,0,2,,0,,,,,,,,37.54,37.81,4.09,3.18,,,,,,,,,,,,,,,,
+800,MAS,RC,10-May-14,8:05,SAT,265,CR2313,0,0,3,0,0,-0.181904073,f,G,B,R,GBR,5.63,37.3,38.01,,,5.22,5.3,5.26,5.26,59,60,64,27,,,YES,,,,12,Muestrea de polen contaminada el vial estaba sucio
+566,AVQ,NC,22-Jul-13,8:10,SAT,266,CR2315,2,0,2,21.58,70,1.847959037,m,,,,,6.17,37.36,38.63,4.24,3.13,5.34,5.3,5.26,5.3,61.1,61.5,67,26.1,40,4x,yes,yes,yes,yes,no,blood sample taken
+567,AVQ,NC,22-Jul-13,8:10,SAT,267,CR2316,2,0,1,0,0,1.143693455,m,,,,,6.18,38.2,38.41,4.41,3.06,5.8,5.7,5.71,5.74,59,60.1,67,26,48,52,no,yes,yes,yes,9,blood sample taken
+577,AVQ,RC,24-Jul-13,10:20,SAT,267,CR2316,2,0,1,,0,,,,,,,,38.88,39.31,4.05,2.99,,,,,,,,,,,yes,,,,,
+581,AVQ,RC,1-Aug-13,8:10,SAT,267,CR2316,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"PICO duro, corrugaciones retenidas Ojo"
+791,AVQ,RC,8-May-14,7:50,SAT,267,CR2316,2,S P4-1,1,0,0,1.061848621,m,Y,,,Y,6.18,38.02,38.86,,,5.75,5.2,5.74,5.56,59,59.5,66,25,,,,,,,14,"front tag has a gray glue dot in the middle, tips of tail worn-out"
+569,AVQ,NC,22-Jul-13,9:00,SAT,268,CR2633,1,0,2,15.17,50,2.829641373,m,,,,,6.17,39.75,40.6,3.89,2.92,5.7,5.51,5.85,5.69,60.9,61.2,64,25.1,53,57,yes,yes,yes,yes,6,blood sample taken
+576,AVQ,RC,24-Jul-13,10:20,SAT,268,CR2633,1,0,2,,50,,,,,,,,39.45,40.06,3.92,2.95,,,,,,,,,,,,,,,,
+580,AVQ,RC,1-Aug-13,7:30,SAT,268,CR2633,1,a,2,,50,,,,,,,,,,,,,,,,,,,,,,,,,,,r5 IZQ growing
+572,AVQ,NC,23-Jul-13,7:40,SAT,269,CR2317,1,0,0,25.26,93,-0.188432513,f,,,,,6.27,35.98,36.3,4.19,3.14,4.95,5.01,4.92,4.96,58.1,59.1,65,27.1,,21,yes,yes,yes,yes,11,blood sample taken
+582,AVQ,RC,1-Aug-13,8:10,SAT,269,CR2317,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+578,AVQ,NC,24-Jul-13,10:20,SAT,270,CR2604,0,0,0,24.6,80,2.764984877,m,,,,,6.33,37.52,37.6,3.9,3.11,5.13,5.23,5.29,5.22,62.2,63,68,26,25,,yes,yes,yes,yes,7,
+798,AVQ,RC,9-May-14,9:30,SAT,335,CR0282,,,,,,NC,NC,P,W,R,PWR,5.77,,,,,,,,,,,,,,,,,,,,
+792,AVQ,NC,8-May-14,7:50,SAT,336,CR5723,1,0,0,26.77,90,-0.849040135,f,B,,,B,5.51,36.85,37.84,,,5.31,5.27,5.02,5.2,58.5,59,63,26,,,YES,,,,9,
+793,AVQ,NC,8-May-14,8:57,SAT,337,CR5743,0,0,2,0,0,0.665808548,m,G,,,G,6.25,37.47,38.33,,,4.9,4.94,4.91,4.92,58.5,59,63,25,,,YES,,,,7,
+794,AVQ,NC,8-May-14,9:50,SAT,338,CR5763,1,0,1,0,0,0.24382,m,G,W,G,GWG,5.79,37.65,38.19,,,5.47,5.88,5.22,5.52,59,60,66,26,,,YES,,,,6,wound in his bill
+799,AVQ,RC,9-May-14,10:05,SAT,338,CR5763,,,,,,NC,NC,G,W,G,GWG,5.84,,,,,,,,,,,,,,,,,,,,
+801,AVQ,NC,24-May-14,10:30,SAT,339,CR5773,1,0,1,0,0,NC,NC,,,,,,,,,,,,,,,,,,,,,,,,,"Muestra de sangre, capture with a vertical trap"
+969,MAS,RC,17-Jul-19,8:23,SAT,389,CR5822,,,,,,NC,NC,P,,,P,6.1,,,,,,,,,,,,,,,,,,,,
+973,MAS,RC,19-Jul-19,7:14,SAT,389,CR5822,,,,,,NC,NC,P,,,P,5.99,,,,,,,,,,,,,,,,,,,,
+976,MAS,RC,19-Jul-19,8:20,SAT,399,CR5899,,,,,,NC,NC,P,Y,P,PYP,5.68,,,,,,,,,,,,,,,,,,,,"new color tags, lost previous tags"
+970,MAS,NC,17-Jul-19,8:23,SAT,404,CR5765,2,0,,,0,1.350556787,m,Y,,,Y,5.86,36.94,37.78,,,,,,,61.5,62,68.5,28,,,,,,,,
+974,PGG,RC,19-Jul-19,8:20,SAT,404,CR5765,,,,,,NC,NC,Y,,,Y,5.83,,,,,,,,,,,,,,,,,,,,
+971,PGG,NC,17-Jul-19,8:23,SAT,405,CR5794,3,S,,,0,2.167183002,m,R,,,R,6.49,38.16,40.19,,,,,,,60,62,59,35,,,,,,,,molt secondaries both wings
+972,MAS,NC,17-Jul-19,9:18,SAT,406,CR5725,0,S,,,0,0.53868808,m,W,Y,P,WYP,6.07,37.85,38.88,,,,,,,58.5,60,64,28,,,,,,,,"band was changed (CR5746 discarded, blurry), central rectriz worn out, cloacal protuberance big, molt secondary simmetric"
+975,MAS,RC,19-Jul-19,8:20,SAT,406,CR5725,,,,,,NC,NC,W,Y,P,WYP,5.92,,,,,,,,,,,,,,,,,,,,"front tag fell off, not replaced"
+977,PGG,NC,19-Jul-19,8:41,SAT,407,CR5812,0,0,,,0,2.473230069,m,G,R,Y,GRY,6.25,37.98,39.74,,,,,,,61.5,62,67,26,,,,,,,,
+978,PGG,NC,19-Jul-19,9:18,SAT,408,CR5776,1,0,,,20,1.250846628,m,Y,G,Y,YGY,6.26,36.41,37.21,,,,,,,60.5,60.5,67,25,,,,,,,,
+979,PGG,NC,19-Jul-19,9:18,SAT,409,CR5775,0,0,,,10,-1.408124596,f,P,Y,R,PYR,5.68,36.73,38.37,,,,,,,57,59,68,27,,,,,,,,
+980,PGG,NC,19-Jul-19,9:18,SAT,410,CR5766,0,0,,,30,1.351552074,m,Y,B,Y,YBY,5.98,39.39,40.41,,,,,,,59,60,68,26,,,,,,,,
+981,MAS,NC,19-Jul-19,10:45,SAT,411,CR5755,0,0,,,90,0.114430985,m,G,Y,G,GYG,5.61,36.87,37.37,,,,,,,60,60,65,26,,,,,,,,
+432,AVQ,NC,21-Mar-13,8:30,SHO,207,CR2388,2,s-r1,0,28.3,90,0.220116731,m,,,,,6.69,34.3,35.98,,,6.18,5.34,5,5.51,59,59,,25,,,no,yes,yes,yes,9,
+862,ACP,RC,23-Jan-15,10:00,SHO,31, A49339 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"atrapado por las toconas, Parcela de sucesion"
+861,ACP,RC,23-Jan-15,7:00,SHO,316,CR5772,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"atrapado por las toconas, Parcela de sucesion"
+863,ACP,RC,31-Jan-15,6:30,SHO,317,CR5752,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"atrapado por las toconas, Parcela de sucesion"
+93,MAS,RC,31-May-11,8:40,SHO,42, A49331 ,,,,,0,,, B , Y , B , BYB ,,,,,,,,,,,,,,138,, taken ,,,,," caught at the SHO 100 heliconia patches, succesional plots, boca juniors hummer "
+94,MAS,RC,31-May-11,9:15,SHO,49, A49340 ,,,,,0,4.22, m , B , R , Y , BRY ,7.4,37.04,38.24,5.01,3.62,5.96,,,5.96,61,62,,,,,,,,,, did not have central rectriz 
+92,MAS,NC,31-May-11,7:40,SHO,50, A49301 ,,,,,80,1.52, m , Y , W , P , YWP ,5.87,35.54,37.14,5.24,3.45,5.71,,,5.71,62,63,67,27.5,,, taken ,,,,," culmen partially translucent, moslty middle part, caught at the SHO 100 heliconia patches, succesional plots "
+95,MAS,NC,31-May-11,9:40,SHO,51, A49302 ,,,,,75,2.34, m , Y , W , O , YWO ,6.62,35.75,36.66,4.99,3.51,5.88,,,5.88,61.5,62,65,26,,248, taken ,,,,," the new ones were caught in the trails in between plots, the recaps fro CCL were caught on the SHO trail nets "
+96,MAS,NC,1-Jun-11,9:10,SHO,52, A49303 ,,,,,40,2.89, m , B , Y , O , BYO ,6.49,38.59,39.04,4.14,3.53,6.2,,,6.2,60,61,62,25,,, taken ,,,,, used in cage experiment test 
+222,MAS,NC,13-Apr-12,7:30,SJA,118, CR2695 ,,,,,5,2.1, m , R , Y , R , RYR ,6.22,37.28,37.86,4.12,3.33,5.68,,,5.68,61,61.5,64.5,25,119,142, taken ,,,,13, Blood sample was NOT taken; Take at a later date if recap. Feathers taken. 
+296,MAS,RC,26-May-12,9:40,SJA,118, CR2695 ,,,,,0,,, R , Y , R , RYR ,,,,,,,,,,,,,,61,67,,,,,,
+223,MAS,NC,13-Apr-12,8:05,SJA,119, CR2668 ,,,,,5,1.17, m , B , G , B , BGB ,5.81,37.3,37.92,3.74,3.17,5.12,,,5.12,60,61,63.5,26,143,159, taken ,,,,13, Blood sample was NOT taken; Take at a later date if recap. Feathers taken. 
+224,MAS,NC,13-Apr-12,8:05,SJA,120, CR2679 ,,,,,40,1.23, m , W , G , R , WGR ,5.85,36.72,37.26,3.35,2.84,5.37,,,5.37,61,61.5,64.5,27,160,176, taken ,,,,12, Blood sample was NOT taken; Take at a later date if recap. Feathers taken. 
+293,MAS,RC,26-May-12,7:30,SJA,120, CR2679 ,,,,,0,,, W , G , R , WGR ,,,,,,,,,,,,,,38,44,,,,,,
+305,MAS,RC,29-May-12,7:30,SJA,120,CR2679,,,,,0,,,W, G , R ,WGR,,,,,,,,,,,,,,,,,,,,,
+225,MAS,NC,13-Apr-12,8:05,SJA,121, CR2692 ,,,,,60,2.07, m , P , B , W , PBW ,6.32,36.25,37.02,3.96,3.01,5.51,,,5.51,61.5,62,69,26,177,195, taken ,,,,12, Blood sample was NOT taken; Take at a later date if recap. Feathers taken. 
+311,MAS,RC,1-Jun-12,8:30,SJA,121,CR2692,,,,,0,,,P,B,W,PBW,,,,,,,,,,,,,,,,,,,,,Blood taken with fancy Whatman paper. Died during processing by Xochitl
+226,MAS,NC,14-Apr-12,7:50,SJA,122, CR26-7 ,,,,,0,3.12, m , W , P ,W, WPW ,6.56,38.84,39.03,3.66,3.11,5.86,,,5.86,60.5,61,65,25,196,208,,,,,12," 25% molt, number on band is had to read, but cr26?7, blood taken "
+335,MAS,RC,22-Jun-12,9:00,SJA,122,CR26-7,0,0,,,0,,,,,,,5.98,,,,,,,,,,,,,48,54,,,,,,
+227,MAS,NC,14-Apr-12,7:50,SJA,123, CR2694 ,,,,,0,-0.3, f , P , G , P , PGP ,6.06,36.63,36.84,3.85,3.01,5.84,,,5.84,58,58,65,23,209,219,,,,,13, Molting prmary feathers- short wing 
+330,MAS,RC,22-Jun-12,7:40,SJA,123,CR2694,0,p9-p8,,,0,-3.35, f ,,,,,6.33,33.55,,,,,,,,,,,,14,17,,,,,,"by behavior seems to be a female, pretty calmed, 53 unflt. Wing, 54 flat wing (excluded due to wing molt)"
+228,MAS,NC,14-Apr-12,7:50,SJA,124, CR2610 ,,,,,0,1.82, m , G , Y , G , GYG ,6.07,38.36,38.46,4.18,2.96,5.99,,,5.99,60,60.5,63.5,26,220,236,,,,,14," blood taken, 150 mm body length "
+289,MAS,RC,26-May-12,7:30,SJA,124, CR2610 ,,,,,0,,, G , Y , G , GYG ,,,,,,,,,,,,,,2,10,,,,,,
+229,MAS,NC,14-Apr-12,8:30,SJA,125, CR2670 ,,,,,0,2.32, m , B , R , B , BRB ,5.9,38.34,39.07,4.34,3.37,6.14,,,6.14,61.5,62,67.5,26,237,251,,,,,13," Molting flight feathers, blood taken, 153 body length "
+307,MAS,RC,29-May-12,8:15,SJA,125,CR2670,,,,,0,,,B, R , B ,BRB,,,,,,,,,,,,,,11,21,,,,,,Replaced tags
+230,MAS,NC,14-Apr-12,8:30,SJA,126, CR2691 ,,,,,75,0.26, m , Y ,B, Y , YBY ,6.09,35.43,36.27,3.78,3.12,5.65,,,5.65,59.5,60,63,25,252,266,,,,,11," blood taken, 145 mm body length "
+306,MAS,RC,29-May-12,7:30,SJA,126,CR2691,,,,,0,,,Y,B, Y ,YBY,,,,,,,,,,,,,,4,10,,,,,,Replaced tags
+312,MAS,RC,2-Jun-12,10:50,SJA,126,CR2691,,,,,0,,,Y,B, Y ,YBY,,,,,,,,,,,,,,,,,,,,,"While getting bird out of net chest tag popped off, was replaced. "
+231,MAS,NC,14-Apr-12,8:30,SJA,127, CR2628 ,,,,,0,1.58, m , B , Y , R , BYR ,6.43,37.08,37.92,4.22,3.04,6.32,,,6.32,59.5,60,64,26,267,279,,,,,13," Blood taken, 154mm Body length "
+294,MAS,RC,26-May-12,7:30,SJA,127, CR2628 ,,,,,0,,, B , Y , R , BYR ,,,,,,,,,,,,,,45,51,,,,,," Molting secondary feathers, body molt 3% "
+304,MAS,RC,29-May-12,7:30,SJA,127,CR2628,,,,,0,,,B,Y, R ,BYR,,,,,,,,,,,,,,,,,,,,,First specimen to have tag super-glued to chest. 
+232,MAS,NC,14-Apr-12,10:00,SJA,128, CR2689 ,,,,,0,1.76, m , W ,B, G , WBG ,5.68,38.51,39.12,4.05,3.91,5.32,,,5.32,61,61.5,64,26,280,292,,,,,13," blood taken, 149 mm body length "
+290,MAS,RC,26-May-12,7:30,SJA,128, CR2689 ,,,,,0,,, W ,B, G , WBG ,,,,,,,,,,,,,,11,21,,,,,,
+300,MAS,RC,27-May-12,7:10,SJA,128,CR2689,,,,,0,,,W,B,G,WBG,,,,,,,,,,,,,,,,,,,,,blood was taken
+303,MAS,RC,29-May-12,7:30,SJA,128,CR2689,,,,,0,,,W,B,G,WBG,,,,,,,,,,,,,,,,,,,,,Tags were fine.
+339,MAS,RC,24-Jun-12,8:40,SJA,128,CR2689,1,0,,,3,,,W,B,G,WBG,7.15,,,,,,,,,,,,,205,207,,,,,,"Still had front tag, was removed, skin a little irritated due to super glue."
+233,MAS,NC,15-Apr-12,8:30,SJA,129, CR2699 ,,,,,0,0.26, m , G , R , G , GRG ,6.05,36.15,37.18,4.35,3.19,5.27,,,5.27,59.5,60,63,25.5,293,309,,,,,10," left wing measured / right wing tip broken, blood taken "
+234,MAS,RC,15-Apr-12,9:20,SJA,130, CR0253 ,,,,,0,0.3, m , P , R , G , PRG ,6.04,36.85,37.07,4.01,2.93,5.59,,,5.59,58.5,59,64,25,312,324,,,,,12," New Capture, but banded previously by another investigator. Blood taken, Molting primaries with 15% of body molt "
+235,MAS,NC,15-Apr-12,10:00,SJA,131, CR2660 ,,,,,0,0.31, m , G , P , Y , GPY ,5.88,36.31,37.38,3.94,2.96,5.55,,,5.55,59,60,69,27,325,334,,,,,12, blood taken 
+292,MAS,RC,26-May-12,7:30,SJA,131, CR2660 ,,,,,0,,, G , P , Y , GPY ,,,,,,,,,,,,,,32,37,,,,,,
+333,MAS,RC,22-Jun-12,8:00,SJA,131,CR2660,,,,,0,,,G, P , Y ,GPY,5.99,,,,,,,,,,,,,32,39,,,,,,"Still had both tags, skin was not irritated by super glue"
+336,MAS,RC,24-Jun-12,6:45,SJA,131,CR2660,,,,,0,,,,,,,,,,,,,,,,,,,,,192,,,,,,Only puncture video was taken. 
+291,MAS,NC,26-May-12,7:30,SJA,155, CR2647 ,,,,,0,-0.43, f , Y , R , Y , YRY ,5.99,35.44,36.44,3.93,3.06,5.27,,,5.27,58.5,59,64.5,26,22,31,,,,,12, 5 percent of bady molt and wear in primaries 
+302,MAS,RC,29-May-12,7:30,SJA,155,CR2647,,,,,0,,,Y, R , Y ,YRY,,,,,,,,,,,,,,,,,,,,,"Had both tags, added more glue"
+331,MAS,RC,22-Jun-12,8:00,SJA,155,CR2647,1,0,,,0,,,Y, R , Y ,YRY,6.12,,,,,,,,,57.5,58,,,18,25,,,,,,"Primary wear so short wing length/ still had both tags back and front tag, were removed"
+295,MAS,NC,26-May-12,7:30,SJA,156, CR2653 ,,,,,20,0.64, m , R ,B, R , RBR ,5.92,36.88,37.37,3.77,3.23,5.61,,,5.61,59.5,60,65.5,25,52,60,,,,,11,
+332,MAS,RC,22-Jun-12,8:00,SJA,156,CR2653,0,0,,,10,,,,,,,5.94,,,,,,,,,,,,,26,31,,,,,,"Did not puncture plastic, bill tip bent"
+297,MAS,NC,26-May-12,9:40,SJA,157, CR2654 ,,,,,0,3, m , B , Y , B , BYB ,6.35,37.04,37.61,3.4,3.12,5.97,,,5.97,62,63,68,27,68,80,,,,,12,
+298,MAS,NC,26-May-12,9:40,SJA,158, CR2666 ,,,,,0,1.09, m , W ,B,W, WBW ,6.17,36.97,38.05,3.84,2.83,5.34,,,5.34,59,60,65,27,81,89,,,,,14,
+299,MAS,NC,27-May-12,7:10,SJA,159,CR2611,,,,,15,2.08, m ,P,Y, P ,PYP,6.22,37.23,37.56,3.76,2.77,4.91,,,4.91,61,61.5,66.5,26.5,4,14,,,,,11,
+308,MAS,RC,29-May-12,8:50,SJA,159,CR2611,,,,,0,,,P,Y, P ,PYP,,,,,,,,,,,,,,,,,,,,,"Had both tags, added more glue"
+334,MAS,RC,22-Jun-12,8:30,SJA,159,CR2611,0,0,,,3,,,P,Y, P ,PYP,6.33,,,,,,,,,,,,,40,47,,,,,,"Still had back tag, was removed"
+301,MAS,NC,27-May-12,8:58,SJA,160,CR2606,,,,,70,2.48, m , R ,W, P ,RWP,6.25,36.26,37.86,3.86,2.96,5.83,,,5.83,62.5,63,66,26.5,15,23,,,,,12,
+309,MAS,NC,1-Jun-12,7:30,SJA,161,CR2603,,,,,0,1.22, m ,B, P , B ,BPB,6.24,35.27,36.02,4.12,3.18,5.32,,,5.32,61,61.5,67.5,28,13,35,,,,,12,Central rectriz had heavy wear
+310,MAS,NC,1-Jun-12,7:30,SJA,162,CR2614,,,,,5,2.51, m ,Y, W , Y ,YWY,5.88,38.85,39.14,4.03,3.05,5.29,,,5.29,61,62,65,26,36,42,,,,,14,
+329,MAS,NC,22-Jun-12,7:00,SJA,169,CR2621,0,0,,,75,1.2, m ,,,,,6.1,36.31,37.45,3.78,2.95,5.87,,,5.87,60.5,61,68,27,1,13,,,,,13,"Did not puncture plastic, only in trial before last one"
+337,MAS,RC,24-Jun-12,7:15,SJA,169,CR2621,,,,,0,,,,,,,6.36,,,,,,,,,,,,,193,194,,,,,,Only the first two punctured plastic
+338,MAS,NC,24-Jun-12,7:55,SJA,170,CR2642,0,0,,,25,-2.4, f ,,,,,5.64,34.12,34.52,3.5,2.94,5.67,,,5.67,57,57.5,63.5,25.5,195,204,,,,,10,"1,3,4, and 5 punctured plastic."
+340,MAS,NC,24-Jun-12,8:40,SJA,171,CR2664,0,0,,,5,-0.36, f ,,,,,5.74,35.93,36.07,3.9,3.19,5.45,,,5.45,59,59.5,66,26,208,219,,,,,11,
+341,MAS,NC,24-Jun-12,9:50,SJA,172,CR2676,0,0,,,75,2.3, m ,,,,,6.18,38.43,38.79,3.86,2.96,6,,,6,60,61,64.5,26,220,235,,,,,11,"Did not puncture plastic, bill tip bent"
+453,AVQ,RC,29-Apr-13,14:00,SJA,118,CR2695,0,0,0,0,0,4.192234132,m,Y,B,P,YBP,7.06,39.37,40.41,4.2,3.25,5.99,5.28,5.76,5.68,61,62,65,26,,,no,yes,yes,yes,11,Blood sample taken.
+497,AVQ,RC,27-Jun-13,8:40,SJA,118,CR2695,,,,,,,,Y,B,P,YBP,,,,,,,,,,,,,,,,,,,,,Paste front tag
+503,AVQ,RC,27-Jun-13,8:40,SJA,118,CR2695,,,,,,,,Y,B,P,YBP,,,,,,,,,,,,,,,,,,,,,
+525,AVQ,RC,12-Jul-13,10:00,SJA,122,CR2309,1,0,0,0,0,,,,,,,6.17,40.23,41.02,3.85,3.08,5.42,5.18,5.27,5.29,61,62.2,67,26,27,31,yes,yes,yes,yes,13,"blood sample taken, cambio de anillo por no tener todos los numeros y por que no estaba completamente cerrado CR26-7"
+466,AVQ,RC,10-May-13,7:50,SJA,124,CR2610,1,0,0,0,0,3.832602276,m,R,Y,B,RYB,6.4,40.42,41.28,3.95,3.2,5.94,5.45,5.4,5.6,61.5,63,64,27,,,no,yes,yes,yes,15,Blood sample taken
+536,AVQ,RC,14-Jul-13,8:20,SJA,124,CR2610,0,0,0,0,0,,,R,Y,B,RYB,6.53,39.67,39.98,3.77,3.27,,,,,60.5,61,,,,,,,,,,
+700,AVQ,RC,27-Mar-14,8:15,SJA,124,CR2610,0,0,0,4.42,6,2.658354012,m,W,B,Y,WBY,6.05,39.12,39.34,,,5.27,5.14,5.32,5.24,61.5,62,63,26,,,,,,,15,"corrugation retained, bad rehearsal in uplift video experiment, took 4 mist nets to catch it"
+454,AVQ,RC,29-Apr-13,15:30,SJA,126,CR2691,3,S P6-5,0,3.49,3,1.959614961,m,G,P,R,GPR,6.42,37.96,38.47,3.45,3,5.3,5.16,5.12,5.19,60,61,64,25,,,yes,yes,yes,yes,11,
+447,AVQ,RC,26-Apr-13,7:30,SJA,131,CR2660,1,0,0,5.21,5,1.792517775,m,G,W,P,GWP,6.07,37.72,38.04,3.32,2.82,3.73,3.38,2.83,3.31,61,61,66,25,,,yes,yes,no,yes,14,
+450,AVQ,RC,28-Apr-13,8:30,SJA,131,CR2660,,,,,,,,G,W,P,GWP,,,,,,,,,,,,,,,,,,,,,
+527,AVQ,RC,13-Jul-13,7:10,SJA,131,CR2660,,,,,,,,P,W,G,PWG,,,,,,,,,,,,,,,,,,,,8,left wing P8 amd P6 broken
+680,MAS,RC,18-Mar-14,7:35,SJA,131,CR2660,1,0,0,0,0,2.005449305,m,G,R,Y,GRY,6.09,36.96,37.25,,,5.42,5.31,5.23,5.32,62,62.5,,27.5,,,,,,,13,"flight videos not sure if it was totally in field of view, lost central rectriz in the hand of bander"
+697,AVQ,RC,26-Mar-14,8:30,SJA,131,CR2660,,,,,,NC,NC,G,R,Y,GRY,,,,,,,,,,,,,,,,,,,,,"second uplift experiment done, and pollen sample"
+710,KWJ,RC,1-Apr-14,8:55,SJA,131,CR2660,,,,,,NC,NC,G,R,Y,GRY,6.25,,,,,,,,,,,,,,,,,,,,pollen sample taken
+713,KWJ,RC,2-Apr-14,9:30,SJA,131,CR2660,,,,,,NC,NC,G,R,Y,GRY,6.01,,,,,,,,,,,,,,,,,,,,"pollen sample taken, the bird moved to the station for smart feeders testing - external tagging (back feathers)"
+456,MAS,RC,30-Apr-13,9:00,SJA,155,CR2647,1,S P1-3,0,0,0,0.426933239,m,R,G,R,RGR,6.05,37.1,38.25,4.07,3.15,5.2,5.49,5.15,5.28,59,60,65,29,7,12,yes,yes,yes,yes,12,Blood sample taken.
+511,AVQ,RC,8-Jul-13,8:30,SJA,155,CR2647,2,S P10 ,0,,,,,R,G,R,RGR,6.27,,,,,,,,,,,,,,,,,,,,parece q P8 tambien pero en la deracha es más visible y todas las rectrices excepto r5 externa izq
+692,AVQ,RC,23-Mar-14,10:45,SJA,155,CR2647,0,R1-left,0,5.08,9,0.32303644,m,P,W,G,PWG,5.77,37.32,38.26,,,5.88,5.09,5.86,,59.5,60,65.5,25.1,,,,,,,14,9% corrugation retained
+455,MAS,RC,30-Apr-13,9:00,SJA,158,CR2666,0,0,0,0,0,1.440882498,m,P,G,P,PGP,5.73,36.46,37.51,3.4,2.43,4.53,5.11,4.73,4.79,62.5,63,64,27,1,6,yes,yes,yes,yes,11.5,Blood sample taken.
+515,AVQ,RC,9-Jul-13,8:10,SJA,158,CR2666,3,s P6-4,0,,,,,P,G,P,PGP,6.64,,,,,,,,,,,,,16,17,,,yes,yes,,
+685,MAS,RC,21-Mar-14,7:45,SJA,158,CR2666,0,0,,0,0,1.861307656,m,R,B,Y,RBY,5.88,37.99,38.95,,,5.53,5.16,5.29,5.33,61.5,62,65,27,,,yes,,,,,did not take pics or madible cuase strong rain
+461,MAS,RC,6-May-13,10:20,SJA,162,CR2614,0,0,1,0,0,1.573421187,m,G,B,W,GBW,5.8,37.65,39.31,3.97,3.03,5.05,5.23,5.12,5.13,61.5,62,66,26.5,,,yes,yes,yes,yes,13,Blood sample taken
+499,AVQ,RC,29-Jun-13,8:00,SJA,162,CR2614,,,,,,,,G,B,W,GBW,,,,,,,,,,,,,,,,,,,,,Paste front tag
+505,AVQ,RC,29-Jun-13,8:05,SJA,162,CR2614,,,,,,,,G,B,W,GBW,,,,,,,,,,,,,,,,,,,,,
+512,AVQ,RC,8-Jul-13,8:30,SJA,162,CR2614,1,0,0,0,0,,,G,B,W,GBW,6.31,,,,,,,,,,,,,5,7,,,yes,,,
+705,AVQ,RC,29-Mar-14,8:15,SJA,162,CR2614,0,0,1,0,0,3.687040471,m,G,B,W,GBW,6.81,38.02,38.17,,,5.58,5.13,5.49,5.4,62,62.2,66.8,26.1,,,,,,,13,White mark base of top of bill; took 6 mist nets to catch
+675,MAS,RC,17-Mar-14,7:45,SJA,205,CR2626,2,0,0,0,0,2.279694967,m,B,R,B,BRB,6.17,37.27,38.44,,,5.28,5.34,5.47,5.36,62,63,69,27.5,,,,,,,11,
+706,AVQ,RC,31-Mar-14,7:15,SJA,205,CR2626,,,,,,1.822561623,m,B,R,B,BRB,6.32,36.87,37.8,,,5.75,5.61,5.48,5.61,61,,67.5,28,,,,,,,,
+448,AVQ,NC,27-Apr-13,7:05,SJA,213,CR2649,3,0,0,14.93,50,0.638402935,m,P,R,B,PRB,6.02,36.52,39.23,3.27,2.89,5.42,6.31,5.39,5.71,60,61,67,25,,,yes,yes,yes,yes,9,Blood taken
+500,AVQ,RC,29-Jun-13,8:39,SJA,213,CR2649,,,,,,,,P,R,B,PRB,,,,,,,,,,,,,,,,,,,,,Paste front tag
+506,AVQ,RC,29-Jun-13,8:39,SJA,213,CR2649,,,,,,,,P,R,B,PRB,,,,,,,,,,,,,,,,,,,,,
+510,AVQ,RC,8-Jul-13,8:30,SJA,213,CR2649,3,0,1,0,0,,,P,R,B,PRB,6.07,,,,,,,,,61,62,68,24,,,,,,,,
+449,AVQ,NC,27-Apr-13,10:15,SJA,214,CR2349,1,a-r3(derecha),0,4.17,4,2.103106633,m,W,B,W,WBW,6.18,38,38.69,3.94,3.2,5.72,5.51,5.53,5.59,61,62,65,26,,,yes,yes,yes,yes,11,Blood taken
+451,AVQ,NC,28-Apr-13,8:30,SJA,215,CR2340,0,0,0,4.23,4,0.606505119,m,B,Y,G,BYG,5.73,38.09,39.99,3.52,2.9,5.17,5.9,6.19,5.75,59.5,60,65.5,26,,,yes,yes,yes,yes,13,Blood taken
+507,AVQ,RC,4-Jul-13,8:31,SJA,215,CR2340,,,,,,,,P,Y,G,PYG,,,,,,,,,,,,,,,,,,,,,
+683,MAS,RC,19-Mar-14,9:45,SJA,215,CR2340,0,0,0,4.43,2,1.453250044,m,B,G,B,BGB,5.85,37.78,38.61,,,5.18,5.14,5.21,5.18,61,62,66.5,25.5,,,,,,,11,
+714,KWJ,RC,3-Apr-14,9:00,SJA,215,CR2340,,,,,,NC,NC,B,G,B,BGB,,,,,,,,,,,,,,,,,,,,,"pollen sample, the bird moved to the station for smart feeders testing; dead in the cage "
+452,AVQ,NC,28-Apr-13,9:00,SJA,216,CR2669,4,a,0,0,0,,,R,B,W,RBW,6.15,38.23,39.39,3.79,3.07,6.03,5.18,5.57,5.59,58,58,64,24,,,yes,yes,yes,yes,13,"Blood taken. No se tomo exposed culmen por que tenia muchos cañones de plumas, ala derecha P5-P1 , ala izquierda P6-P1. El culmen se pudo tomar el 9-May-13"
+457,AVQ,RC,2-May-13,8:00,SJA,216,CR2669,,,,,,,,R,B,W,RBW,,,,,,,,,,,,,,1,8,,,,,,
+465,AVQ,RC,9-May-13,15:30,SJA,216,CR2669,3,S P6-5,0,0,0,,,R,B,W,RBW,,38.23,,,,,,,,,,,,,,,,,,,
+520,AVQ,RC,12-Jul-13,8:10,SJA,216,CR2669,3,S P9,0,0,0,,,,,,,6.06,,,,,,,,,,,,,9,12,,,yes,,,
+533,AVQ,RC,14-Jul-13,7:40,SJA,216,CR2669,,,,,,,,,,,,6.27,38.66,39.52,,,,,,,59.5,60,,,,,,,,,,
+534,AVQ,RC,14-Jul-13,8:15,SJA,216,CR2669,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+698,AVQ,RC,26-Mar-14,8:30,SJA,216,CR2669,0,0,0,0,0,0.835641277,m,P,Y,R,PYR,5.83,37.65,38.86,,,5.38,5.33,5.6,5.44,60,60.1,63,25,,,,,,,12,"bad uplift power, white dot on top (base of mandibule), right P10  broken, about 4 videos of flight all bad"
+458,AVQ,NC,2-May-13,8:50,SJA,217,CR2394,2,0,0,21.44,60,0.081882744,m,B,G,B,BGB,5.57,38.1,38.62,3.9,3.04,6.06,5.28,5.21,5.52,59,60,66,26,8,14,yes,yes,yes,yes,9,Blood sample  taken
+462,AVQ,RC,7-May-13,9:00,SJA,217,CR2394,,,,,,,,B,G,B,BGB,,,,,,,,,,,,,,,,,,,,,
+522,AVQ,RC,12-Jul-13,8:10,SJA,217,CR2394,3,0,0,0,0,,,,,,,5.99,,,,,,,,,,,,,17,20,,,yes,,,
+529,AVQ,RC,13-Jul-13,7:10,SJA,217,CR2394,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+535,AVQ,RC,14-Jul-13,7:40,SJA,217,CR2394,2,,,,,,,,,,,,38.38,39.76,,,,,,,59,60,,,,,,,,,,
+681,AVQ,RC,18-Mar-14,8:20,SJA,217,CR2394,1,0,0,3.86,6,0.677046964,m,R,G,W,RGW,6.02,37.76,38.31,,,5.63,5.71,5.49,5.61,59,59.5,64.5,26,,,,,,,11,"corrugation retained, tag on neck isnt completely horizontal"
+689,AVQ,RC,23-Mar-14,8:45,SJA,217,CR2394,2,,,,,NC,NC,R,G,W,RGW,,,,,,,,,,,,,,,,,,,,,took 2 pictures of injury on belly maybe stab atemp
+696,AVQ,RC,26-Mar-14,7:50,SJA,217,CR2394,2,,,,,NC,NC,R,G,W,RGW,5.69,,,,,,,,,,,,,,,,,,,,"second uplift experiment done, and pollen sample"
+708,AVQ,RC,31-Mar-14,8:50,SJA,217,CR2394,,,,,,NC,NC,R,G,W,RGW,6.08,,,,,,,,,,,,,,,,,,,,
+712,KWJ,RC,2-Apr-14,9:30,SJA,217,CR2394,,,,,,NC,NC,R,G,W,RGW,6.04,,,,,,,,,,,,,,,,,,,,pollen sample taken
+459,AVQ,NC,5-May-13,9:05,SJA,218,CR2355,3,0,0,27.55,85,1.549186349,m,R,P,R,RPR,7.53,35.3,37.15,3.84,3.25,5.49,4.97,5.87,5.44,58,60,60.5,25,,,yes,yes,yes,yes,10,Blood sample  taken
+460,AVQ,NC,5-May-13,9:05,SJA,219,CR2389,0,0,2,26.56,80,1.019012807,m,P,W,R,PWR,5.85,37.98,39.97,3.72,2.81,5.18,5.24,5.62,5.35,60,61,66.5,25,,,yes,yes,yes,yes,8,Blood sample taken
+498,AVQ,RC,27-Jun-13,15:00,SJA,228,CR2369,,,,,,,,P,W,G,PWG,,,,,,,,,,,,,,,,,,,,,Paste front tag
+504,AVQ,RC,27-Jun-13,15:00,SJA,228,CR2369,,,,,,,,P,W,G,PWG,,,,,,,,,,,,,,,,,,,,,
+528,AVQ,RC,13-Jul-13,7:10,SJA,228,CR2369,2,0,,,,,,G,W,P,GWP,,,,,,,,,,,,,,,,,,,,,
+684,MAS,RC,19-Mar-14,10:45,SJA,228,CR2369,1,P1,0,0,0,0.039631886,m,P,Y,W,PYW,6.45,35.36,37.88,,,5.72,5.23,5.49,5.48,58.5,59,60,27,,,,,,,11,
+691,AVQ,RC,23-Mar-14,9:30,SJA,228,CR2369,,,,,,NC,NC,P,Y,W,PYW,,,,,,,,,,,,,,,,,,,,,"was tangled in net for awhile, during uplift did not fly much appeared waek /stressed"
+699,AVQ,RC,26-Mar-14,8:20,SJA,228,CR2369,,,,,,NC,NC,P,Y,W,PYW,,,,,,,,,,,,,,,,,,,,,"bad uplift power, white dot on top (base of mandibule), right P10  broken, about 4 videos of flight all bad"
+704,AVQ,RC,28-Mar-14,9:30,SJA,228,CR2369,,,,,,NC,NC,P,Y,W,PYW,,,,,,,,,,,,,,,,,,,,,
+707,AVQ,RC,31-Mar-14,7:15,SJA,228,CR2369,,,,,,NC,NC,P,Y,G,PYG,6.21,,,,,,,,,,,,,,,,,,,,
+502,AVQ,NC,4-Jul-13,8:31,SJA,243,,,,,,,NC,NC,W,B,R,WBR,,,,,,,,,,,,,,,,,,,,,was not banded
+509,AVQ,NC,8-Jul-13,7:48,SJA,245,CR2308,0,0,1,26.43,85,0.577830943,m,,,,,5.97,36.57,38.44,3.52,3.27,5.31,5.69,5.73,5.58,60,61,65,25,1,4,yes,yes,yes,yes,7,blood sample taken
+514,AVQ,RC,9-Jul-13,8:10,SJA,245,CR2308,,,,,,,,,,,,,,,,,,,,,,,,,,15,,,,,,
+682,MAS,RC,19-Mar-14,8:30,SJA,245,CR2308,2,0,0,0,0,-0.003010209,f,R,P,R,RPR,5.94,35.98,36.56,,,5.28,5.33,5.35,5.32,59.5,60,,,,,,,,,10,"lost central rectriz, lost part of external rectriz, front tag is vertical"
+690,AVQ,RC,23-Mar-14,9:30,SJA,245,CR2308,2,,,,,NC,NC,R,P,R,RPR,,,,,,,,,,,,,,,,,,,,,only has R3-5 of left tail 
+701,AVQ,RC,28-Mar-14,7:30,SJA,245,CR2308,,,,,,NC,NC,,,,RPR,,,,,,,,,,,,,,,,,,,,,"escaped from hand when doing cage experiment, he lost both tags, easy to recognize because he has only 3 tail fly feathers"
+513,AVQ,NC,9-Jul-13,7:30,SJA,246,CR2391,0,0,0,32.02,85,2.519565563,m,,,,,6.49,40.09,41.01,3.91,3.01,5.37,5.57,5.45,5.46,59,60,66,24.5,8,14,yes,yes,yes,yes,9,"blood sample taken, las muestras de sangre y de pluma pueden estar intercambiadas con 247 por error se le puso a ambas 246 luego se trato de correguir el error"
+532,AVQ,RC,14-Jul-13,7:40,SJA,246,CR2391,,,,,,,,,,,,6.16,,,,,,,,,,,,,,,,,,,,
+687,MAS,RC,21-Mar-14,9:05,SJA,246,CR2391,1,0,0,0,0,-0.883958479,f,B,P,G,BPG,5.21,38.45,39.16,,,5.27,5.35,5.27,5.3,58,58.5,,25,,,,,,,11,central rectriz lost
+715,KWJ,RC,3-Apr-14,9:00,SJA,246,CR2391,,,,,,NC,NC,B,P,G,BPG,,,,,,,,,,,,,,,,,,,,,"pollen sample, the bird moved to the station for smart feeders testing"
+516,AVQ,NC,9-Jul-13,8:10,SJA,247,CR2382,0,0,0,23.94,80,-0.40152194,f,,,,,5.49,37.33,39.01,3.66,2.66,5.2,5.2,5.21,5.2,59,60,64,25,18,20,yes,yes,yes,yes,10,blood sample taken
+521,AVQ,RC,12-Jul-13,8:10,SJA,247,CR2382,0,0,0,24.97,80,,,,,,,5.48,,,,,,,,,,,,,13,16,,,yes,,,
+517,AVQ,NC,9-Jul-13,9:10,SJA,248,CR2387,2,A,0,10.18,9,-0.441536089,f,,,,,5.7,37.05,38.57,3.91,3.03,5.56,5.14,5.09,5.26,58.5,59.5,71,26,21,25,yes,yes,yes,yes,10,"blood sample taken, corrugaciones retenidas, muda en rectriz izquierda R4"
+518,AVQ,NC,10-Jul-13,8:30,SJA,249,CR2306,2,0,0,34.99,95,1.562634333,m,,,,,6.31,37.49,,3.89,2.97,5.91,5.45,6.01,5.79,60,61,67,25,1,5,yes,yes,yes,yes,9,blood sample taken
+519,AVQ,NC,12-Jul-13,7:20,SJA,250,CR2307,0,0,2,16.94,50,3.686417636,m,,,,,6.68,39.65,39.8,3.89,2.96,5.12,5.12,5.64,5.29,61,62,67,27,6,8,yes,yes,yes,yes,10,blood sample taken
+537,AVQ,RC,13-Jul-13,8:15,SJA,250,CR2307,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+677,MAS,RC,17-Mar-14,7:45,SJA,250,CR2307,1,0,0,0,0,2.002225217,m,W,P,W,WPW,6.26,38.64,39.79,,,5.18,5.44,5.36,5.33,60,60,65.5,25,,,,,,,12,3 great flights
+695,AVQ,RC,26-Mar-14,7:50,SJA,250,CR2307,2,,,,,NC,NC,W,P,W,WPW,6.23,,,,,,,,,,,,,,,,,,,,"second uplift experiment done, and pollen sample"
+711,KWJ,RC,2-Apr-14,9:30,SJA,250,CR2307,,,,,,NC,NC,W,P,W,WPW,6.32,,,,,,,,,,,,,,,,,,,,the bird moved to the station for smart feeders testing - tagged subcutaneusly
+523,AVQ,NC,12-Jul-13,8:00,SJA,251,CR2384,2,0,2,0,0,1.098191816,m,,,,,6.21,37.99,38.82,3.73,3.13,6.28,5.74,5.68,5.9,59,59.5,69,24,21,22,yes,yes,yes,yes,5,blood sample taken
+524,AVQ,NC,12-Jul-13,9:00,SJA,252,CR2386,1,0,1,23.34,65,2.998143023,m,,,,,6.14,38.96,39.09,3.77,2.97,5.32,4.97,5.1,5.13,62,62.5,64,25,23,26,yes,yes,yes,yes,14,"blood sample taken, pico duro las estriaciones parecen retenidas"
+526,AVQ,NC,12-Jul-13,10:00,SJA,253,CR2651,2,0,1,0,0,0.376723681,m,,,,,5.53,37.74,38.69,3.94,2.76,5.28,5.8,5.68,5.59,60,61,69,23,32,,yes,yes,yes,yes,9,blood sample taken
+686,MAS,RC,21-Mar-14,8:30,SJA,253,CR2651,2,P1-P2,0,0,0,0.379550491,m,Y,B,Y,YBY,5.72,37.05,37.95,,,5.54,5.59,5.35,5.49,60,60,67.5,25,,,,,,,,did not take pics or madible cuase strong rain
+530,AVQ,NC,13-Jul-13,7:10,SJA,254,CR2616,1,0,0,17.33,60,1.575302297,m,,,,,6.16,37.49,38.14,3.72,3.43,5.52,5.17,5.62,5.44,60.5,61,65,25,1,16,yes,yes,yes,yes,10,blood sample taken
+676,MAS,RC,17-Mar-14,7:45,SJA,254,CR2616,1,0,0,0,0,0.371370033,m,Y,R,Y,YRY,5.58,36.39,37.73,,,4.97,4.87,5.05,4.96,61,62,65,26,,,,,,,12,video : flew >= 1 time
+709,KWJ,RC,1-Apr-14,8:30,SJA,254,CR2616,,,,,,NC,NC,Y,R,Y,YRY,5.88,,,,,,,,,,,,,,,,,,,,"second uplift experiment done, and pollen sample"
+531,AVQ,NC,13-Jul-13,7:10,SJA,255,CR2376,2,0,1,20.69,70,0.338821344,m,,,,,6.24,36.21,37.31,3.74,2.9,5.65,5.48,5.17,5.43,59,60,65,26,17,28,yes,yes,yes,yes,15,blood sample taken
+678,MAS,NC,17-Mar-14,7:45,SJA,296,CR5703,2,0,0,0,0,-0.65345265,f,Y,W,G,YWG,5.8,35.64,35.92,,,5.36,5.44,5.41,5.4,59,59,,26,,,yes,,,,8,"lost central rectriz, first year plumage"
+694,AVQ,RC,25-Mar-14,8:00,SJA,296,CR5703,2,,,,,NC,NC,Y,W,G,YWG,,,,,,,,,,,,,,,,,,,,,
+703,AVQ,RC,28-Mar-14,9:30,SJA,296,CR5703,1,R1-5,,,,NC,NC,Y,W,G,YWG,,,,,,,,,,,,,,,,,,,,,
+688,MAS,RC,21-Mar-14,9:50,SJA,297,CR2605,2,0,0,0,0,-1.638556459,f,G,P,R,GPR,5.73,36.04,36.55,,,5.28,5.33,5.63,5.41,57,58,65.5,24,,,yes,,,,7,we took blod and feather
+693,AVQ,NC,25-Mar-14,7:10,SJA,298,CR5720,0,R3-4 left,0,29.63,90,-0.181802518,f,R,W,B,RWB,5.89,35.77,37.64,,,5.98,6.02,5.45,5.61,59.5,60,66.5,26,,,yes,,,,7,"two white marks on top of bill, profile was not taken"
+702,AVQ,NC,28-Mar-14,8:30,SJA,299,CR5714,1,0,0,0,0,0.772858107,m,B,P,R,BPR,6.21,37.39,37.7,,,5.31,5.17,5.16,5.21,58.9,59.1,67,25,,,yes,,,,5,R1 rigth tip broken
+1024,MAS,NC,7-Feb-21,8:20,SJA,432,CR6590,0,0,0,,0,,,Y,,,Y,6.11,37.9,39.9,,,,,,,60,61,66,26.5,,,,,,,,"Broken central rectriz, all birds from this day measured with manual calliper"
+1034,MAS,RC,8-Feb-21,8:15,SJA,432,CR6590,,,,,,,,Y,,,Y,5.94,,,,,,,,,,,,,,,,,,,,
+1025,MAS,NC,7-Feb-21,8:20,SJA,433,CR6580,0,0,0,,0,,,R,,,R,5.68,40,40.1,,,,,,,62.5,63,66,27,,,,,,,,
+1026,MAS,NC,7-Feb-21,8:20,SJA,434,CR6570,0,0,0,,0,,,G,,,G,5.56,36.24,38.1,,,,,,,61,61.5,63,26,,,,,,,,
+1027,MAS,NC,7-Feb-21,8:20,SJA,435,CR6560,0,0,0,,0,,,W,B,G,WBG,6.32,37.9,38.4,,,,,,,61,61.5,67,26,,,,,,,,
+1028,MAS,NC,7-Feb-21,8:20,SJA,436,CR6550,0,0,0,,0,,,P,,,P,6.35,35.9,36.54,,,,,,,61,61.5,70,27,,,,,,,,
+1029,MAS,NC,7-Feb-21,8:20,SJA,437,CR6540,0,0,0,,0,,,G,Y,P,GYP,5.58,36,37.9,,,,,,,61,61,66,26,,,,,,,,
+1030,MAS,NC,7-Feb-21,9:10,SJA,438,CR6600,0,0,0,,0,,,R,P,Y,RPY,5.91,37.66,38.44,,,,,,,60,60.5,63.5,26,,,,,,,,
+1031,MAS,NC,7-Feb-21,10:00,SJA,439,CR630,0,0,0,,0,,,G,W,R,GWR,6.14,38.3,39.8,,,,,,,59,59.5,,,,,,,,,,"Band only has 3 numbers, lost rectrices during handling"
+1032,MAS,NC,7-Feb-21,10:00,SJA,440,CR6589,0,0,0,,0,,,P,B,Y,PBY,5.86,37.9,39.1,,,,,,,62,63,68,26,,,,,,,,
+1035,MAS,RC,8-Feb-21,8:15,SJA,440,CR6589,,,,,,,,P,B,Y,PBY,6.04,,,,,,,,,,,,,,,,,,,,
+1033,MAS,NC,7-Feb-21,10:50,SJA,441,CR6579,0,0,0,,0,,,B,Y,B,BYB,5.94,39.4,40.56,,,,,,,61.5,62,68.5,27,,,,,,,,
+782,MAS,RC,30-Apr-14,9:00,STR,269,CR2317,0,0,1,0,0,-0.274627477,f,R,Y,P,RYP,5.88,36.18,37.31,,,4.82,4.56,4.81,4.73,59,59,63,27,,,,,,,10,Central rectrices worn-out
+788,MAS,RC,2-May-14,9:06,STR,269,CR2317,,,,,,,,R,Y,P,RYP,5.88,,,,,,,,,,,,,,,,,,,,
+790,MAS,RC,3-May-14,9:30,STR,296,CR5703,0,0,0,0,0,0.421902456,m,G,P,B,GPB,5.8,36.85,38.39,,,5.34,5.57,5.51,5.47,60,60.5,64,26,,,YES,,,,11,
+780,MAS,NC,30-Apr-14,8:00,STR,329,CR5753,2,0,2,0,0,2.102031788,m,B,W,R,BWR,6.47,38.09,39.43,,,5.24,5.55,4.96,5.25,60,60.5,65.5,,,,YES,,,,11,lost some of the external rectrices
+781,MAS,NC,30-Apr-14,8:25,STR,330,CR5799,0,0,4,0,0,1.004759007,m,W,G,R,WGR,5.72,37.27,36.96,,,5.37,5.29,5.31,5.32,61,61,64.5,27,,,YES,,,,12,
+789,MAS,RC,3-May-14,9:00,STR,330,CR5799,,,,,,,,W,G,R,WGR,5.89,,,,,,,,,,,,,,,,,,,,
+783,MAS,NC,30-Apr-14,10:15,STR,331,CR5793,0,0,2,3.34,5,0.466716687,m,P,B,W,PBW,5.7,38.47,35.86,,,5.11,5.18,5.11,5.13,59,59.5,69,27,,,YES,,,,9,
+784,MAS,NC,1-May-14,9:00,STR,332,CR5779,0,0,2,0,0,-0.560567814,f,Y,B,P,YBP,5.4,37.31,38.15,,,5.28,5.33,5.28,5.3,59,59,66,26.5,,,YES,,,,12,
+785,MAS,NC,1-May-14,9:00,STR,333,CR5789,0,0,1,0,0,1.902450934,m,G,W,P,GWP,6.02,39.3,40.85,,,5.55,5.28,5.31,5.38,60,60.5,65.5,26,,,YES,,,,12,
+786,MAS,NC,1-May-14,10:35,STR,334,CR5729,0,0,0,20.85,75,1.601186647,m,W,Y,R,WYR,6.05,37.95,38.65,,,5.24,5.45,5.35,5.35,60.5,61,63.5,27,,,YES,,,,8,
+787,MAS,RC,2-May-14,8:11,STR,335,CR0282,0,0,2,0,0,-0.57589646,f,P,W,R,PWR,5.56,36.69,37.28,,,5.51,5.54,5.76,5.6,59,59,66,26,,,YES,,,,11,
+431,AVQ,NC,19-Mar-13,9:00,STR,206,CR2362,4,S-r1-5,0,26.43,90,2.44442585,m,,,,,8.01,33.2,35.1,,,4.79,4.98,5.08,4.95,60,60,,,,,no,yes,yes,yes,11,"R1-5 all the tail is molting, no se tomaron las medidas de rectriz central y externa por la muda, individuo grande quiza hembra en reproduccion"
+1,MAS,NC,13-May-10,6:40,SUR,1, A49224 ,,,,,0,,, A ,,, A ,7.62,35.87,40.75,5.06,2.11,6.51,,,6.51,58.1,,67.4,,1,18, taken , x , x , x ,," medidas fueron calculadas en base al error del calibrador, datos originales en hoja adjunta. no se pinto garganta, REPETIR FOTO ESTEREO.  pesos fueron recalibrados sumando 0.27 al peso original, pesos originales en hoja aparte "
+2,MAS,NC,13-May-10,6:40,SUR,2, A49225 ,,,,,0,,, C ,,, C ,6.07,37.79,42.06,5.26,3.16,4.94,,,4.94,59.5,,64,38.3,19,29, taken , x , x , x ,,###############################################################################################################################################################################################################################################################
+19,MAS,RC,15-May-10,8:17,SUR,2, A49225 ,,,,,7,,, C ,,, C ,6,38.78,42.25,6,3.22,6.75,,,6.75,62.3,,61.7,36.2,88,95,,,, u ,, Se le pintó la garganta 
+3,MAS,NC,13-May-10,6:40,SUR,3, A49226 ,,,,,5,,, R ,,, R ,,38.26,41.51,5.07,3.18,5.11,,,5.11,62.4,,63.9,39.5,30,41, taken , x , x , x ,, unflattened = 62 mm 
+17,MAS,RC,15-May-10,6:15,SUR,3, A49226 ,,,,,6,,, R ,,, R ,6.35,39.2,41.84,6.1,3.4,6.1,,,6.1,62.8,,64.7,36.7,31,41, taken ,,, x ,,
+4,MAS,NC,13-May-10,7:30,SUR,4, A49227 ,,,,,25,,, V ,,, V ,5.97,37.78,41.17,4.96,3.2,5.11,,,5.11,58.1,,64.4,38.2,42,60, taken , x , x , x ,,###############################################################################################################################################################################################################################################################
+23,MAS,RC,16-May-10,9:10,SUR,4, A49227 ,,,,,6,,, V ,,, V ,5.95,37.65,43.2,5.7,3.2,6.44,,,6.44,59.6,,64.9,36.7,17,24,,,, x ,,
+5,MAS,NC,13-May-10,7:30,SUR,5, A49228 ,,,,,4,,, Z ,,, Z ,5.92,37.67,40.76,5.08,2.66,5.39,,,5.39,59.3,,65.7,32.6,61,78, taken , x , x , x ,, unflattened = 62 mm 
+6,MAS,NC,13-May-10,8:20,SUR,6, A49230 ,,,,,4,,, R , C ,, RC ,5.97,35.91,40.75,5.08,2.06,4.96,,,4.96,60.9,,67.4,34.8,79,89, taken , x , x , x ,,###############################################################################################################################################################################################################################################################
+20,MAS,RC,15-May-10,14:50,SUR,6, A49230 ,,,,,7,,, R , C ,, RC ,6.25,36.2,41.1,6.5,3.2,6.7,,,6.7,60.3,,65.1,32.6,96,99,,,, u ,," Se le asignó nueva combinacion de colores RC. Antes era K. Died may 21, 2011 around 9 am in a net attacked by a Semiplumbeous Hawk. "
+51,MAS,RC,19-May-11,14:45,SUR,6, A49230 ,,,,,4,0.71, m , B , Y ,W,BYW,5.79,36.36,39.65,5.82,2.91,5.34,,,5.34,60.5,61,66,26,115,136, taken ,,,,," 60.5 flattened, measured left tarsus. Died may 21, 2011 9 am in a net attacked by a Semiplumbeous Hawk. Color comb was byw "
+71,MAS,RC,21-May-11,9:00,SUR,6, A49230 ,,,,,0,,,,,,,,,,,,,,,,,,,,576,651,,,,,," no measures,no pics MAS camera. killed in a net by a semiplumbeous hawk. "
+7,MAS,NC,13-May-10,8:20,SUR,7, A49258 ,,,,,4,,, C , A ,, CA ,5.82,36.51,39.97,4.97,2.1,5.11,,,5.11,61.1,,68.9,38.3,90,100, taken , x , x , x ,," medidas fueron calculadas en base al error del calibrador, datos originales en hoja adjunta. no se pinto garganta. pesos fueron recalibrados sumando 0.27 al peso original, pesos originales en hoja aparte "
+21,MAS,RC,15-May-10,14:50,SUR,7, A49258 ,,,,,6,,, C , A ,, CA ,6.1,37.55,41.55,5.4,3.2,6.3,,,6.3,64.5,,68.3,37.9,100,108,,,, u ,,
+8,MAS,NC,13-May-10,8:20,SUR,8, A49260 ,,,,,4,,, R , V ,, RV ,5.97,37.63,42.56,5.11,3.06,5.06,,,5.06,58,,69.3,36.5,101,109,, x , x , x ,,###############################################################################################################################################################################################################################################################
+26,MAS,RC,17-May-10,10:00,SUR,8, A49260 ,,,,,6,,, R , V ,, RV ,6.1,37.9,42.2,5.5,3.4,6,,,6,64.8,,67.1,37,,38, taken ,,, u ,," Era CR pero se borró, se cambio a RV. Se pintó pico y no se pintó espalda "
+68,MAS,RC,21-May-11,7:40,SUR,8, A49260 ,,,,,5,3.55, m , B , W , O , BWO ,6.18,37.72,39.08,5.23,3.42,6.05,,,6.05,63,64,69,29,,, taken ,508,525,,, Unflattened 63 
+9,MAS,NC,13-May-10,8:20,SUR,9, A49259 ,,,,,0,,, C , V ,, CV ,5.97,38.11,42.56,5.16,2.95,5.28,,,5.28,60.6,,61.1,33.2,110,119, taken , x , x , x ,,###############################################################################################################################################################################################################################################################
+16,MAS,RC,15-May-10,6:15,SUR,9, A49259 ,,,,,6,,, C , V ,, CV ,5.75,38.45,42,6.55,3.3,5.65,,,5.65,60.2,,63.5,36,21,30,,,, x ,,
+25,MAS,RC,17-May-10,8:30,SUR,9, A49259 ,,,,,0,,, C , V ,, CV ,6.35,,,,,,,,,,,,,1,20,,,, x ,,
+58,MAS,RC,20-May-11,10:00,SUR,9, A49259 ,,,,,0,0.98, m , Y , W , Y , YWY ,5.48,36.94,39.87,4.05,3.2,5.67,,,5.67,61,62,62,25,298,326, taken ,,,,, 61 unflattened 
+73,MAS,RC,22-May-11,6:50,SUR,9, A49259 ,,,,,0,,, Y , W , Y , YWY ,,,,,,,,,,,,,,,,,,702,,," no measures,no pics MAS camera "
+106,MAS,RC,6-Jun-11,7:50,SUR,9, A49259 ,,,,,0,,, Y , W , Y , YWY ,,,,,,,,,,,,,,,,,,,,,
+163,MAS,RC,11-Jan-12,7:00,SUR,9, A49259 ,,,,,5,2.18, m , G , O ,W, GOW ,6.25,36.75,37.89,3.91,3.03,5.71,,,5.71,61.5,62,61,25,43,60, taken ,,,,11, mandible pictures were taken 
+259,MAS,RC,29-Apr-12,9:00,SUR,9, A49259 ,,,,,0,,, Y , W , Y , YWY ,,,,,,,,,,,,,,171,191,,,,,, left foot swollen 
+10,MAS,NC,14-May-10,6:05,SUR,10, A49268 ,,,,,0,,, C , Z ,, CZ ,5.7,36.55,40.8,6.15,3.45,5.9,,,5.9,62.8,,64.6,35,1,14, taken , x , x , x ,,
+11,MAS,NC,14-May-10,9:05,SUR,11, A49221 ,,,,,4,,, C , K ,, CK ,6.15,39.75,42.9,5.6,3.5,5.6,,,5.6,61.2,,65.4,37.8,24,40, taken , x , x , x ,, Atrapdo dentro de su territorio. fue recapturado el 15-05 
+18,MAS,RC,15-May-10,7:30,SUR,11, A49221 ,,,,,0,,, C , K ,, CK ,6,,,,,,,,,,,,,75,87,,,, x ,,
+60,MAS,RC,20-May-11,14:10,SUR,11, A49221 ,,,,,0,4.35, m ,,,,,6.82,39.44,40,4.83,3.55,6.25,,,6.25,61,62,65,28,365,, taken , y , y , y ,," 61 unflattened,bird died during handling, stored in freezer "
+12,MAS,NC,14-May-10,9:46,SUR,12, A49269 ,,,,,4,,, V , A , R , VAR ,5.75,38.5,43.4,6.7,3.6,6,,,6,61.8,,62.3,36.5,41,52, taken , x , x , x ,," Primero se pintó como AR, se cambio a VAR para evitar confusion con AK. "
+24,MAS,RC,16-May-10,10:15,SUR,12, A49269 ,,,,,0,,, V , A , R , VAR ,6.5,,,,,,,,,,,,,25,29,,,, x ,," Primero se pintó como AR, se cambio a VAR para evitar confusion con AK. "
+13,MAS,NC,15-May-10,5:30,SUR,13, A49295 ,,,,,4,,, A , V ,, AV ,6.4,42.75,46.15,6.1,3.6,6.1,,,6.1,64.7,,70.3,38.2,1,20, taken , x , x , x ,,
+14,MAS,NC,15-May-10,6:15,SUR,14, A49293 ,,,,,0,,, A , Z ,, AZ ,5.85,36.2,40.05,5.9,3.45,5.95,,,5.95,62.6,,63.7,35.2,42,57, taken , x , x , x ,," Mudando cobertoras mayores y primarias, muda simetrica "
+22,MAS,RC,16-May-10,9:10,SUR,14, A49293 ,,,,,0,,, A , Z ,, AZ ,6.2,,,,,,,,,,,,,13,16,,,, x ,,
+52,MAS,RC,19-May-11,15:10,SUR,14, A49293 ,,,,,0,2.38, m , Y , W , R , YWR ,5.82,38.78,41.7,5.26,3.6,6,,,6,61,62,63,25,154,179, taken ,,,,," a little bit of yellow on throat, 61 f wing l,original band Y-W-G replaced on 5/22/11, loosened in net "
+74,MAS,RC,22-May-11,8:25,SUR,14, A49293 ,,,,,0,,, Y , W , R , YWR ,,,,,,,,,,,,,,,,,753,,,," no measures, pics MAS camera 58- "
+110,MAS,RC,7-Jun-11,9:58,SUR,14, A49293 ,,,,,0,,, Y , W , R , YWR ,,,,,,,,,,,,,,,,, n , n , n ,,
+15,MAS,NC,15-May-10,6:15,SUR,15, A49292 ,,,,,0,,, A , K ,, AK ,5.7,40.3,43.3,6,3.3,6,,,6,61.3,,63.3,36.8,58,74, taken , x , x , x ,,
+76,MAS,RC,22-May-11,12:00,SUR,15, A49292 ,,,,,6,3.16, m , B , W , G , BWG ,6.08,39.54,40.58,4.98,3.29,6.5,,,6.5,62,62,66,28,,,,733,752,,," 62 unflattened',pics MAS camera 42-57 "
+59,MAS,RC,20-May-11,12:10,SUR,18, A49273 ,,,,,0,3.13, m , B , W , B , BWB ,6.52,37.86,39.93,5.3,3.33,6.72,,,6.72,61,62,62,22,327,364, taken , y , y , y ,, 61 unflattened 
+70,MAS,RC,21-May-11,7:50,SUR,18, A49273 ,,,,,0,,, B , W , B , BWB ,,,,,,,,,,,,,,,,,497,507,,," recap of bird banded on 5/20/11, took pics "
+75,MAS,RC,22-May-11,,SUR,18, A49273 ,,,,,0,,, B , W , B , BWB ,,,,,,,,,,,,,,,,,703,732,,," no measures,pics MAS camera 29-41 "
+176,MAS,RC,16-Jan-12,7:30,SUR,30, A49241 ,,,,,0,0.56, m , B , O ,W, BOW ,6.66,35.15,35.45,4.07,3.07,6.08,,,6.08,59,59,62.5,27,56,76, taken ,,,,9,
+48,MAS,NC,19-May-11,10:20,SUR,31, A49339 ,,,,,0,3.78, m , Y , R , B , YRB ,6,38.88,40.94,5.07,3.05,4.86,,,4.86,62,64,66,29,,, taken ,,,,," unflattened wing 62mm, tarsus measured on left leg, no bill pics? "
+49,MAS,NC,19-May-11,14:45,SUR,32, A49243 ,,,,,4,2.19, m , B , G , B , BGB ,6.34,36.45,40.19,5.63,3.08,6.76,,,6.76,62,62,63,24,,114, taken ,,,,," unflattened wing 62mm, feather collected on recap 5/20/11, it was GOG now BGB, band was to tied, recap on may 24, has a49244 band in right leg and a49243 in left "
+57,MAS,RC,20-May-11,9:05,SUR,32, A49243 ,,,,,0,,, B , G , B , BGB ,,,,,,,,,,,,,,262,297, taken ,,,,," reacp of bird banded on 5/19/11, feather collected 5/20/11, it was GOG now BGB, band was to tied, recap on may 24, has a49244 band in right leg and a49243 in left "
+65,MAS,RC,21-May-11,5:40,SUR,32, A49243 ,,,,,5,,, B , G , B , BGB ,,,,,,,,,,,,,,434,448,,,,,," reacp of bird banded on 5/19/11, took corrugation meas, pictures, it was GOG now BGB, band was to tied, recap on may 24, has a49244 band in right leg and a49243 in left "
+69,MAS,RC,21-May-11,7:50,SUR,32, A49243 ,,,,,0,,, B , G , B , BGB ,,,,,,,,,,,,,,,,,489,496,,," recap of bird banded on 5/19/11, took pics, it was GOG now BGB, band was to tied, recap on may 24, has a49244 band in right leg and a49243 in left "
+78,MAS,RC,24-May-11,7:20,SUR,32, A49243 ,,,,,0,,, B , G , B , BGB ,,,,,,,,,,,,,,,,,819,,,," changed flag from GOG to BGB, has a49244 band in right leg and a49243 in left "
+155,MAS,RC,9-Jan-12,6:50,SUR,32, A49244 ,,,,,0,1.51, m , G , W , Y , GWY ,6.09,37.02,38.01,4.03,3.17,6.69,,,6.69,61,61,62.5,26,43,55, taken ,,,,, it has a second band in the left leg: A49243. Urine was taken 
+267,MAS,RC,3-May-12,7:45,SUR,32, A49244 ,,,,,0,,, Y ,B, Y , YBY ,,,,,,,,,,,,,,1,2,,,,,,
+50,MAS,NC,19-May-11,14:45,SUR,33, A49231 ,,,,,60,3.2, m , R ,B,W, RBW ,6.55,36.74,40.06,6.16,3.38,6.2,,,6.2,62,63,70,29,137,153, taken ,,,,," unflattened wing 62mm, band facing towards body, was RBG but lost flag (recap 24 may) "
+77,MAS,RC,24-May-11,7:20,SUR,33, A49231 ,,,,,0,,, R ,B,W, RBW ,,,,,,,,,,,,,,,,,801,,,, it lost the flag (RBG) now is red blue white) 
+99,MAS,RC,4-Jun-11,8:00,SUR,33, A49231 ,,,,,0,,, R ,B,W, RBW ,,,,,,,,,,,,,,,,,,,,,
+107,MAS,RC,6-Jun-11,7:50,SUR,33, A49231 ,,,,,0,,, R ,B,W, RBW ,,,,,,,,,,,,,,,,,,,,,
+53,MAS,NC,20-May-11,7:12,SUR,34, A49240 ,,,,,60,2.51, m , G , B , R , GBR ,5.77,36.93,38.49,4.72,3.13,6.18,,,6.18,63,64,66,27,180,202, taken ,,,,," unflattened wing =63 mm,band +tag=0.1g "
+54,MAS,NC,20-May-11,7:12,SUR,35, A49237 ,,,,,5,1.07, m , G , B , P , GBP ,6.21,36.77,38.23,4.97,3.07,6.18,,,6.18,59,60,66,26,203,232, taken ,,,,, unflattened wing = 59 mm 
+112,MAS,RC,7-Jun-11,8:50,SUR,35, A49237 ,,,,,0,,, G , B , P , GBP ,,,,,,,,,,,,,,,,, n , n , n ,,
+55,MAS,NC,20-May-11,7:35,SUR,36, A49238 ,,,,,2,1.29, m , Y , P , B , YPB ,5.58,37.25,38.15,4.08,3.03,6.96,,,6.96,61,62,67,26,233,261, taken ,,,,, Unflattened = 61 mm 
+98,MAS,RC,4-Jun-11,7:20,SUR,36, A49238 ,,,,,0,,, Y , P , B , YPB ,,,,,,,,,,,,,,,,,,,,,
+109,MAS,RC,8-Jun-11,10:16,SUR,36, A49238 ,,,,,0,,, Y , P , B , YPB ,,,,,,,,,,,,,,,,, n , n , n ,,
+165,MAS,RC,11-Jan-12,7:00,SUR,36, A49238 ,,,,,3,0.61, m , G , W , G , GBG ,5.65,36.08,37.47,4.18,3.23,5.79,,,5.79,61,61.5,65,26.5,79,, taken ,,,,9, Check the ring number. May be mistaken with GBG. mandible pictures were taken 
+175,MAS,RC,14-Jan-12,8:05,SUR,36, A49238 ,,,,,0,1.47, m , G , B , G , GBG ,6.34,37.17,,,,,,,,,60,,,68,,,,,,11, Check the colors of the flag that don't match with the same ring number. There is a mix up with BWG 
+251,MAS,RC,28-Apr-12,9:45,SUR,36, CR2677 ,,,,,0,0.94, m , R ,B, R , RBR ,5.96,37.41,37.41,4.01,3.03,5.58,,,5.58,59.5,60,67,24,107,112,,,,,11," we replaced band, old band # is A49238. We´ll put on a new band; molting primary fenthers; 25% of body molt "
+274,MAS,RC,6-May-12,9:05,SUR,36, CR2677 ,,,,,0,,, R ,B, R , RBR ,,,,,,,,,,,,,,39,48,,,,,,
+61,MAS,NC,20-May-11,14:40,SUR,37, A49236 ,,,,,50,2.2, m , B , G ,W, BGW ,6.09,36.23,37.97,5.3,3.46,6.42,,,6.42,62,63,69,28,,421, taken ,,,,, 62 unflattened 
+63,MAS,NC,21-May-11,5:30,SUR,38, A49233 ,,,,,5,3.88, m , B , R , B , BRB ,6.09,38.77,39.75,4.56,3.23,6.55,,,6.55,63,64,67,28,449,472, taken ,,,,, Unflattened = 63 mm 
+79,MAS,RC,24-May-11,7:20,SUR,38, A49233 ,,,,,0,,, B , R , B , BRB ,,,,,,,,,,,,,,,,,,870,,,
+103,MAS,RC,5-Jun-11,7:20,SUR,38, A49233 ,,,,,0,,, B , R , B , BRB ,,,,,,,,,,,,,,,,,,,,,
+66,MAS,NC,21-May-11,7:05,SUR,39, A49211 ,,,,,4,3.24, m , Y , R ,W, YRW ,6.24,37.4,40.2,5.7,3.59,5.96,,,5.96,63.5,63.5,50,27,473,488, taken ,,,,," missing rt leg,2 pics wing profile &bill profile takenm with small camera unflattened = 63mm; banded on rt femur, not sure about initial picture "
+67,MAS,NC,21-May-11,7:40,SUR,40, A49213 ,,,,,0,-0.88, f , Y , P , R , YPR ,6.55,35.86,38,4.15,3.29,,,,,55,56,63,30,526,558, taken ,,,,, Unflattened=55 
+80,MAS,RC,24-May-11,7:20,SUR,40, A49213 ,,,,,0,,, Y , P , R , YPR ,,,,,,,,,,,,,,,,,871,900,,,
+72,MAS,NC,21-May-11,11:45,SUR,41, A49220 ,,,,,60,2.05, m , O , W , G , OWG ,5.93,36.49,38.43,4.38,3.48,6,,,6,62,63,64,26,652,666, taken ,,,,, unflattened = 62 mm. this guy lost his flag and was recap on 14 jun 2011. Old flag was GBY 
+97,MAS,NC,4-Jun-11,7:20,SUR,53, A49304 ,,,,,60,1.08, m , B , O , P , BOP ,5.72,36.27,39.27,4.99,3.58,6.32,,,6.32,61,62,70,27,,,,,,,,
+111,MAS,RC,7-Jun-11,9:58,SUR,53, A49304 ,,,,,0,,, B , O , P , BOP ,,,,,,,,,,,,,,,,, n , n , n ,,
+113,MAS,RC,9-Jun-11,7:30,SUR,53, A49304 ,,,,,0,,, B , O , P , BOP ,,,,,,,,,,,,,,,,, n , n , n ,,
+159,MAS,RC,9-Jan-12,9:30,SUR,53, A49304 ,,,,,5,0.82, m , B , O , P , BOP ,5.75,36.76,37.4,4.16,3.21,5.47,,,5.47,60.5,61,68,26,112,123, taken ,,,,,
+174,MAS,RC,14-Jan-12,8:05,SUR,53, A49304 ,,,,,0,2.1, m , B , O , P , BOP ,6.12,37.05,,,,,,,,,62,,,63,67,,,,,12,
+100,MAS,NC,4-Jun-11,8:30,SUR,54, A49310 ,,,,,50,1.65, m , Y , P , G , YPG ,5.83,38.29,,4.37,3.64,5.9,,,5.9,60,61,66,27,,, taken ,,,,,
+158,MAS,RC,9-Jan-12,8:30,SUR,54, A49310 ,,,,,5,1.51, m , W , P , O , WPO ,6.15,37.95,39.24,4.1,3.18,5.65,,,5.65,59.5,60,,27.5,97,111, taken ,,,,, did not have central rectriz ZAAAA!!! 
+170,MAS,RC,14-Jan-12,7:10,SUR,54, A49310 ,,,,,0,1.77, m , W , P , O , WPO ,6.26,38.12,,,,,,,,,60,,,43,46,,,,,10,
+245,MAS,RC,28-Apr-12,7:00,SUR,54, A49310 ,,,,,0,3.42, m , Y , R , Y , YRY ,6.75,38.81,39.17,4.3,3.22,5.45,,,5.45,60.5,61,65,27,79,80,,,,,11," We took blood for immune function, sample 1 "
+270,MAS,RC,5-May-12,7:45,SUR,54, A49310 ,,,,,0,,, Y , R , Y , YRY ,,,,,,,,,,,,,,1,9,,,,,," tags was fallen off, replaced tags with same color combination previously have "
+101,MAS,NC,4-Jun-11,15:20,SUR,55, A49305 ,,,,,5,3.93, m , G , O , R , GOR ,6.93,36.95,37.47,4.69,3.81,6.13,,,6.13,62,63,61,26,,, taken ,,,,,
+102,MAS,NC,5-Jun-11,7:20,SUR,56, A49308 ,,,,,70,0.23, m , Y , W , B , YWB ,5.86,37.37,38.01,4.1,3.44,6.97,,,6.97,58,59,69,30,,, taken ,,,,," 2 tags, flag on left foot. "
+156,MAS,RC,9-Jan-12,6:50,SUR,56, A49308 ,,,,,0,0.65, m , B , P ,W, BPW ,5.6,36.93,37.28,4.13,3.13,5.95,,,5.95,60,61,64.5,25.5,58,82, taken ,,,,, urine was taken from drops on hand 
+171,MAS,RC,14-Jan-12,7:10,SUR,56, A49308 ,,,,,0,0.65, m , B , P ,W, BPW ,5.77,37.46,,,,,,,,,60,,,47,50,,,,,11,
+104,MAS,NC,5-Jun-11,9:00,SUR,57, A49307 ,,,,,20,0.59, m , G , O ,W, GOW ,5.69,35.88,36.33,4.75,3.46,5.87,,,5.87,61,61.5,63,26,,, taken ,,,,,
+105,MAS,NC,5-Jun-11,10:20,SUR,58, A49351 ,,,,,40,0.98, m , Y , R , Y , YRY ,5.89,36.6,38.07,4.91,3.23,5.27,,,5.27,60,61,64,26,,, taken ,,,,,
+108,MAS,NC,6-Jun-11,8:10,SUR,59, A49353 ,,,,,75,2.23, m , O , G ,W, OGW ,6.25,36.86,37.95,4.95,3.67,6.04,,,6.04,61,62,65,26,,, taken ,,,,,
+114,MAS,NC,9-Jun-11,7:30,SUR,60, A49381 ,,,,,80,3.24, m , G , W , P , GWP ,7.16,36.33,37.52,5.06,3.95,5.81,,,5.81,61,61.5,55,25,,, taken , y , y , y ,, Processed in the office/lab. 
+160,MAS,RC,9-Jan-12,10:00,SUR,60, A49381 ,,,,,3,1.38, m , G , P ,W, GPW ,6.06,35.7,37.2,4.41,3.32,5.66,,,5.66,61,62,60.5,26,124,, taken ,,,,,
+162,MAS,RC,10-Jan-12,11:50,SUR,60, A49381 ,,,,,0,,, G , P ,W, GPW ,6.23,,,,,,,,,,,,,61,68,,,,,, mandible pictures were taken 
+169,MAS,RC,14-Jan-12,6:10,SUR,60, A49381 ,,,,,0,2.19, m , G , P ,W, GPW ,6.13,37.21,,,,,,,,,62,,,,,,,,,,
+177,MAS,RC,16-Jan-12,9:30,SUR,60, A49381 ,,,,,0,1.19, m , G , P ,W, GPW ,6.02,37.15,,,,,,,,,60.5,,,,,,,,,12,
+193,MAS,RC,17-Feb-12,8:10,SUR,60, A49381 ,,,,,0,,, G , P ,W, GPW ,,,,,,,,,,,,,,,,,,,,," Has 2 rings, the new ring is A56890. "
+157,MAS,NC,9-Jan-12,7:30,SUR,81, A49216 ,,,,,0,1.19, m , B , G , O , BGO ,5.84,36.08,36.34,4.09,3.09,5.75,,,5.75,61,62,67,26.5,83,96, taken ,,,,,
+161,MAS,NC,10-Jan-12,8:30,SUR,82, A49217 ,,,,,5,1.75, m , B , Y , P , BYP ,6.11,37.49,38.15,4.16,3.11,5.89,,,5.89,60.5,61,62,25,43,60, taken ,,,,, recap on 16 Apr 2012…replaced BYP flag with WRW (white red white) foam tag. 
+168,MAS,RC,12-Jan-12,8:55,SUR,82, A49217 ,,,,,0,,, B , Y , P , BYP ,6.21,,,,,,,,,,,,,62,65,,,,,7," weight after  feeding 6,89g "
+173,MAS,RC,14-Jan-12,7:10,SUR,82, A49217 ,,,,,0,1.21, m , B , Y , P , BYP ,5.66,37.95,,,,,,,,,61,,,56,62,,,,,10,
+257,MAS,RC,29-Apr-12,7:30,SUR,82, A49217 ,,,,,0,,, B , G , R , BGR ,,,,,,,,,,,,,,,,,,,,," Right foot swollen, replaced tags, old colors were WRW "
+272,MAS,RC,5-May-12,8:10,SUR,82, A49217 ,,,,,0,,, G , B , R , GBR ,,,,,,,,,,,,,,18,28,,,,,," old tags were BGR, had fallen off,, replaced with GBR, right leg swollen "
+275,MAS,RC,7-May-12,7:40,SUR,82, A49217 ,,,,,0,,, G , B , R , GBR ,,,,,,,,,,,,,,,,,,,,," Reglued tag, was hanging from tag in net, probably a floater "
+164,MAS,NC,11-Jan-12,7:00,SUR,83, A49218 ,,,,,5,1.31, m , G , Y , P , GYP ,5.92,36.62,36.96,4.26,3.04,6.03,,,6.03,61,61.5,65,27,63,78, taken ,,,,, mandible pictures were taken 
+172,MAS,RC,14-Jan-12,7:10,SUR,83, A49218 ,,,,,0,0.75, m , G , Y , P , GYP ,5.76,36.56,,,,,,,,,61,,,51,55,,,,,10,
+179,MAS,RC,26-Jan-12,8:40,SUR,83, A49218 ,,,,,0,1.94, m , G , Y , P , GYP ,6.07,36.88,,,,,,,,,62,,,,,,,,,12,
+247,MAS,RC,28-Apr-12,8:15,SUR,83, A49218 ,,,,,0,,, W , R ,W, WRW ,,,,,,,,,,,,,,89,90,,,,,,
+263,MAS,RC,1-May-12,7:40,SUR,83, A49218 ,,,,,0,,, Y , R ,W, YRW ,,,,,,,,,,,,,,,,,,,,,"  lost colored tags, reapplied new color combination "
+166,MAS,NC,12-Jan-12,6:35,SUR,84, A49219 ,,,,,3,-0.46, f , B , Y ,W, BYW ,6.03,35.8,36.71,4.22,3.06,5.95,,,5.95,57.5,58.5,61,25,43,53, taken ,,,,8, Has a flag by mistake. 
+167,MAS,NC,12-Jan-12,6:35,SUR,85, A49208 ,,,,,8,-0.19, f , B , P , B , BPB ,6.08,35.63,36.3,4.03,2.76,5.66,,,5.66,59,59,,25,54,61, taken ,,,,, Doesn´t have central rectriz. Has a flag by mistake. 
+178,MAS,NC,26-Jan-12,8:40,SUR,86, A49250 ,,,,,20,-0.1, f , O , B , O , OBO ,6.06,34.76,35.7,3.92,3.32,5.93,,,5.93,60,60,,26,34,49, taken ,,,,10, Molting central rectriz 
+254,MAS,RC,28-Apr-12,10:30,SUR,86, A49250 ,,,,,10,,, G , P ,W, GPW ,,,,,,,,,,,,64,,,,,,,,,
+269,MAS,RC,3-May-12,8:30,SUR,86, A49250 ,,,,,0,,, P , R ,W, PRW ,,,,,,,,,,,,,,24,29,,,,,," Put new color combination on. Old colors were GPW, now they are PRW.  "
+180,MAS,NC,26-Jan-12,9:30,SUR,87, A49209 ,,,,,60,1.49, m , G , W , O , GWO ,6.35,36.03,37.82,3.96,3.28,6.16,,,6.16,61,61,63.5,24,50,73, taken ,,,,12,
+194,MAS,NC,17-Feb-12,8:10,SUR,94, A56889 ,,,,,5,0, f , G , W , B , GWB ,5.69,36.9,38.03,4.11,3.39,5.6,,,5.6,59,59.5,66,26,1,11,,,,,12,
+195,MAS,NC,17-Feb-12,9:20,SUR,95, A56888 ,,,,,5,0.59, m , B , G , Y , BGY ,6.24,36.19,36.54,3.87,2.99,5.49,,,5.49,59,59.5,65,26,12,32,,,,,9, Blood sample was taken 
+248,MAS,RC,28-Apr-12,8:15,SUR,95, A56844 ,,,,,0,-1.35, f , Y , P , Y , YPY ,5.57,36.11,36.54,4.07,2.98,5.72,,,5.72,58,58,64.5,26,91,96,,,,,11," wear in flight feathers; blood for immune function, sample 3 "
+276,MAS,RC,7-May-12,7:40,SUR,95, A56844 ,,,,,0,,, Y , P , Y , YPY ,,,,,,,,,,,,,,49,62,,,,,," Old color combination had fallen off, replaced tags with same color combination "
+252,MAS,RC,28-Apr-12,10:00,SUR,133, CR2680 ,,,,,70,1.24, m , Y , G , Y , YGY ,6.02,36.68,37.51,3.6,2.79,5.32,,,5.32,60.5,61,68,26.5,113,115,,,,,11,
+246,MAS,NC,28-Apr-12,8:00,SUR,141, CR2640 ,,,,,0,2.74, m , B , R , B , BRB ,6.11,36.78,37.89,4.25,2.9,5.95,,,5.95,63,63.5,68,26.5,81,88,,,,,10," blood for immune function, sample 2 ; Bill pictures not taken "
+249,MAS,NC,28-Apr-12,8:15,SUR,142, CR2700 ,,,,,60,1.5, m , B , Y , B , BYB ,5.93,37.01,37.89,3.9,3.18,5.38,,,5.38,61,61.5,69.5,26,97,100,,,,,9,
+262,MAS,RC,1-May-12,7:40,SUR,142, CR2700 ,,,,,0,,, B , P , B , BPB ,,,,,,,,,,,,,,,,,,,,," lost colored tags, put new color combination on "
+277,MAS,RC,7-May-12,8:25,SUR,142, CR2700 ,,,,,0,,, B , P , B , BPB ,,,,,,,,,,,,,,63,70,,,,,,
+250,MAS,NC,28-Apr-12,8:15,SUR,143, CR2650 ,,,,,25,1.84, m , G , Y , G , GYG ,5.8,38.81,39.51,3.87,2.94,5.46,,,5.46,60.5,61,67,27,101,106,,,,,11," blood for immune function sample, 4 "
+265,MAS,RC,3-May-12,7:30,SUR,143, CR2650 ,,,,,0,,, G , Y , G , GYG ,,,,,,,,,,,,,,,,,,,,," Tag on back fell off, was replaced. "
+253,MAS,RC,28-Apr-12,10:05,SUR,144, CR2688 ,,,,,0,3.01, m , R , W , R , RWR ,6.15,38.37,38.7,3.74,3.01,5.42,,,5.42,62,62.5,69.5,29,116,121,,,,,13, missing right foot from too tight of band 
+258,MAS,NC,29-Apr-12,8:00,SUR,145, CR2607 ,,,,,60,-0.84, f , G , R , G , GRG ,5.65,34.04,34.52,4.05,3.33,5.41,,,5.41,60,60.5,69,25,153,170,,,,,11," pictures taken, blood taken w/ capillary tabe, sample 1 "
+260,MAS,NC,29-Apr-12,9:25,SUR,146, CR2690 ,,,,,15,3.38, m , G , P , B , GPB ,6.54,37.76,38.11,3.82,3.18,5.53,,,5.53,62,62.5,67,25,192,199,,,,,11, Blood taken for bacteriacidal capacity sample 2 
+261,MAS,NC,1-May-12,6:50,SUR,147, CR2686 ,,,,,5,2.17, m , G , P , G , GPG ,5.89,36.91,37.6,4.07,2.89,5.5,,,5.5,61.5,63,61.5,27,1,13,,,,,14,
+271,MAS,RC,5-May-12,7:49,SUR,147, CR2686 ,,,,,0,,, G , B , G , GBG ,,,,,,,,,,,,,,10,17,,,,,," old tags were GPG, had fallen off, replaced with GBG "
+264,MAS,NC,1-May-12,9:12,SUR,148, CR2681 ,,,,,7,1.24, m , W , P ,W, WPW ,6.18,37.83,38.06,4.5,3.12,5.72,,,5.72,59,59.5,,26,14,22,,,,,12, May be a recapture because the right foot looks weird; not useful central rectriz measurement due to molting. Molting secondary feathers 
+273,MAS,RC,5-May-12,8:30,SUR,148, CR2681 ,,,,,0,,, W , P ,W, WPW ,,,,,,,,,,,,,,29,38,,,,,," one tag had fallen off, replaced with same color combination "
+266,MAS,NC,3-May-12,7:30,SUR,149, CR2682 ,,,,,0,2.56, m , R , P , R , RPR ,6.15,37.38,38.09,4.21,3.22,5.37,,,5.37,62,62.5,68,26,3,12,,,,,11, Missing right foot. Molting secondary feathers.  
+268,MAS,NC,3-May-12,8:20,SUR,150, CR2618 ,,,,,0,-0.7, f , Y , R , G , YRG ,6.24,35.66,36.26,3.73,3.02,6.02,,,6.02,57,57.5,,,13,23,,,,,10, Molting rectrizes feathers. May be pregnant.  
+255,MAS,RC,28-Apr-12,10:30,SUR,151, CR2620 ,,,,,0,2.25, m , W ,B,W, WBW ,6.04,37.1,37.43,4.14,3.09,6.09,,,6.09,62,62.5,68,26.5,12,127,,,,,11," missing right foot due to previous band, 15% of body molt "
+256,MAS,NC,28-Apr-12,10:45,SUR,152, CR2657 ,,,,,0,1.48, m , R , G , R , RGR ,6.45,36.21,37.71,3.82,3.3,5.24,,,5.24,60,60.5,62,23,128,132,,,,,11, may have lost band 
+314,MAS,RC,21-Jun-12,7:10,SUR,9,A49259,,,,,0,,,,,,,,,,,,,,,,,,,,42,49,,,,,,Before the last perf in video
+355,MAS,RC,29-Jan-13,7:45,SUR,9,A49259,0,0,,,0,1.98, m , R ,Y, R ,RYR,5.8,37.4,38.2,4.01,2.92,5.34,,,4.34,62,62.5,61,26.6,21,26,,,,,11,"Parasitos: 2 - pecho, pata con poca movilidad"
+370,MAS,RC,1-Feb-13,11:15,SUR,9,A49259,,,,,0,,, R ,Y, R ,RYR,,,,,,,,,,,,,,,,,,,,,
+414,MAS,RC,13-Mar-13,9:40,SUR,9,A49259,1,0,,,0,,,R,Y,R,RYR,6.1,,,,,,,,,,,,,,,,,,,,"wounds in chest, back tag added more glue"
+316,MAS,RC,21-Jun-12,7:10,SUR,32,A49244,,,,,0,,,Y,B, Y ,YBY,6.49,,,,,,,,,,,,,52,62,,,,,,"Still had back tag, YBY"
+368,MAS,RC,1-Feb-13,9:30,SUR,36,CR2677,0,0,1,,0,1.6,m,W, G , R ,WGR,5.62,37.8,37.83,4.08,2.94,5.79,,,5.79,61.5,62,65,27,18,21,,,,,12,
+429,AVQ,RC,17-Mar-13,14:20,SUR,36,CR2677,0,0,1,6.17,3,,,W,G,R,WGR,5.52,,,,,5.38,5.56,4.97,5.3,,,,,,,taken,no,no,yes,,
+493,MAS,RC,21-Jun-13,7:45,SUR,36,CR2677,,,,,,,,,,,,6.04,,,,,,,,,,,,,,,,,,,,
+720,MAS,RC,4-Apr-14,8:15,SUR,36,CR2677,0,0,0,0,0,NC,NC,R,G,B,RGB,,37.48,38.18,,,5.56,5.44,5.46,5.49,60.5,61,,24,,,,,,,,"lost central rectriz, was in bag for more than 1 hour, given nectar prior to weight"
+736,AVQ,RC,8-Apr-14,7:30,SUR,36,CR2677,,,,,,NC,NC,R,G,B,RGB,,,,,,,,,,,,,,,,,,,,,
+770,AVQ,RC,24-Apr-14,8:00,SUR,36,CR2677,,,,,,NC,NC,R,G,B,RGB,,,,,,,,,,,,,,,,,,,,,
+846,MAS,RC,28-Jul-14,14:30,SUR,36,CR2677,,,,,,,,R,G,B,RGB,,,,,,,,,,,,,,,,,,,,,we just glue tag
+852,MAS,RC,29-Jul-14,15:20,SUR,36,CR2677,,,,,,,,R,G,B,RGB,,,,,,,,,,,,,,,,,,,,,retagged
+860,AVQ,RC,3-Jan-15,,SUR,36,CR2677,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"Released inmediately, not used in RIFD experiment"
+881,KWJ,RC,5-Jun-15,7:46,SUR,36,CR2677,2,P7-P9,0,,0,2.255595316,m,R,W,B,RWB,6.03,37.73,37.81,,,6.66,5.82,5.97,,62,62.5,63,,,,,,yes,yes,11,Very worncentral rectriz . External rectriz missing both sides.
+416,MAS,RC,13-Mar-13,9:40,SUR,54,CR2305,1,0,3,0,0,0.50003421,m,W,Y,W,WYW,6.07,38.92,39.18,4.07,3.27,5.73,5.31,5.73,5.59,57.5,58,54.5,28,19,22,taken,yes,yes,yes,,"Banded in In tibiotarsus, could be the same as A49310 but compare measurements, it also had a fungus in bill tip (pics taken) and wounds in chest"
+318,MAS,RC,21-Jun-12,7:10,SUR,54,A49310,,,,,0,,,,,,,6.29,,,,,,,,,,,,,72,79,,,,,,"The ""1"" in A49310 is hard to read, body molt 1, wing molt symmetric P8"
+354,MAS,RC,29-Jan-13,7:45,SUR,54,A49310,0,0,,,0,1.73, m ,,,,,6.27,38.01,38.56,4.11,3.43,5.58,,,5.58,59.5,60,,27.5,,,,,,,,"Very swollen R leg, lost central rectrices, parasitos:3 , se amputa la pierna dañada, released unmarked"
+375,MAS,RC,3-Feb-13,7:40,SUR,54,A49310,,,,,0,,,P, R , G ,PRG,,,,,,,,,,,,,,31,36,,,,,11,"Ex-band was A49310, lost R leg 1-Jan-13 HS nectar video taken 8:53 AM, released without banding, no central retrices"
+315,MAS,RC,21-Jun-12,7:10,SUR,82,A49217,,,,,0,,,,,,,,,,,,,,,,,,,,50,51,,,,,,"1 body molt (1-4 scale), flight feather molt symmetric, P4-P2"
+313,MAS,RC,21-Jun-12,6:40,SUR,83,A49218,,,,,0,,,,,,,,,,,,,,,,,,,,31,41,,,,,,
+317,MAS,RC,21-Jun-12,7:10,SUR,86,A49250,,,,,0,,,,,,,6.75,,,,,,,,,,,,,63,71,,,,,,"Body molt 1; No wing molt; Miss one big toe on right leg. Did not puncture plastic, video should not be analyzed, bill bent on plastic"
+352,MAS,RC,29-Jan-13,7:15,SUR,95,A56844,0,0,,,0,0.81, m ,G,Y,G,GYG,5.94,34.88,35.92,4.22,3.18,5.69,,,5.69,61.5,62,63,26,14,16,,,,,11,parasitos: 1 - cabeza
+369,MAS,RC,1-Feb-13,9:30,SUR,95,A56844,0,0,,,0,,,Y, G , Y ,YGY,5.92,35.16,35.42,3.83,2.88,5.78,,,5.78,,,,,,,,,,,,
+373,MAS,RC,3-Feb-13,10:05,SUR,95,A56844,,,,,0,,,Y, G , Y ,YGY,,,,,,,,,,,,,,,,,,,,,
+427,MAS,RC,17-Mar-13,9:40,SUR,95,A56844,1,0,1,0,0,,,Y,G,Y,YGY,5.93,,,,,5.19,5.16,4.99,5.11,,,,,,,taken,yes,yes,yes,,
+630,AVQ,RC,22-Aug-13,9:10,SUR,95,A56844,3,S P7-6 y P1,1,0,0,,,Y,G,Y,YGY,,,,,,,,,,60.5,61,64.2,28,,,,,,,,
+740,AVQ,RC,8-Apr-14,11:00,SUR,95,A56844,0,0,2,,0,NC,NC,,,,,,36.26,37.11,,,5.12,5.43,5.61,5.39,61,61.2,,25,,,yes,,,,8,"dead in the net, probably ht by the hawk; no central rectrices"
+328,MAS,RC,21-Jun-12,11:00,SUR,143,CR2650,,,,,0,,,,,,,6.38,,,,,,,,,,,,,184,191,,,,,,Body and wing molt 0. 
+353,MAS,RC,29-Jan-13,7:45,SUR,143,CR2650,0,0,,,0,1.47, m ,B,Y, B ,BYB,6.05,37.67,38.85,3.92,3.29,5.27,,,5.27,60,60.5,66,27,17,20,,,,,11,Parasitos: 2 - Garganta
+410,MAS,RC,13-Mar-13,7:00,SUR,143,CR2650,2,S.p4-5,1,0,0,,,B,Y,B,BYB,6.05,,,,,5.41,5.22,5.1,5.24,,,,,1,,,yes,yes,yes,,green back feathers
+426,AVQ,RC,15-Mar-13,14:00,SUR,143,CR2650,2,A,2,0,0,,,B,Y,B,BYB,,,,,,,,,,,,,,,,,,,,,"Muda asimetrica derecha P5-3, izquierda P5-4 puede ser por el proceso de muda, confirmar tumor (protuberancia morada y grande ver foto)  en el pibostilo "
+467,MAS,RC,15-May-13,8:30,SUR,143,CR2650,2,,,,,,,B,Y,B,BYB,6.56,,,,,,,,,,,,,,,,,,,,molting tail feathers asymetrically
+732,MAS,RC,5-Apr-14,9:00,SUR,143,CR2650,0,0,0,0,0,2.160658097,m,B,G,W,BGW,6.22,37.98,39.82,,,5.24,5.15,5.41,5.27,61,62,,,,,,,,,13,"both rectritz 10st, RFID, no 28"
+809,MAS,RC,11-Jun-14,9:30,SUR,143,CR2650,,,,,,NC,NC,B,G,W,BGW,,,,,,,,,,,,,,,,,,,,,NO RFID
+892,MAS,RC,7-Jun-15,8:30,SUR,143,CR2650,0,0,0,,0,3.036012625,m,B,G,W,BGW,6.16,38.97,38.55,,,5.3,5.2,5.22,,62,62.5,66,27.5,,,,,yes,yes,12,Caught in vertical trap at the feeder
+937,MAS,RC,8-Jul-16,11:15,SUR,143,CR2650,2,0,0,,0,4.492987428,m,Y,R,P,YRP,6.46,39.92,40.46,,,,,,,63,,65,27,,,,,yes,,,manual feeding video Kayla
+406,MAS,RC,12-Mar-13,8:30,SUR,147,CR2686,0,0,3,1.6,3,,,Y,P,W,YPW,5.97,36.13,36.9,4.21,3.02,5.12,4.6,4.94,4.89,60.5,61,61.5,28,14,20,taken,yes,yes,yes,13,
+421,MAS,RC,14-Mar-13,9:30,SUR,147,CR2686,,,,,0,,,Y,P,W,YPW,,,,,,,,,,,,,,,,,,,,,released at net
+424,AVQ,RC,15-Mar-13,8:30,SUR,147,CR2686,,,,,0,,,Y,P,W,YPW,,,,,,,,,,,,,,,,,,,,,released at net
+430,AGC,RC,17-Mar-13,14:19,SUR,147,CR2686,,,,,0,,,Y,P,W,YPW,,,,,,,,,,,,,,,,,,,,,released at net
+601,AVQ,RC,7-Aug-13,8:40,SUR,147,CR2686,4,SP 8-7,1,0,0,,,Y,P,W,YPW,6.61,,,,,,,,,,,,,,,yes,,yes,yes,,"T2 Simetrica, Derecha R1, R5; izquierda R1,2,3,5 (una la perdio en la bolsa)"
+320,MAS,RC,21-Jun-12,8:00,SUR,148,CR2681,,,,,0,,,,,,,6.4,37.76,,,,,,,,,,69.5,,94,103,,,,,,"Body molt 2, no wing molt; Only the first trial worked in the trial. The bill tip bent. "
+360,MAS,RC,30-Jan-13,8:30,SUR,148,CR2681,0,0,3,,0,0.88, m ,G, R , G ,GRG,5.81,37.76,38.27,4.07,3.18,5.69,,,5.69,60,60.5,68,28,1,9,,,,,12,"Parasites: 3 garanta., left le ring"
+362,MAS,RC,1-Feb-13,6:30,SUR,148,CR2681,,,,,0,,,G, R , G ,GRG,,,,,,,,,,,,,,,,,,,,,
+418,MAS,RC,14-Mar-13,7:10,SUR,148,CR2681,0,0,3,0,0,,,G,R,G,GRG,5.91,,,,,5.83,5.48,5.21,5.51,,,,,1,7,taken,yes,yes,yes,,Garra derecha no esta bien
+324,MAS,RC,21-Jun-12,9:00,SUR,151,CR2620,,,,,0,,,,,,,6.02,,,,,,,,,,,,,134,145,,,,,,"Body molt 1, no wing molt"
+327,MAS,RC,21-Jun-12,11:00,SUR,152,CR2657,,,,,0,,,,,,,6.14,,,,,,,,,,,,,169,183,,,,,,Body molt 1 no wing molt
+372,MAS,RC,3-Feb-13,8:00,SUR,152,CR2341,0,0,1,,0,1.25,m,P,B,W,PBW,6.05,37.17,37.9,3.96,2.99,5.24,,,5.24,60,60.5,65,23,27,30,,,,,13,"Old band CR2657, badly made. New 6.4mm band, deformed by pliers, ""4"" scratched off. Albino 5th external retrice. HS feeding expt. 8:44 AM"
+319,MAS,NC,21-Jun-12,7:10,SUR,163,CR2615,,,,,60,1.37, m ,,,,,6.2,36.32,37.83,3.55,3.07,5.87,,,5.87,60.5,61,66,25,80,93,,,,,13,"Body molt 1, no wing molt"
+321,MAS,NC,21-Jun-12,8:00,SUR,164,CR2623,,,,,40,2.87, m ,,,,,6.23,37.76,38.9,3.64,2.97,5.13,,,5.13,62,62.5,66.5,26,104,111,,,,,12,The bill tip bent a little bit. 
+322,MAS,NC,21-Jun-12,8:00,SUR,165,CR2645,,,,,40,2.74, m ,,,,,6.33,38.85,39.03,3.75,2.98,5.8,,,5.8,60.5,61,67,25,112,122,,,,,14,Bill did not puncture plastic. 
+374,MAS,RC,3-Feb-13,10:05,SUR,165,CR2645,0,0,0,,3,2.03,m,W, R ,W,WRW,6.48,38.48,39.56,3.98,3.16,5.51,,,5.51,59,59.5,66,24,37,41,,,,,14,Did not participate in feeding expt. 
+413,AVQ,RC,13-Mar-13,8:20,SUR,165,CR2645,0,S.p2-1,1,2.58,3,,,W,R,W,WRW,6.64,,,,,5.25,5.51,5.03,5.26,,,,,,,,,,,,"Had both tags, added more glue"
+422,MAS,RC,14-Mar-13,10:00,SUR,165,CR2645,,,,,0,,,W,R,W,WRW,,,,,,,,,,,,,,,,,,,,,released at net
+428,AVQ,RC,17-Mar-13,10:40,SUR,165,CR2645,,,,,0,,,W,R,W,WRW,,,,,,,,,,,,,,,,,,,,,released at net
+585,AVQ,RC,2-Aug-13,8:10,SUR,165,CR2645,1,0,1,,0,,,W,R,W,WRW,6.33,,,,,,,,,,,,,,,,,,,,
+323,MAS,NC,21-Jun-12,8:00,SUR,166,CR2644,,,,,90,0.38, m ,,,,,5.76,35.74,36.84,3.75,2.93,5.36,,,5.36,60,61,,26,123,133,,,,,11,Lost central rectriz in bird bag; no molt; bill tip bent. 
+325,MAS,NC,21-Jun-12,9:00,SUR,167,CR2662,,,,,50,2.79, m ,,,,,6.23,37.59,37.61,3.71,3.14,5.05,,,5.05,62,62.5,66,27.5,146,158,,,,,12,0 body and wing molt; bill tip bent
+326,MAS,NC,21-Jun-12,10:00,SUR,168,CR2646,,,,,75,3.98, m ,,,,,6.45,38.24,39.4,2.64,3.27,5.3,,,5.3,63,63.5,,29,159,168,,,,,13,Loose central rectriz; bill bend in some ocassions. Died in the afternoon the same day after behaving weird
+351,MAS,NC,29-Jan-13,6:13,SUR,176,CR2301,1,0,,,0,1.47, m ,P,Y, P ,PYP,6.01,36.65,37.4,4.25,3,5.78,,,5.78,61.5,61.5,67,27,1,13,,,,,9,"A few pinfeathers abobe beak, flat wing was not taken, we used unflat for sexing DFA"
+359,MAS,RC,30-Jan-13,8:30,SUR,176,CR2301,,,,,0,,,P,Y, P ,PYP,,,,,,,,,,,62,,,,,,,,,,
+363,MAS,RC,1-Feb-13,6:30,SUR,176,CR2301,,,,,0,,,P,Y, P ,PYP,,,,,,,,,,,,,,,,,,,,,
+415,MAS,RC,13-Mar-13,9:40,SUR,176,CR2301,2,Ap2-3,1,0,0,,,G,P,Y,GPY,6.24,,,,,5.01,5.52,5.42,5.32,,,,,,18,,,,,,"r3 r2 right wing molting, this is the ""original"" CR2301, bird ID 176 has to be corrected"
+469,MAS,RC,15-May-13,9:15,SUR,176,CR2301,,,,,,,,G,B,W,GBW,5.98,,,,,,,,,,,,,,,,,,,,it was PYP
+356,MAS,NC,29-Jan-13,7:45,SUR,177,CR2302,0,0,,,5,2.18, m ,B, P , B ,BPB,6.37,36.32,37.62,4.11,3.31,5.7,,,5.7,61,62,69.5,27.5,27,28,,,,,10,Parasitos: 1 - garganta
+366,MAS,RC,1-Feb-13,7:30,SUR,177,CR2302,,,,,0,,,B, P , B ,BPB,,,,,,,,,,,,,,,,,,,,,
+371,MAS,RC,3-Feb-13,8:00,SUR,177,CR2302,,,,,0,,,B, P , B ,BPB,,,,,,,,,,,,,,22,26,,,,,,"Bill photos retaken, HS nectar video retaken 9:03 AM"
+405,MAS,RC,12-Mar-13,7:40,SUR,177,CR2302,1,0,1,2.02,4,,,B,P,B,BPB,6.52,,,,,5.07,5.51,5.16,5.25,,,,,8,13,,yes,yes,yes,,"still had color tag on back, last 37 days!!!, 1-May-13 se cambia el TAG a WGR"
+357,MAS,NC,29-Jan-13,9:15,SUR,178,CR2643,0,0,,,5,2.52, m ,W, P ,W,WPW,6.23,35.26,36.63,3.91,3.08,4.4,,,4.4,64,64,68,29,10,14,,,,,12,"Highly wom central retrices, 6.8 band too big, changed to anothe, parasitos: 1 "
+419,MAS,RC,14-Mar-13,7:10,SUR,178,CR2643,2,0,2,0,0,,,W,P,W,WPW,6.33,,,,,5.15,5.26,5.17,5.19,,,,,8,12,taken,yes,yes,yes,,
+586,AVQ,RC,2-Aug-13,8:10,SUR,178,CR2643,3,0,0,,0,,,W,P,W,WPW,6.35,,,,,,,,,,,,,,,,,,,,
+595,AVQ,RC,5-Aug-13,8:50,SUR,178,CR2643,,,,,,,,W,P,W,WPW,,,,,,,,,,,,,,13,17,,,,,,
+358,MAS,NC,29-Jan-13,11:15,SUR,179,CR2685,0,0,,,0,3.17, m ,B, R , B ,BRB,6.02,38.63,39.08,4.4,3.1,5.9,,,5.9,62.5,63,67.5,27.5,15,23,,,,,12,"Parasitos: 1 garganta, band 6.8 too big"
+404,MAS,RC,12-Mar-13,7:40,SUR,179,CR2685,2,0,1,0,0,,,G,W,R,GWR,6.16,,,,,4.83,5.15,5.06,5.01,,,,,1,7,,yes,yes,yes,,buffy tips in ters
+412,AVQ,RC,13-Mar-13,7:00,SUR,179,CR2685,,,,,0,,,G,W,R,GWR,,,,,,,,,,,,,,,,,,,,,"released at net 1-May-13 TAG WYW, el 10-May-13 TAG RYR"
+632,AVQ,RC,23-Aug-13,7:40,SUR,179,CR2685,3,SP 10-9,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,Asimetrica en cola izq R1-3; der R1-4
+728,MAS,RC,5-Apr-14,8:30,SUR,179,CR2685,0,0,2,2.8,5,1.745651161,m,P,G,R,PGR,5.96,38.02,38.77,,,5.74,5.38,5.34,5.49,61,62,62.5,26,,,,,,,15,"back tag vertical; RFID, no 19"
+361,MAS,NC,30-Jan-13,9:15,SUR,180,CR2331,1,0,1,,0,1.21,m,G, P , Y ,GPY,6.52,36.52,37.5,3.96,3.09,5.65,,,5.65,59,59.5,68,25,10,16,,,,,10,"First 2 digits scratched, hard to read"
+407,MAS,RC,12-Mar-13,9:30,SUR,180,CR2323,1,S.p6 ,2,0,0,,,P,Y,P,PYP,6.29,,,,,5.42,5.11,5.3,5.28,,,,,21,25,no,yes,yes,yes,,"Old and was removed (CR2331, ""0"" was difficult to read), there was a confussion about the bird ID with CR2301, was solved"
+411,AVQ,RC,13-Mar-13,7:40,SUR,180,CR2323,,,,,0,,,P,Y,P,PYP,,,,,,,,,,,,,,,,,,,,,released at net
+420,MAS,RC,14-Mar-13,8:10,SUR,180,CR2323,,,,,0,,,P,Y,P,PYP,,,,,,,,,,,,,,,,,,,,,released at net
+423,AVQ,RC,15-Mar-13,8:00,SUR,180,CR2323,,,,,0,,,P,Y,P,PYP,,,,,,,,,,,,,,,,,,,,,released at net
+631,AVQ,RC,23-Aug-13,7:40,SUR,180,CR2323,0,0,2,0,0,,,,,,,6.01,,,,,,,,,61.5,62,66,24,10,13,,,,,,R4 derecha totalmente blanca
+729,MAS,RC,5-Apr-14,8:30,SUR,180,CR2323,0,0,4,0,0,1.417293837,m,R,G,Y,RGY,6.16,37.72,38.38,,,5.35,5.57,5.1,5.34,60,60.5,65,25.5,,,yes,,,,15,"RFID, no 25"
+364,MAS,NC,1-Feb-13,7:30,SUR,181,CR2333,0,0,0,,0,1.14,m, R ,B, R ,RBR,6.13,37.16,38.17,4.08,2.93,6.26,,,6.26,60,60.5,63,26,1,9,,,,,11,"lighting powe low, took photo w/lead lamp/ video taken in high def by accident, the redone."
+365,MAS,NC,1-Feb-13,7:30,SUR,182,CR2334,0,0,1,,0,0.56,m,P,W, R ,PWR,6.36,36.26,36.58,3.73,3.05,5.17,,,5.17,59,59,62.5,24,10,14,,,,,8,The 33 on band hard to read
+367,MAS,NC,1-Feb-13,9:30,SUR,183,CR2339,0,0,0,,0,1.66,m, R ,Y, B ,RYB,5.94,35.59,36.77,3.99,3.29,5.7,,,5.7,62.5,63,64,25,14,17,,,,,10,
+408,MAS,NC,12-Mar-13,9:30,SUR,202,CR2354,1,0,0,0,0,4.129587311,m,Y,W,G,YWG,6.83,38.92,40.09,4.23,3.21,5.37,5.29,5.28,5.31,62,62,68.5,27,26,29,taken,yes,yes,yes,11,green back feathers
+409,AVQ,NC,12-Mar-13,11:00,SUR,203,CR2379,1,0,0,30.7,92,-0.76089036,f,B,G,R,BGR,4.24,38.81,40.11,3.38,3.04,5.25,4.94,5.07,5.09,61,61,65,23.5,30,34,taken,yes,yes,yes,10,
+587,AVQ,RC,2-Aug-13,8:50,SUR,203,CR2379,,,,,,,,B,G,R,BGR,6.6,,,,,,,,,,,,,15,16,,,,,,
+591,AVQ,RC,4-Aug-13,7:40,SUR,203,CR2379,3,S R1,1,0,0,,,B,G,B,BGB,,,,,,,,,,,,,,,,,,,,,r5 IZQ growing
+593,AVQ,RC,5-Aug-13,7:30,SUR,203,CR2379,,,,,,,,B,G,B,BGB,,,,,,,,,,,,,,,,,,,,,Solo tag atras
+621,AVQ,RC,21-Aug-13,7:30,SUR,203,CR2379,2,0,1,0,0,,,B,G,R,BGR,6.42,,,,,,,,,,,,,,,,,,,,
+635,AVQ,RC,26-Aug-13,7:30,SUR,203,CR2379,1,0,1,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,
+719,MAS,RC,4-Apr-14,8:15,SUR,203,CR2379,3,0,0,0,0,NC,NC,Y,R,P,YRP,,38.67,38.88,,,5.56,5.49,5.6,5.55,59,60,,28,,,,,,,,lost central rectriz
+766,MAS,RC,22-Apr-14,9:57,SUR,203,CR2379,,,,,,NC,NC,Y,R,P,YRP,6.74,,,,,,,,,,,,,,,,,,,,"back tag almost perpendicular, second blood sample taken for Kasia"
+815,AVQ,RC,16-Jun-14,7:58,SUR,203,CR2379,,,,,,,,Y,R,P,YRP,,,,,,,,,,,,,,,,,,,,,
+859,AVQ,RC,6-Jan-15,,SUR,203,CR2379,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,used in RFID experiment in jan-15
+889,KWJ,RC,7-Jun-15,8:15,SUR,203,CR2379,0,0,0,,0,0.911348644,m,R,P,G,RPG,5.2,38.97,39.21,,,5.63,5.58,5.6,,61,61.5,64,29,,,,,yes,yes,11,Caught in vertical trap at the feeder
+949,MAS,RC,14-Jun-19,9:25,SUR,203,CR2379,0,n,,,0,3.776614201,m,R,Y,R,RYR,6.67,38.73,39.67,,,,,,,62,62.5,58,26,,,,,,,,"lif exp done, central rectirz obviously worn off"
+417,MAS,NC,13-Mar-13,10:40,SUR,204,CR2337,1,0,0,0,0,1.765203429,m,B,Y,R,BYR,6.8,36.14,36.52,4.05,3.2,5.12,5.31,5.05,5.16,60,60.5,67.5,25,23,28,taken,yes,yes,yes,8,green back feathers
+425,MAS,NC,15-Mar-13,12:57,SUR,205,CR2626,1,0,0,0,0,1.289721359,m,P,R,W,PRW,6.4,36.56,38.2,3.81,3.15,5.37,5.32,5.02,5.24,60,60,68,26.5,11,14,taken,yes,yes,yes,11,
+463,MAS,NC,3-May-13,14:20:00 p.m.,SUR,220,CR2672,0,0,0,0,0,,,Y,R,G,YRG,5.8,36.15,37.05,,,5.38,5.2,5.25,5.28,,60,68,28,,,no,,,,,Blood sample taken
+464,PGG,NC,5-May-13,9:00,SUR,221,PG0122,,,,,,,,W,Y,P,WYP,,37.03,38.46,,,4.24,4.49,4.22,4.32,,55,68.5,27,,,no,,,,,
+494,MAS,RC,21-Jun-13,7:45,SUR,221,PG0122,0,0,0,0,0,-0.220064254,f,W,P,Y,WPY,5.88,36.3,37.47,4.37,3.21,4.66,4.74,4.61,4.67,59,59,65,27.5,5,9,yes,yes,yes,yes,9,
+468,MAS,NC,15-May-13,9:04,SUR,222,CR2637,1,0,0,21.69,70,0.843660302,m,W,B,P,WBP,6.12,37.76,38.7,3.93,3.14,5.43,5.64,4.72,5.26,59,59.5,62.5,27,1,10,yes,yes,yes,yes,8,
+470,MAS,NC,15-May-13,9:40,SUR,223,CR2613,2,0,0,15.13,60,-3.750774234,f,R,P,R,RPR,5.88,32,33.65,3.74,2.62,5.09,5.34,5.32,5.25,56,56,64.5,25,11,20,yes,yes,yes,yes,7,
+471,MAS,NC,15-May-13,10:00,SUR,224,CR2684,0,0,0,0,0,-1.502471266,f,P,R,B,PRB,6.03,35.24,35.88,3.96,2.8,5.23,5.7,5.56,5.5,57,58,63,24,21,31,yes,yes,yes,yes,9,
+472,MAS,NC,15-May-13,10:10,SUR,225,CR2631,1,0,2,0,0,0.605693262,m,G,P,R,GPR,6.13,37.2,37.63,4.22,3.26,5.42,5.43,5.02,5.29,59,59,68,25.5,22,40,yes,yes,yes,yes,9,
+638,AVQ,RC,26-Aug-13,8:10,SUR,236,CR2385,1,0,1,0,0,,,G,R,G,GRG,6.47,,,,,,,,,,,,,,,,,,,,Still have back tag
+492,MAS,NC,21-Jun-13,7:45,SUR,239,CR2310,0,0,0,0,0,3.802342263,m,,,,,6.36,38.19,39.3,4.25,2.99,5.29,4.96,5.22,5.16,63.5,63.5,68,25,1,4,yes,yes,yes,yes,8,no color tag
+495,MAS,NC,21-Jun-13,7:45,SUR,240,CR2395,0,0,0,23.22,60,0.543756294,m,,,,,5.94,37.76,38.39,4.08,3.22,5.21,5,5.12,5.11,59,60,,,10,15,yes,yes,yes,yes,9,lost tail feathers
+496,MAS,NC,21-Jun-13,7:45,SUR,241,CR2372,0,0,0,25.18,60,1.46539628,m,,,,,6.53,36.47,37.67,4.27,3.04,5.35,5.58,5.05,5.33,60,60.5,69,24,16,21,yes,yes,yes,yes,12,
+588,AVQ,RC,2-Aug-13,8:50,SUR,241,CR2372,0,A,1,,,,,B,G,B,BGB,6.47,,,,,,,,,,,,,,,,,,,,"R1 Izq, 40% estriacion retenida, ojo recapturar para sacar datos y verificar anillo"
+590,AVQ,RC,3-Aug-13,9:00,SUR,241,CR2372,,,,,,,,B,G,B,BGB,,,,4.43,3.06,,,,,61.2,62,65,25.2,27,35,,yes,yes,yes,12,
+596,AVQ,RC,5-Aug-13,9:20,SUR,241,CR2372,,,,,,,,B,G,B,BGB,6.15,,,,,,,,,,,,,,,,,,,,
+625,AVQ,RC,21-Aug-13,9:00,SUR,241,CR2372,2,S R1 A R2 der,1,0,0,,,B,G,B,BGB,,,,,,,,,,,,,,,,,,,,,
+642,AVQ,RC,28-Aug-13,8:30,SUR,241,CR2372,2,A R2 der,3,0,0,,,B,G,B,BGB,,,,,,,,,,,,,,,,,,,,,Extraccion de parasitos.
+645,MAS,RC,3-Mar-14,7:30,SUR,241,CR2372,0,0,1,0,0,2.018821978,m,B,G,B,BGB,6.33,38.42,38.47,4.12,3.07,5.38,5.5,5.54,5.47,60,60.5,63,26,54,56,,yes,yes,yes,,still have color tag from last year (187 days!!). High feather wear
+733,MAS,RC,5-Apr-14,9:30,SUR,241,CR2372,1,0,4,0,0,0.661326186,m,W,R,Y,WRY,6.19,37.68,38.21,,,5.43,5.37,5.57,5.46,58.5,59,64.5,25,,,,,,,9,
+776,AVQ,RC,24-Apr-14,9:45,SUR,241,CR2372,,,,,,NC,NC,W,R,Y,WRY,,,,,,,,,,,,,,,,,,,,,
+817,MAS,RC,16-Jun-14,9:30,SUR,241,CR2372,,,,,,,,W,R ,Y,WRY,,,,,,,,,,,,,,,,,,,,,
+854,MAS,RC,29-Jul-14,15:50,SUR,241,CR2372,,,,,,,,W,R,Y,WRY,,,,,,,,,,,,,,,,,,,,,retagged
+876,MAS,RC,2-Jun-15,8:48,SUR,241,CR2372,0,0,0,,8,3.021006397,m,G,P,W,GPW,6.72,38.04,38.99,,,5.58,5.51,5.7,,61,61.5,65,25,,,,,yes,yes,10,Lost front tag (04-06)
+594,AVQ,RC,5-Aug-13,7:30,SUR,256,CR2350,0,0,2,,,,,B,Y,B,BYB,6.4,,,,,,,,,,,,,7,12,,,,,,still back tag when Recapture seens 15 of May
+599,AVQ,RC,6-Aug-13,8:30,SUR,256,CR2350,,,,,,,,B,Y,B,BYB,,,,,,,,,,,,,,1,4,,,,,,back tag only
+606,AVQ,RC,21-Aug-13,8:00,SUR,256,CR2350,,,,,,,,B,Y,B,BYB,,,,,,,,,,,,,,,,,,,,,
+592,AVQ,RC,4-Aug-13,7:40,SUR,264,PG0113,0,A,1,,95,,,Y,B,P,YBP,5.73,36.22,37.06,4.1,3.24,5.63,5.27,5.35,5.42,61.1,62,67,28,7,15,no,yes,yes,yes,no,Atrapado primera vez en SAT
+629,AVQ,RC,22-Aug-13,9:10,SUR,264,PG0113,2,R5 izq,1,30.78,90,,,Y,B,P,YBP,5.74,,,,,,,,,,,,,,,,,yes,yes,7,
+636,AVQ,RC,26-Aug-13,8:10,SUR,264,PG0113,,,,,,,,Y,B,P,YBP,,,,,,,,,,,,,,,,,,,,,
+589,AVQ,NC,2-Aug-13,8:50,SUR,271,II,0,0,1,21.52,70,2.555139477,m,W,B,W,WBW,6.19,38.38,38.99,4.36,3.13,5.17,5.07,5.49,5.24,61.5,62,68,26,17,21,yes,17,21,yes,10,
+600,AVQ,RC,7-Aug-13,8:00,SUR,271,II,,,,,,,,W,B,W,WBW,,,,,,,,,,,,,,,,,,,,,
+627,AVQ,RC,22-Aug-13,8:10,SUR,271,II,2,R5 izq,0,18.94,60,,,W,B,W,WBW,,,,,,,,,,,,,,8,12,,,,,,
+637,AVQ,RC,26-Aug-13,8:10,SUR,271,II,,,,,,,,W,B,W,WBW,,,,,,,,,,,,,,,,,,,,,
+716,MAS,RC,4-Apr-14,7:40,SUR,271,CR5716,2,0,0,0,0,1.772835913,m,G,P,W,GPW,6.05,37.75,39.4,,,5.29,5.36,5.5,5.38,61,61,67,26,,,,,,,12,"replaced old band (roman number II), back was turn 45 degrees"
+737,AVQ,RC,8-Apr-14,7:30,SUR,271,CR5716,,,,,,NC,NC,G,P,W,GPW,6.01,,,,,,,,,,,,,,,,,,,,"RFID, no 40; the pit tag  low on back b/c color tag was already low"
+767,MAS,RC,24-Apr-14,7:47,SUR,271,CR5716,,,,,,NC,NC,G,P,W,GPW,,,,,,,,,,,,,,,,,,,,,
+805,MAS,RC,11-Jun-14,8:40,SUR,271,CR5716,,,,,,NC,NC,G,P,W,GPW,5.93,,,,,,,,,,,,,,,,,,,,BOTH TAGS ARE VERTICAL
+816,AVQ,RC,16-Jun-14,8:08,SUR,271,CR5716,,,,,,,,G,P,W,GPW,,,,,,,,,,,,,,,,,,,,,
+855,AVQ,RC,3-Jan-15,,SUR,271,CR5716,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,used in RFID experiment in jan-15
+597,AVQ,NC,5-Aug-13,9:20,SUR,272,III,0,A,2,27.45,95,NC,NC,R,G,R,RGR,,36.56,37.38,4.35,3.15,5.24,5.37,5.13,5.25,62,63,,25,18,22,yes,yes,yes,yes,yes,"Cola izq R1-R3, der R1, R3; no se tomo rectriz central"
+598,AVQ,NC,5-Aug-13,9:20,SUR,273,IV,2,A,1,19.99,60,1.670298944,m,P,G,W,PGW,6.26,37.91,39.14,4.83,3.21,5.47,5.18,5.3,5.32,60,61,66,27,23,27,yes,yes,yes,yes,yes,"No tiene garras en 2 y 4 pata derecha, R1 izq growing"
+626,AVQ,RC,22-Aug-13,7:40,SUR,281,XIV,1,0,1,0,0,,,,,,,,,,,,,,,,,,,,1,7,,,,,,20% estriacion retenida
+628,AVQ,NC,22-Aug-13,8:10,SUR,283,I,0,0,1,35.87,97,0.859151408,m,,,,,5.74,38.84,39.3,4.36,3.13,5.49,5.72,5.34,5.52,59.3,60,69,25.1,,,yes,yes,yes,yes,5,blood sample taken
+633,AVQ,NC,23-Aug-13,9:30,SUR,284,X,2,0,1,25.28,90,2.205089007,m,,,,,6.2,37.92,38.07,4.18,3.16,5.34,5.2,5.32,5.29,61.2,61.9,69,29,14,24,yes,yes,yes,yes,4,Blood sample taken
+634,AVQ,NC,23-Aug-13,10:20,SUR,285,XVIII,1,0,1,32.45,93,1.833534993,m,,,,,6.12,38.32,38.53,4.13,3.01,5.32,5.26,5.43,5.34,60.4,61,67,27,,,yes,yes,yes,yes,8.5,"Blood sample taken, pico descarapelado en el centro. Asimetrico en R5 derecha"
+639,AVQ,NC,26-Aug-13,8:10,SUR,286,XIX,0,0,1,22.77,80,-1.093500241,f,,,,,5.92,34.81,34.95,4.09,3.28,4.76,4.88,5.14,4.93,58.5,59.2,66,26.1,,24,yes,yes,yes,yes,6,"Blood sample taken, se uso mismo FTA ELUTE micro card de 287"
+640,AVQ,NC,26-Aug-13,8:10,SUR,287,XX,1,0,1,26.98,75,0.542165314,m,,,,,6.01,37.5,38.67,4.26,3.18,5.82,5.73,5.16,5.57,59,59.5,65,24,,29,yes,yes,yes,yes,6,"Blood sample taken, se uso mismo FTA ELUTE micro card de 286, tambien se uso un filtro circular #1"
+641,AVQ,NC,26-Aug-13,9:10,SUR,288,XXI,1,0,1,26.98,90,-0.730718263,f,,,,,5.77,35.58,36.18,4.15,2.99,5.46,5.73,5.23,5.47,59,60,64,24,,,yes,yes,yes,yes,7,"Blood sample taken, se uso filtro circular #1"
+643,AVQ,NC,28-Aug-13,9:00,SUR,289,XXII,0,0,1,34.69,98,3.475443687,m,,,,,6.82,37.98,38.24,4.56,3.12,5.46,5.37,5.57,5.47,61.6,62,64,27.2,,,yes,yes,yes,yes,4,Blood sample taken
+644,AVQ,NC,30-Aug-13,7:45,SUR,290,XXIII,1,0,2,28.8,95,-1.118319587,f,,,,,5.74,36.57,37.35,4.23,3.33,5.1,5.28,5.17,5.18,57.5,58,64,25,,,yes,yes,yes,yes,5,"Blood sample taken, active of Lek was very low"
+646,MAS,NC,3-Mar-14,7:30,SUR,291,CR5702,2,0,0,0,0,0.076754653,m,,,,,6.11,36.11,37.14,4.15,3.18,5,6.07,4.91,5.33,59,59,68,26,57,63,yes,yes,yes,yes,12,
+721,MAS,RC,4-Apr-14,8:15,SUR,291,CR5702,,,,,,NC,NC,G,Y,P,GYP,5.34,,,,,,,,,,,,,,,,,,,,
+774,AVQ,RC,24-Apr-14,9:20,SUR,291,CR5702,,,,,,NC,NC,G,Y,P,GYP,,,,,,,,,,,,,,,,,,,,,
+814,MAS,RC,16-Jun-14,7:55,SUR,291,CR5702,,,,,,,,G,Y,P,GYP,,,,,,,,,,,,,,,,,,,,,
+819,MAS,RC,18-Jun-14,8:40,SUR,291,CR5702,,,,,,,,G,Y,P,GYP,,,,,,,,,,,,,,,,,,,,,
+647,MAS,NC,3-Mar-14,7:30,SUR,292,CR5704,2,0,0,2.83,3,-0.343809492,f,,,,,6.08,36.45,37.94,4.26,3.42,5.5,5.36,5.54,5.47,58,58.5,65.5,25,66,68,yes,yes,yes,yes,8,
+930,MAS,RC,13-Jun-16,7:40,SUR,292,CR5831,0,0,0,,0,,,G,R,G,GRG,6.04,37.31,37.57,,,,,,,61.5,,57,27,,,,,yes,,,"previous band was CR5704, fell off in the net and was replaced"
+717,MAS,RC,4-Apr-14,7:40,SUR,292,CR5704,,,,,,NC,NC,P,B,G,PBG,6.04,,,,,,,,,,,,,,,,,,,,fungus on the tip of bill pictures were taken
+731,MAS,RC,5-Apr-14,9:00,SUR,292,CR5704,,,,,,NC,NC,P,B,G,PBG,5.92,,,,,,,,,,,,,,,,,,,,"RDID, no 26"
+738,AVQ,RC,8-Apr-14,7:30,SUR,292,CR5704,,,,,,NC,NC,R,G,G,PBG,,,,,,,,,,,,,,,,,,,,,
+803,AVQ,RC,9-Jun-14,8:50,SUR,292,CR5704,,,,,,NC,NC,P,B,G,PBG,,,,,,,,,,,,,,,,,,,,,still had both tags
+865,MAS,RC,30-May-15,8:10,SUR,292,CR5704,0,0,0,,0,0.949383927,m,G,,,G,6.12,36.26,37.2,,,5.21,5.33,5.22,,60.5,61,64,26,,,,,yes,yes,12,
+870,MAS,RC,31-May-15,9:19,SUR,292,CR5704,,,,,,,,G,,,,6.3,,,,,,,,,,,,,,,,,yes,yes,,0.86 grams heaverier after feeding necture (716). Feeding again 7.76 -> 0.60 grams more
+883,KWJ,RC,5-Jun-15,8:40,SUR,292,CR5704,,,,,,,,,G,,G,6.22,,,,,,,,,,,,,,,,,,,,
+718,MAS,NC,4-Apr-14,8:15,SUR,300,CR5761,1,0,0,0,0,1.456270572,m,R,W,R,RWR,5.86,37.75,38.36,,,5.46,5.55,5.53,5.51,61,61.5,69,26,,,yes,,,,9,
+735,AVQ,RC,8-Apr-14,7:30,SUR,300,CR5761,,,,,,NC,NC,R,W,R,RWR,5.8,,,,,,,,,,,,,,,,,,,,"RFID, no 41"
+773,AVQ,RC,24-Apr-14,8:30,SUR,300,CR5761,,,,,,NC,NC,R,W,R,RWR,,,,,,,,,,,,,,,,,,,,,Still has pit tag
+722,MAS,NC,4-Apr-14,8:15,SUR,301,CR5715,2,0,0,3.68,5,-0.215226741,f,Y,W,B,YWB,5.61,37.3,38.2,,,5.78,5.76,5.5,5.68,59,59,65,23.5,,,yes,,,,13,in for 1-1.5 hours in a bag
+808,MAS,RC,11-Jun-14,9:15,SUR,301,CR5715,,,,,,NC,NC,Y,W,B,YWB,,,,,,,,,,,,,,,,,,,,,
+812,AVQ,RC,12-Jun-14,8:34,SUR,301,CR5715,,,,,,NC,NC,Y,W,B,YWB,,,,,,,,,,,,,,,,,,,,,
+850,MAS,RC,29-Jul-14,9:00,SUR,301,CR5715,,,,,,,,Y,W,B,YWB,,,,,,,,,,,,,,,,,,,,,retagged
+858,AVQ,RC,6-Jan-15,,SUR,301,CR5715,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,used in RFID experiment in jan-15
+868,MAS,RC,30-May-15,8:45,SUR,301,CR5715,0,0,0,,0,-0.008830404,f,Y,,,Y,6.06,37.26,37.49,,,5.39,5.35,5.45,,58,58,66,24.5,,,,,yes,yes,10,
+723,MAS,NC,4-Apr-14,8:15,SUR,302,CR5717,2,0,0,0,0,-4.341068654,f,B,W,B,BWB,5.13,33.45,33.63,,,4.86,5.18,5.07,5.04,56,56.5,66,24,,,yes,,,,14,lost right rectriz
+724,MAS,NC,4-Apr-14,9:15,SUR,303,CR5771,0,0,3,22.2,70,1.009305942,m,Y,G,B,YGB,5.72,37.28,37.38,,,5.23,5.14,5.37,5.25,61,61,63,26,,,yes,,,,12,
+734,AVQ,RC,8-Apr-14,7:30,SUR,303,CR5771,,,,,,NC,NC,Y,G,B,YGB,6.14,,,,,,,,,,,,,,,,,,,,"RFID was attempted, but didn't glue; bird realesed without the pit tag"
+771,AVQ,RC,24-Apr-14,8:00,SUR,303,CR5771,,,,,,NC,NC,Y,G,B,YGB,,,,,,,,,,,,,,,,,,,,,
+818,MAS,RC,17-Jun-14,8:30,SUR,303,CR5771,,,,,,,,Y,G,B,YGB,,,,,,,,,,,,,,,,,,,,,no RFID tag
+840,MAS,RC,26-Jul-14,15:20,SUR,303,CR5771,,,,,,NC,NC,Y,G,B,YGB,6.59,,,,,,,,,,,,,,,,,,yes,,fungus on bill tip
+725,MAS,NC,4-Apr-14,9:45,SUR,304,CR5705,2,P1-P3,0,0,0,1.18140677,m,R,Y,R,RYR,6,37.21,38.19,,,5.1,5.46,5.25,5.27,60.5,61,62,24,,,yes,,,,13,
+726,MAS,NC,4-Apr-14,10:15,SUR,305,CR5707,1,P1-P2,2,2.66,3,2.358283428,m,P,R,W,PRW,6.37,39.02,39.94,,,5.27,5.31,5.07,5.22,60,60,62.5,24,,,yes,,,,13,
+878,MAS,RC,4-Jun-15,7:30,SUR,305,CR5707,2,P6,2,,5,2.901614824,m,P,W,P,PWP,6.4,38.95,39.8,,,5.57,5.16,5.6,,61,61,62,25,,,,,yes,yes,12,
+727,MAS,NC,4-Apr-14,11:30,SUR,306,CR5710,3,0,1,0,0,0.625342837,m,P,W,B,PWB,6.18,37.06,38.06,,,4.95,5.01,4.93,4.96,59,59,63,26,,,yes,,,,13,"entangled in net, given nectar before weighting and experiment uplift power"
+730,MAS,NC,5-Apr-14,8:30,SUR,307,CR5751,0,0,0,14.11,40,-2.99589082,f,B,Y,R,BYR,5.44,35.85,36.43,,,5.35,5.54,5.18,5.36,55.5,56,64,24.4,,,,,,,11,
+739,AVQ,NC,8-Apr-14,7:30,SUR,308,CR5712,,,,,50,NC,NC,,,,,6.43,,,,,,,,,,,,,,,,,,,,escape before uplift experiment; much corrugation indicating juvenile
+768,MAS,RC,24-Apr-14,7:50,SUR,308,CR5712,0,0,0,19.31,75,2.479330554,m,R,G,R,RGR,6.56,38.59,39.11,,,5.51,5.07,5.45,5.34,60,60.5,67,26,,,yes,,,,12,Drank one drop of nectar before weighing
+871,MAS,RC,1-Jun-15,7:30,SUR,308,CR5712,1,P8-P9,0,,2,1.477468552,m,R,W,R,RWR,6.57,38.66,39.1,,,5.76,5.87,5.7,,58,58,,,,,,,yes,yes,12,Molting tail feathers
+882,KWJ,RC,5-Jun-15,8:40,SUR,308,CR5712,,,,,,,,R,W,R,RWR,6.9,,,,,,,,,,,,,,,,,,,,
+765,MAS,NC,22-Apr-14,8:00,SUR,323,CR5733,0,0,1,4.2,3,-1.936606499,f,Y,B,R,YBR,5.59,35.32,35.9,,,5.15,5.5,5.18,5.28,57.5,58,67,26,,,yes,,,,10,"one central rectriz shorter than the other, probably the UNEVEN unmarked bird observed in cognitive tests in SUR apr14"
+769,AVQ,RC,24-Apr-14,8:00,SUR,323,CR5733,,,,,,NC,NC,Y,B,R,YBR,,,,,,,,,,,,,,,,,,,,,
+772,MAS,NC,24-Apr-14,8:00,SUR,324,CR5790,2,0,0,29.19,95,0.699362365,m,W,B,R,WBR,5.71,37.79,38.66,,,5.5,4.8,5.12,5.14,60,60,66,25.5,,,YES,,,,8,
+807,AVQ,RC,11-Jun-14,9:15,SUR,324,CR5790,,,,,,NC,NC,W,B,R,WBR,,,,,,,,,,,,,,,,,,,,,
+893,KWJ,RC,7-Jun-15,8:40,SUR,324,CR5790,1,P1-3,1,,0,1.378091546,m,B,P,R,BPR,5.97,38.33,38.94,,,5.58,5.52,5.48,,60,61,63.5,28,,,,,yes,yes,12,
+775,MAS,NC,24-Apr-14,9:30,SUR,325,CR5740,0,0,0,0,0,-0.559207984,f,P,G,P,PGP,5.89,37.25,38.27,,,5.15,5.03,4.93,5.04,57.5,58,61.5,25,,,YES,,,,10,appears to have fungus on bill
+777,MAS,NC,24-Apr-14,10:05,SUR,326,CR5770,2,0,0,21.38,70,-0.854366641,f,W,G,P,WGP,5.88,36.06,36.38,,,5.34,5.42,4.9,5.22,58,58.5,61.5,26,,,YES,,,,9,
+778,MAS,NC,24-Apr-14,10:40,SUR,327,CR5780,1,P1-3 S,0,0,0,1.405082579,m,R,B,P,RBP,6.24,37.4,38.1,,,5.1,4.97,5.23,5.1,60,60,,24.5,,,YES,,,,11,central rectriz broken
+779,MAS,NC,24-Apr-14,11:22,SUR,328,CR5783,1,0,0,28.4,95,-0.180340683,f,W,Y,P,WYP,5.94,35.59,37.41,,,5.27,5.07,5.14,5.16,59.5,60,63.5,24,,,YES,,,,12,slanty tail Michelle
+802,MAS,NC,9-Jun-14,8:10,SUR,340,CR5739,1,0,0,23.61,75,1.818461553,m,W,,,W,6.25,38.85,39.04,,,5.29,5.14,5.21,5.21,59.5,60,65,25,,,YES,,,,8,front tag gray due to glue
+811,AVQ,RC,12-Jun-14,8:34,SUR,340,CR5739,,,,,,NC,NC,W,,,W,,,,,,,,,,,,,,,,,,,,,
+813,MAS,RC,16-Jun-14,7:40,SUR,340,CR5739,,,,,,,,W,,,w,6.18,,,,,,,,,,,,,,,,,,,,
+849,MAS,RC,29-Jul-14,9:00,SUR,340,CR5739,,,,,,,,W,,,W,,,,,,,,,,,,,,,,,,,,,retagged
+856,AVQ,RC,3-Jan-15,,SUR,340,CR5739,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,used in RFID experiment in jan-15
+804,MAS,NC,9-Jun-14,10:22,SUR,341,CR5769,2,0,0,27.71,95,0.574165134,m,P,,,P,5.86,35.81,37.21,,,5.61,5.55,5.63,5.6,61,61,66.5,26,,,YES,,,,9,
+806,MAS,NC,11-Jun-14,8:50,SUR,342,CR5798,0,0,2,,80,-0.416877727,f,Y,W,Y,YWY,5.33,36.15,35.52,,,5.28,5.17,5.12,5.19,60.5,61,63.5,26,,,,,,,7,
+820,MAS,RC,18-Jun-14,8:41,SUR,342,CR5798,,,,,,,,Y,W,Y,YWY,,,,,,,,,,,,,,,,,,,,,
+848,MAS,RC,28-Jul-14,16:10,SUR,342,CR5798,,,,,,,,Y,W,Y,YWY,,,,,,,,,,,,,,,,,,yes,yes,,pollen taken and reglued tags
+853,MAS,RC,29-Jul-14,15:20,SUR,342,CR5798,,,,,,,,Y,W,Y,YWY,,,,,,,,,,,,,,,,,,,,,retagged
+857,AVQ,RC,3-Jan-15,,SUR,342,CR5798,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,used in RFID experiment in jan-15
+810,MAS,NC,12-Jun-14,8:34,SUR,343,CR5759,0,0,0,28.86,95,-0.937705596,f,G,Y,W,GYW,5.86,35.95,36.65,,,5.34,5.25,5.01,5.2,58,58,65,23,,,,,,,8,
+839,MAS,NC,26-Jul-14,15:20,SUR,353,CR5767,2,0,0,21.7,80,1.800246222,m,,,,,6.63,36.84,38.08,,,5.46,5.32,5.3,5.36,60,60,64.5,27,,,yes,,yes,yes,8,NO COLORS 
+864,MAS,RC,30-May-15,8:10,SUR,353,CR5767,2,0,0,,0,1.692120208,m,P,,,P,6.4,38.6,38.77,,,5.35,5.65,5.42,,59,60,64,28,,,,,yes,yes,10,
+917,KWJ,RC,22-Jun-15,10:30,SUR,353,CR5767,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"Reglued tags, caught far from feeder"
+847,MAS,NC,28-Jul-14,15:50,SUR,355,CR5737,1,0,0,21.16,60,0.494094709,m,,,,,6.31,37.45,38.85,,,5.19,5.02,5.33,5.18,58,58,65,25,,,yes,,yes,yes,8,no color tag glued
+851,MAS,RC,29-Jul-14,15:20,SUR,355,CR5737,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"juv, no color tag"
+866,MAS,NC,30-May-15,8:10,SUR,356,CR5735,0,P1-P2,3,,0,0.14748552,m,R,,,R,5.87,38.3,38.69,,,4.94,5.06,4.9,,58,58.5,61.5,23.5,,,,,yes,yes,12,
+888,MAS,RC,6-Jun-15,8:45,SUR,356,CR5735,,,,,,,,,R,,R,,,,,,,,,,,,,,,,,,,,,
+867,MAS,NC,30-May-15,8:10,SUR,357,CR5736,0,P1,0,,0,-1.141344393,f,B,,,B,5.31,36.94,37.39,,,5.17,4.91,4.91,,58.5,59,63,25,,,,,yes,yes,13,
+875,KWJ,RC,2-Jun-15,8:01,SUR,357,CR5736,,,,,,,,,B,,B,5.39,,,,,,,,,,,,,,,,,,,,
+884,KWJ,RC,6-Jun-15,6:36,SUR,357,CR5736,,,,,,,,,R,,R,5.6,,,,,,,,,,,,,,,,,,,,
+925,MAS,RC,12-Jun-16,9:15,SUR,357,CR5736,0,0,0,,0,2.747147723,m,P,B,Y,PBY,6.98,37.64,38.35,,,,,,,60,,62.5,26,,,,,yes,,,
+869,MAS,NC,31-May-15,8:35,SUR,358,CR5786,0,0,0,,5,-0.439488402,f,W,,,W,5.56,36.99,38.25,,,5.19,5.27,5.23,,59,59.5,64.5,23,,,,,yes,yes,10,
+877,KWJ,RC,4-Jun-15,7:30,SUR,358,CR5786,,,,,,,,W,,,,5.53,,,,,,,,,,,,,,,,,,,,
+886,KWJ,RC,6-Jun-15,8:00,SUR,358,CR5786,,,,,,,,,W,,W,5.72,,,,,,,,,,,,,,,,,,,,
+921,MAS,RC,11-Jun-16,11:30,SUR,358,CR5786,0,0,,,5,1.739351813,m,W,,,W,6.18,37.2,37.59,,,,,,,61,,68.5,26,,,,,yes,,,
+872,MAS,NC,1-Jun-15,7:30,SUR,359,CR5796,0,0,0,,60,2.671934941,m,B,P,B,BPB,6.46,37.07,38.54,,,5.25,5.27,5.35,,62,62.5,69.5,28.5,,,,,yes,yes,11,Beak defect? Bump on beak
+873,MAS,NC,1-Jun-15,8:30,SUR,360,CR5795,1,P1-P2,0,,5,0.809789213,m,Y,W,P,YWP,5.91,37.3,38.27,,,5.79,5.73,5.73,,60,60,68,26,,,,,yes,yes,11,Tail feathers were worn. Bill is curved to the right
+885,KWJ,RC,6-Jun-15,8:00,SUR,360,CR5795,,,,,,,,Y,W,P,YWP,5.88,,,,,,,,,,,,,,,,,,,,
+890,MAS,RC,7-Jun-15,8:40,SUR,360,CR5795,,,,,,,,Y,W,P,YWP,,,,,,,,,,,,,,,,,,,,,
+922,MAS,RC,12-Jun-16,7:20,SUR,360,CR5795,0,0,1,,5,1.808404682,m,R,G,B,RGB,6.1,36.49,38.15,,,,,,,62,,65.5,29,,,,,yes,,,
+936,MAS,RC,8-Jul-16,10:15,SUR,360,CR5795,,,,,,NC,NC,R,G,B,RGB,,,,,,,,,,,,,,,,,,yes,,,
+958,MAS,RC,20-Jun-19,10:27,SUR,360,CR5795,0,n,,,5,1.491253488,m,Y,,,Y,6.1,36.37,38.08,,,,,,,61.5,63,,,,,,,,,,"lif exp done, lost his tail "
+874,MAS,NC,1-Jun-15,10:00,SUR,361,CR5745,0,0,0,,80,3.316143056,m,B,G,R,BGR,6.06,38.22,38.78,,,5.34,5.34,5.28,,63.5,64,,25,,,,,yes,yes,13,Central rectrix is growing
+879,MAS,NC,4-Jun-15,8:10,SUR,362,CR5851,0,0,0,,75,1.056463134,m,W,B,W,WBW,5.56,37.97,38.64,,,5.48,5.18,5.8,,61,61.5,70.5,28,,,,,yes,yes,10,Bump on base of lower mandible
+880,MAS,NC,4-Jun-15,8:47,SUR,363,CR5861,1,0,0,,95,0.397802804,m,R,G,Y,RGY,5.66,37.31,38.59,,,5.4,5.81,5.48,,60,61,66,23,,,,,yes,yes,8,
+887,MAS,NC,6-Jun-15,8:00,SUR,364,CR5871,0,0,0,,80,2.229221973,m,W,G,R,WGR,6.24,37.48,38.29,,,5.38,5.24,5.44,,61.5,62,65.5,26,,,,,yes,yes,10,
+891,KWJ,NC,7-Jun-15,8:20,SUR,365,CR5881,2,0,0,,0,-0.973855073,f,R,B,R,RBR,5.65,36.64,36.9,,,6.06,6.13,5.91,,58,59,70,28,,,,,yes,yes,14,Caught in vertical trap at the feeder
+916,KWJ,NC,22-Jun-15,10:11,SUR,372,CR5841,2,0,0,,1,NC,NC,P,G,R,PGR,,,,,,,,,,59,60,63,26,,,,,,,4,Bird caught in net near feeder at SUR Cacao
+918,AVG,NC,10-Jun-16,8:50,SUR,373,CR5802,1,0,,,20,2.515609625,m,G,,,G,5.95,39.75,39.92,,,,,,,61,,62.5,27,,,,,yes,,,
+934,MAS,RC,8-Jul-16,8:30,SUR,373,CR5802,,,,,,NC,NC,G,,,G,,,,,,,,,,,,,,,,,,yes,,,new bill tip pictures taken
+941,MAS,RC,10-Jul-16,9:15,SUR,373,CR5802,,,,,,NC,NC,G,,,G,,,,,,,,,,,,,,,,,,yes,,,
+919,MAS,NC,10-Jun-16,9:20,SUR,374,CR5833,0,0,,,0,1.664752026,m,R,,,R,5.79,37.31,37.58,,,,,,,62,,68,26,,,,,yes,,,
+926,MAS,RC,12-Jun-16,9:50,SUR,374,CR5833,,,,,,NC,NC,R,,,R,,,,,,,,,,,,,,,,,,yes,,,
+920,MAS,NC,11-Jun-16,11:10,SUR,375,CR5863,0,0,,,5,0.021772154,m,Y,,,Y,5.8,35.97,36.37,,,,,,,60,,65,26,,,,,yes,,,
+923,MAS,NC,12-Jun-16,9:15,SUR,376,CR5853,0,0,0,,0,2.727558024,m,Y,W,P,YWP,6.52,39.86,39.99,,,,,,,59.5,,66,24,,,,,yes,,,
+924,MAS,NC,12-Jun-16,9:15,SUR,377,CR5873,0,0,2,,3,NC,NC,B,P,B,BPB,5.89,36.93,38.85,,,,,,,,,,28,,,,,yes,,,"R1 growing, wing was wrongly annotated"
+984,PGG,RC,23-Jul-19,8:40,SUR,377,CR5873,,,,,,3.357167029,m,B,W,Y,BWY,6.32,36.78,38.37,,,,,,,64,66,,27,,,,,,,,Molting central rectriz
+927,MAS,NC,12-Jun-16,9:50,SUR,378,CR5843,0,0,0,,0,0.006830946,m,B,Y,W,BYW,5.6,36.67,37.74,,,,,,,60,,65,26,,,,,yes,,,
+939,MAS,RC,9-Jul-16,8:10,SUR,378,CR5843,,,,,,NC,NC,B,Y,W,BYW,5.84,,,,,,,,,,,,,,,,,yes,,,
+944,MAS,RC,12-Jul-16,8:00,SUR,378,CR5843,,,,,,NC,NC,B,Y,W,BYW,,,,,,,,,,,,,,,,,,yes,,,
+928,MAS,NC,12-Jun-16,9:50,SUR,379,CR5883,1,0,0,,60,0.689751911,m,G,P,W,GPW,6.19,36.01,36.12,,,,,,,60,,,26,,,,,yes,,,lost central rectriz
+929,MAS,NC,12-Jun-16,10:45,SUR,380,CR5821,0,0,1,,0,1.039414363,m,W,B,W,WBW,5.91,36.65,37.02,,,,,,,61,,64,27,,,,,yes,,,"central rectirz is very worn, 2 sets of photo"
+931,MAS,NC,13-Jun-16,7:40,SUR,381,CR5811,0,P5,0,,0,2.375180608,m,R,W,R,RWR,6.17,37.48,38.77,,,,,,,62,,68,29.5,,,,,yes,,,
+946,MAS,RC,12-Jul-16,8:00,SUR,381,CR5811,,,,,,NC,NC,R,W,R,RWR,,,,,,,,,,,,,,,,,,yes,,,
+932,MAS,NC,13-Jun-16,8:10,SUR,382,CR5826,0,0,0,,40,-2.158438181,f,P,W,P,PWP,5.39,36.72,37.91,,,,,,,56.5,,62.5,23.5,,,,,yes,,,previous pictures were from Threnetes ruckeri
+933,MAS,NC,13-Jun-16,8:10,SUR,383,CR5891,0,0,0,,0,-0.039777824,f,G,B,P,GBP,5.95,36.44,37.09,,,,,,,59,,68,24,,,,,yes,,,
+935,MAS,NC,8-Jul-16,8:30,SUR,384,CR5828,1,0,0,,90,0.810568336,m,R,B,W,RBW,6.24,36.67,37.58,,,,,,,59.5,,63,26,,,,,yes,,,
+938,MAS,RC,9-Jul-16,8:10,SUR,384,CR5828,,,,,,NC,NC,R,B,W,RBW,,,,,,,,,,,,,,,,,,yes,,,
+945,MAS,RC,12-Jul-16,8:00,SUR,384,CR5828,,,,,,NC,NC,R,B,W,RBW,,,,,,,,,,,,,,,,,,yes,,,
+959,MAS,RC,24-Jun-19,7:55,SUR,384,CR5828,0,n,,,3,0.049505328,m,B,R,B,BRB,6.08,36.16,36.18,,,,,,,59,59,63,28,,,,,,,,lif exp done
+940,MAS,NC,10-Jul-16,:,SUR,385,CR5810,0,0,2,,0,-0.1418258,f,B,G,Y,BGY,6.06,36.39,37.38,,,,,,,58.5,,67,26,,,,,yes,,,
+942,MAS,NC,10-Jul-16,10:00,SUR,386,CR5897,0,0,0,,95,3.843743384,m,P,,,P,6.96,38.97,40.13,,,,,,,61,,68.5,28,,,,,yes,,,
+943,MAS,NC,11-Jul-16,9:30,SUR,387,CR5807,0,0,0,,80,3.072871956,m,W,G,P,WGP,6.41,39.29,40.28,,,,,,,61,,68,26,,,,,yes,,,
+947,MAS,NC,14-Jun-19,8:50,SUR,388,CR5804,0,n,,,7,2.499409694,m,G,,,G,6.22,37.57,38.12,,,,,,,62,63,68,29,,,,,,,,"lift exp done, 2 videos were taken but merged into 1"
+955,MAS,RC,18-Jun-19,10:18,SUR,388,CR5804,,,,,7,NC,NC,G,,,G,6.4,,,,,,,,,,,,,,,,,,,,lif exp done
+948,MAS,NC,14-Jun-19,9:20,SUR,389,CR5822,2,n,,,50,1.688298111,m,P,,,P,6.09,36.84,37.61,,,,,,,61.5,62,68,28.5,,,,,,,,lif exp done
+950,MAS,NC,14-Jun-19,10:15,SUR,390,CR5829,0,n,,,80,2.540465953,m,B,W,B,BWB,6.45,36.24,37.2,,,,,,,62.5,63,64,26,,,,,,,,lif exp done
+966,MAS,RC,25-Jun-19,9:12,SUR,390,CR5829,,,,,,NC,NC,B,W,B,BWB,5.6,,,,,,,,,,,,,,,,,,,,
+1018,MAS,RC,30-Jan-21,9:50,SUR,390,CR5829,0,0,0,,0,1.664558307,m,Y,P,Y,YPY,5.97,36.65,38.05,,,,,,,62,62,69,26,,,,,,,,
+951,MAS,NC,14-Jun-19,11:20,SUR,391,CR5896,0,s,,,5,0.510502896,m,B,P,G,BPG,6.21,36.12,37.13,,,,,,,59.5,60.5,65,26,,,,,,,,"lif exp done, s1-2 growing"
+983,PGG,RC,23-Jul-19,8:30,SUR,391,CR5896,,,,,0,NC,NC,P,,,P,6.87,,,,,,,,,,,,,,,,,,,,"Was BPG,now P in the front only"
+952,MAS,NC,17-Jun-19,9:30,SUR,392,CR5895,0,n,,,40,-2.112641268,f,W,B,G,WBG,5.44,36.06,37.28,,,,,,,57,58,64,23,,,,,,,,lif exp done
+953,MAS,NC,18-Jun-19,8:10,SUR,393,CR5830,0,n,,,3,1.82697986,m,W,P,R,WPR,5.74,37.85,38.25,,,,,,,62,62,65,26,,,,,,,,lif exp done
+954,MAS,NC,18-Jun-19,8:48,SUR,394,CR5817,1,n,,,60,2.833410795,m,R,G,P,RGP,6.4,38.8,38.72,,,,,,,61,61.5,68,27,,,,,,,,lif exp done
+985,PGG,RC,23-Jul-19,8:52,SUR,394,CR5817,,,,,,NC,NC,R,G,P,RGP,6.13,,,,,,,,,,,,,,,,,,,,Tag from the back fell off
+956,MAS,NC,18-Jun-19,10:20,SUR,395,CR5808,0,n,,,5,-0.519317837,f,B,W,R,BWR,5.45,36.64,37.34,,,,,,,59.5,60,62,20,,,,,,,,lif exp done
+987,PGG,RC,24-Jul-19,16:20,SUR,395,CR5808,,,,,,NC,NC,R,B,P,RBP,5.78,,,,,,,,,,,,,,,,,,,,Was BWR
+957,MAS,NC,18-Jun-19,11:05,SUR,396,CR5818,0,n,,,0,-0.307401723,f,R,G,W,RGW,6.05,36.64,36.85,,,,,,,58,58.5,63,25,,,,,,,,lif exp done
+960,MAS,NC,24-Jun-19,8:40,SUR,397,CR5819,0,s,,,5,1.415961149,m,Y,G,R,YGR,5.99,38.34,39.27,,,,,,,60,61,66,24,,,,,,,,lif exp done
+1010,MAS,RC,29-Jan-21,8:50,SUR,397,CR5819,0,0,0,,0,1.926588016,m,Y,P,B,YPB,5.78,38.5,38.8,,,,,,,61.5,62,68,26,,,,,,,,"central rectriz unreliable, A manual (non-electronic) calliper was used for bill measurements"
+961,MAS,NC,24-Jun-19,9:27,SUR,398,CR5816,0,s,,,0,1.386222416,m,W,Y,W,WYW,5.82,36.01,36.4,,,,,,,62.5,63,62,26.5,,,,,,,,lif exp done
+965,MAS,RC,25-Jun-19,9:04,SUR,398,CR5816,,,,,,NC,NC,W,Y,W,WYW,,,,,,,,,,,,,,,,,,,,,lif exp done
+993,MTA,RC,21-Jan-21,11:00,SUR,398,CR5816,0,0,0,,8,4.363221264,m,P,,,P,5.94,36.92,37.82,,,,,,,67,63,66,28,,,,,,,,
+962,MAS,NC,24-Jun-19,9:52,SUR,399,CR5899,0,n,,,0,-2.819334772,f,Y,R,Y,YRY,5.46,35.01,35.96,,,,,,,56.5,59,61,24,,,,,,,,lif exp done
+963,MAS,NC,25-Jun-19,8:30,SUR,400,CR5820,0,s,,,0,1.96975139,m,G,W,G,GWG,6.16,37.78,39.2,,,,,,,61,61,65,26,,,,,,,,"lif exp done, molting P6"
+1000,MAS,RC,22-Jan-21,9:00,SUR,400,CR5820,0,0,0,,3,3.651245697,m,P,G,P,PGP,6.97,38.51,39.69,,,,,,,61,61.5,65,27,,,,,,,,
+964,MAS,NC,25-Jun-19,8:59,SUR,401,CR5805,0,s,,,0,-0.796502601,f,P,Y,R,PYR,6.32,38.04,39.68,,,,,,,55,55,,,,,,,,,,"lif exp done, tail feathers growing, molting P9"
+990,PGG,RC,25-Jul-19,,SUR,401,CR5805,,,,,,NC,NC,P,Y,R,PYR,6.94,,,,,,,,,,,,,,,,,,,,
+967,MAS,NC,25-Jun-19,9:50,SUR,402,CR5806,0,s,,,0,0.169649329,m,Y,R,B,YRB,5.71,35.47,37.31,,,,,,,61,62,65,26,,,,,,,,"lif exp done, molting P1-5"
+968,MAS,NC,25-Jun-19,10:02,SUR,403,CR5815,0,n,,,50,0.391374311,m,R,B,R,RBR,6,36.05,36.7,,,,,,,60,60.5,67,28,,,,,,,,
+986,PGG,RC,24-Jul-19,9:00,SUR,403,CR5815,,,,,,NC,NC,R,B,R,RBR,6.02,,,,,,,,,,,,,,,,,,,,
+994,MAS,RC,22-Jan-21,7:53,SUR,403,CR5815,0,0,0,,0,0.702618739,m,R,Y,G,RYG,5.51,36.22,37.31,,,,,,,62,62,76,28.5,,,,,,,,
+1007,MAS,RC,29-Jan-21,9:50,SUR,403,CR5815,0,0,0,,,NC,NC,R,Y,G,RYG,,,,,,,,,,,,,,,,,,,,,
+1021,MAS,RC,31-Jan-21,8:30,SUR,403,CR5815,,,,,,,,R,Y,G,RYG,5.89,,,,,,,,,,,,,,,,,,,,
+982,PGG,NC,22-Jul-19,16:00,SUR,412,CR7554,0,0,,,,4.364811796,m,P,B,R,PBR,6.57,35.77,36.43,,,,,,,66,66,63,28,,,,,,,,
+988,PGG,NC,25-Jul-19,,SUR,413,CR6511,0,0,,,,3.499209024,m,P,G,Y,PGY,6.7,40.32,44.95,,,,,,,60,61,72,26,,,,,,,,Lost central rectriz
+1019,MAS,RC,30-Jan-21,10:40,SUR,413,CR6511,0,0,0,,0,4.960703619,m,R,Y,R,RYR,6.68,40.72,41.97,,,,,,,62.5,63,67,27,,,,,,,,
+989,PGG,NC,25-Jul-19,,SUR,414,CR6591,0,0,,,,0.37487441,m,Y,G,R,YGR,5.84,36.6,38.78,,,,,,,60,61,65,25,,,,,,,,
+991,MAS,NC,21-Jan-21,8:30,SUR,415,CR6538,0,0,0,,0,3.14761073,m,G,,,G,6.68,37.31,37.98,,,70.01,6.75,,,62,62.5,67,26,,,,,,,,
+1016,MAS,RC,30-Jan-21,9:50,SUR,415,CR6538,,,,,,NC,NC,G,,,G,5.99,,,,,,,,,,,,,,,,,,,,"Tags looked good, only added glue to front tag"
+992,MAS,NC,21-Jan-21,9:15,SUR,416,CR6548,0,0,0,,5,1.419174947,m,Y,,,Y,6.52,37.56,38.51,,,,,,,59,60,64,26,,,,,,,,
+996,MAS,RC,22-Jan-21,8:15,SUR,416,CR6548,,,,,,NC,NC,Y,,,Y,6.35,,,,,,,,,,,,,,,,,,,,
+1004,MAS,RC,29-Jan-21,8:50,SUR,416,CR6548,0,0,0,,,NC,NC,Y,,,Y,6.54,36.82,38.69,,,,,,,,,,,,,,,,,,
+995,MAS,NC,22-Jan-21,8:00,SUR,417,CR6558,0,0,0,,0,3.00370023,m,G,R,G,GRG,5.91,38.66,39.71,,,,,,,63,64,68,26,,,,,,,,
+1006,MAS,RC,29-Jan-21,9:50,SUR,417,CR6558,0,0,0,,,NC,NC,G,R,G,GRG,,,,,,,,,,,,,,,,,,,,,Tag was well attached after a week
+1023,MAS,RC,31-Jan-21,8:30,SUR,417,CR6558,,,,,,,,G,R,G,GRG,5.7,,,,,,,,,,,,,,,,,,,,
+997,MAS,NC,22-Jan-21,8:15,SUR,418,CR6568,0,0,0,,0,0.630609467,m,R,W,R,RWR,6.22,35.77,37.09,,,,,,,60,60.5,72,28,,,,,,,,
+998,MAS,NC,22-Jan-21,8:15,SUR,419,CR6598,0,0,0,,5,0.624794416,m,P,R,W,PRW,5.99,36.6,37.33,,,,,,,60,61,,25,,,,,,,,Central rectrices worn-out
+1017,MAS,RC,30-Jan-21,9:50,SUR,419,CR6598,,,,,,NC,NC,P,R,W,PRW,6.19,,,,,,,,,,,,,,,,,,,,Added glue to tags
+999,MAS,NC,22-Jan-21,9:00,SUR,420,CR6578,0,0,0,,3,-0.89668632,f,G,P,Y,GPY,5.77,36.37,38.15,,,,,,,58,58,66,26,,,,,,,,
+1001,MAS,NC,22-Jan-21,9:00,SUR,421,CR6528,0,0,0,,5,0.637199392,m,W,R,P,WRP,5.73,37.58,39.09,,,,,,,60,60.5,65,28,,,,,,,,
+1009,MAS,RC,29-Jan-21,9:50,SUR,421,CR6528,0,0,0,,,NC,NC,W,R,P,WRP,,,,,,,,,,,,,,,,,,,,,
+1022,MAS,RC,31-Jan-21,8:30,SUR,421,CR6528,,,,,,,,W,R,P,WRP,5.88,,,,,,,,,,,,,,,,,,,,
+1002,MAS,NC,29-Jan-21,7:50,SUR,422,CR6588,0,0,0,,0,1.349831949,m,B,W,P,BWP,6.17,38.69,39.35,,,,,,,59,60,67.5,26,,,,,,,,After ingesting lots of nectar weight was 6.92
+1003,MAS,NC,29-Jan-21,7:50,SUR,423,CR6520,0,0,0,,0,1.731429199,m,R,G,R,RGR,6.5,36.01,37.39,,,,,,,61,61,64,26,,,,,,,,
+1005,MAS,NC,29-Jan-21,8:50,SUR,424,CR6519,0,0,0,,5,2.007228859,m,G,Y,W,GYW,6.19,38.33,40.41,,,,,,,60.5,61,66.5,25,,,,,,,,A manual (non-electronic) calliper was used for bill measurements
+1008,MAS,NC,29-Jan-21,8:50,SUR,425,CR6518,0,0,0,,0,1.044251877,m,P,W,G,PWG,5.64,37.65,38.69,,,,,,,61,61,62.5,25,,,,,,,,A manual (non-electronic) calliper was used for bill measurements
+1011,MAS,NC,29-Jan-21,9:20,SUR,426,CR6510,0,0,0,,0,-0.35547188,f,B,G,B,BGB,5.65,38,39,,,,,,,58,58,63,25,,,,,,,,was flying inside the bat house for several minutes but was fine when released
+1012,MAS,NC,29-Jan-21,9:20,SUR,427,CR6521,0,0,0,,0,0.2186502,m,W,B,P,WBP,6.29,36.34,37.74,,,,,,,58.5,59,61,29,,,,,,,,
+1013,MAS,NC,29-Jan-21,9:20,SUR,428,CR6581,0,0,0,,0,2.255692175,m,R,B,G,RBG,5.94,38.06,39.08,,,,,,,62,62.5,,26,,,,,,,,No central rectriz. A manual (non-electronic) calliper was used for bill measurements
+1014,MAS,NC,29-Jan-21,9:20,SUR,429,CR6551,0,0,0,,0,1.382703054,m,B,Y,G,BYG,5.91,38.56,39.13,,,,,,,60,61,,,,,,,,,,Lost tail in the bird bag. A manual (non-electronic) calliper was used for bill measurements
+1015,MAS,NC,29-Jan-21,9:20,SUR,430,CR6571,0,0,0,,0,0.873875423,m,G,R,Y,GRY,6.22,35.15,35.97,,,,,,,61,62,57.5,26.5,,,,,,,,
+1020,MTA,NC,30-Jan-21,10:40,SUR,431,CR6599,0,0,0,,70,2.437956574,m,W,R,W,WRW,6.28,38.37,39.46,,,,,,,61,61,66,26,,,,,,,,
+47,CS?,NC,3-May-11,12:10,,130, CR0253 ,0,1,,,50,,,,,,,5.9,,,,,,,,,,,,,,,,,,,,"capture by Maria Maglianessi,  no pictures or samples"
+243,MAS,NC,26-Apr-12,10:00,,139, A49279 ,,,,,90,,,,,,,,,,,,,,,,,,,,,,,,,,," blood taken, we caught this individual in the lab! While doing dominance trials, it hit the window, juvenile blood taken "
