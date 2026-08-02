@@ -9,7 +9,7 @@
 #   4. Tarsus sexual dimorphism analysis (Methods/Results supplementary test)
 #   5. RDA + variance partitioning (Fig 2)
 #   6. Floater vs. territorial-neighbor split (Table 3)
-#   7. Career-experience / "dear enemy" analysis (Fig S3)
+#   7. "TERRITORY TENURE - EXPERIENCE / "dear enemy" analysis (Fig S3)
 #   8. Aggression -> tenure analysis (Fig 3)
 #   9. Supplementary correlation matrix (Fig S2)
 #
