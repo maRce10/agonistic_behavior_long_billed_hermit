@@ -9,7 +9,7 @@
 #   4. Tarsus sexual dimorphism analysis (Methods/Results supplementary test)
 #   5. RDA + variance partitioning (Fig 2)
 #   6. Floater vs. territorial-neighbor split (Table 3)
-#   7. Career-experience / "dear enemy" analysis (Fig S3)
+#   7. "TERRITORY TENURE - EXPERIENCE / "dear enemy" analysis (Fig S3)
 #   8. Aggression -> tenure analysis (Fig 3)
 #   9. Supplementary correlation matrix (Fig S2)
 #
@@ -500,17 +500,13 @@ print(anova_rda)
 
 # Fig 2: RDA biplot
 #
-# DESIGN NOTE: arrows are rescaled to a FIXED, EQUAL visual length within each
-# vector set (predictors and outcomes), rather than plotted at their raw
-# loading magnitude. Important bc morphology and territory
-# loadings differ enormously in scale. Also territory area and
-# distance-to-territory-edge are nearly collinear (r = 0.98; see
-# Section 3 sanity check above), so their raw RDA loadings are tiny and would
-# otherwise be invisible next to the long tarsus/tip-length arrows. Unit-
-# scaling every arrow to the same length keeps every predictor and outcome
-# visible and legible, while direction (not length) carries the loading
-# information -- a deliberate departure from "textbook" unscaled biplots,
-# justified here by the extreme scale imbalance among predictors.
+# Design note: arrow lengths reflect TRUE loading magnitude (the standard
+# convention for RDA/PCA biplots), scaled by a single uniform multiplier
+# applied equally to all vectors within a set so the plot fits the panel.
+# This preserves relative loading magnitude between vectors -- territory area
+# and distance-to-territory-edge appear with short arrows since those two
+# predictors are nearly collinear (r = 0.98) and carry small loadings on
+# both RDA axes -- this is accurate, not a rendering flaw.
 rda_morph_only <- rda(Y ~ ., data = morph_preds)
 rda_terr_only  <- rda(Y ~ ., data = terr_preds)
 
@@ -520,12 +516,11 @@ site_scores$Lek <- rda_data$Lek
 biplot_scores <- as.data.frame(scores(rda_full, display = "bp", scaling = 2))
 biplot_scores$predictor <- rownames(biplot_scores)
 biplot_scores$type <- ifelse(biplot_scores$predictor %in% names(morph_preds),
-                              "Morphology", "Territory")
+                             "Morphology", "Territory")
 
 species_scores <- as.data.frame(scores(rda_full, display = "species", scaling = 2))
 species_scores$outcome <- rownames(species_scores)
 
-# Readable labels for predictors and outcomes
 pred_labels <- c(
   tip_length_mm            = "Tip length",
   Mean.tarsus.length        = "Tarsus",
@@ -546,44 +541,41 @@ out_labels <- c(
 biplot_scores$label <- pred_labels[biplot_scores$predictor]
 species_scores$label <- out_labels[species_scores$outcome]
 
-# Unit-scale each arrow to a fixed length within its vector set so that small
-# loadings (e.g. areas, disterr) remain visible alongside large ones
-unit_scale <- function(df, length_target) {
-  norm <- sqrt(df$RDA1^2 + df$RDA2^2)
-  norm[norm < 1e-6] <- 1e-6  # guard against zero-length vectors
-  df$RDA1_scaled <- df$RDA1 / norm * length_target
-  df$RDA2_scaled <- df$RDA2 / norm * length_target
-  df
-}
+# Uniform scaling multiplier applied equally to ALL predictor arrows (and a
+# separate one for outcome arrows) -- preserves relative loading magnitude
+# between vectors (unlike per-arrow unit-rescaling); just stretches every
+# vector in a set by the same factor for visibility.
+PRED_SCALE <- 1.0   # uniform multiplier for morphology + territory arrows
+OUT_SCALE  <- 1.0   # uniform multiplier for outcome arrows (dashed)
 
-PRED_LEN <- 1.6   # fixed visual length for predictor arrows (morphology + territory)
-OUT_LEN  <- 1.9   # fixed visual length for outcome arrows (slightly longer, dashed)
+biplot_scores <- biplot_scores %>%
+  mutate(RDA1_scaled = RDA1 * PRED_SCALE,
+         RDA2_scaled = RDA2 * PRED_SCALE)
+species_scores <- species_scores %>%
+  mutate(RDA1_scaled = RDA1 * OUT_SCALE,
+         RDA2_scaled = RDA2 * OUT_SCALE)
 
-biplot_scores  <- unit_scale(biplot_scores,  PRED_LEN)
-species_scores <- unit_scale(species_scores, OUT_LEN)
-
-# Manual label offsets (in data units) to keep every label clear of its arrow
-# tip, of neighboring labels, and of nearby data points. 
+# Manual label offsets (in data units) to avoid overlap
 morph_offsets <- tribble(
   ~predictor,                  ~dx,    ~dy,
-  "tip_length_mm",            -0.55,  -0.30,
-  "Mean.tarsus.length",       -0.10,   0.30,
-  "Weight",                    0.05,   0.22,
-  "Unflattened.wing.length",   0.40,   0.10,
-  "bill_height_mm",            0.25,   0.32
+  "tip_length_mm",            -0.22,  -0.05,
+  "Mean.tarsus.length",       -0.10,   0.08,
+  "Weight",                    0.08,   0.08,
+  "Unflattened.wing.length",   0.10,   0.08,
+  "bill_height_mm",            0.14,   0.04
 )
 terr_offsets <- tribble(
   ~predictor, ~dx,    ~dy,
-  "distlek",   0.45,   0.05,
-  "areas",    -0.65,  -0.10,
-  "disterr",   0.10,  -0.35
+  "distlek",   0.30,  -0.10,
+  "areas",    -0.32,  -0.04,
+  "disterr",   0.05,  -0.16
 )
 out_offsets <- tribble(
   ~outcome,                      ~dx,    ~dy,
-  "number",                     -0.55,   0.12,
-  "mean_aggression_intensity",  -0.55,  -0.15,
-  "Total_time_sum",              0.55,   0.15,
-  "Total_time_mean",             0.65,  -0.12
+  "number",                     -0.10,   0.10,
+  "mean_aggression_intensity",  -0.10,  -0.10,
+  "Total_time_sum",              0.04,   0.10,
+  "Total_time_mean",            -0.55,   0.04
 )
 
 label_offsets <- bind_rows(morph_offsets, terr_offsets) %>%
@@ -594,9 +586,6 @@ species_scores <- out_offsets %>%
   right_join(species_scores, by = "outcome") %>%
   mutate(dx = replace_na(dx, 0.1), dy = replace_na(dy, 0.1))
 
-# Two-color predictor scheme (steel blue = morphology, dark green = territory)
-# plus a dashed coral/brick set of outcome vectors -- matching the final
-# approved figure design
 morph_color <- "#185FA5"
 terr_color  <- "#0F6E56"
 out_color   <- "#A0382A"
@@ -604,10 +593,8 @@ out_color   <- "#A0382A"
 fig2 <- ggplot() +
   geom_hline(yintercept = 0, color = "grey60", linewidth = 0.4) +
   geom_vline(xintercept = 0, color = "grey60", linewidth = 0.4) +
-  # Sites (birds), colored/shaped by lek
   geom_point(data = site_scores, aes(x = RDA1, y = RDA2, color = Lek, shape = Lek),
              size = 3.5, alpha = 0.9) +
-  # Morphology arrows (steel blue, solid)
   geom_segment(data = label_offsets %>% filter(type == "Morphology"),
                aes(x = 0, y = 0, xend = RDA1_scaled, yend = RDA2_scaled),
                arrow = arrow(length = unit(0.2, "cm"), type = "closed"),
@@ -615,7 +602,6 @@ fig2 <- ggplot() +
   geom_text(data = label_offsets %>% filter(type == "Morphology"),
             aes(x = RDA1_scaled + dx, y = RDA2_scaled + dy, label = label),
             color = morph_color, size = 3.4, fontface = "plain") +
-  # Territory arrows (dark green, solid)
   geom_segment(data = label_offsets %>% filter(type == "Territory"),
                aes(x = 0, y = 0, xend = RDA1_scaled, yend = RDA2_scaled),
                arrow = arrow(length = unit(0.2, "cm"), type = "closed"),
@@ -623,7 +609,6 @@ fig2 <- ggplot() +
   geom_text(data = label_offsets %>% filter(type == "Territory"),
             aes(x = RDA1_scaled + dx, y = RDA2_scaled + dy, label = label),
             color = terr_color, size = 3.4, fontface = "plain") +
-  # Outcome arrows (coral/brick, dashed)
   geom_segment(data = species_scores,
                aes(x = 0, y = 0, xend = RDA1_scaled, yend = RDA2_scaled),
                arrow = arrow(length = unit(0.18, "cm"), type = "closed"),
@@ -637,18 +622,16 @@ fig2 <- ggplot() +
        y = "RDA axis 2 (28.9% of fitted variance)") +
   annotate("text", x = -Inf, y = -Inf, label = sprintf("n = %d birds", nrow(rda_data)),
            hjust = -0.15, vjust = -0.8, size = 3, color = "grey50") +
-  coord_equal(xlim = c(-2.8, 3.1), ylim = c(-2.3, 2.3)) +
+  xlim(-2.3, 3.6) + ylim(-1.6, 1.3) +
   theme_classic(base_size = 13) +
   theme(legend.position = "right",
         panel.grid = element_blank())
 
-# Second legend (vector-type key: morphology / territory / outcomes) is added
-# manually
 if (requireNamespace("ggnewscale", quietly = TRUE)) {
   library(ggnewscale)
   vector_type_df <- tibble(
     type = factor(c("Morphological traits", "Territory", "Aggression outcomes"),
-                   levels = c("Morphological traits", "Territory", "Aggression outcomes"))
+                  levels = c("Morphological traits", "Territory", "Aggression outcomes"))
   )
   fig2 <- fig2 +
     ggnewscale::new_scale_color() +
@@ -656,15 +639,14 @@ if (requireNamespace("ggnewscale", quietly = TRUE)) {
                  aes(x = -Inf, y = -Inf, xend = -Inf, yend = -Inf, color = type),
                  linewidth = 1.2, inherit.aes = FALSE) +
     scale_color_manual(values = c("Morphological traits" = morph_color,
-                                   "Territory" = terr_color,
-                                   "Aggression outcomes" = out_color),
-                        name = NULL) +
+                                  "Territory" = terr_color,
+                                  "Aggression outcomes" = out_color),
+                       name = NULL) +
     guides(color = guide_legend(override.aes = list(linetype = c("solid","solid","dashed"))))
 }
 
 ggsave(file.path(fig_dir, "Fig2_RDA_biplot.tiff"), fig2,
-       width = 9, height = 7.5, dpi = 300, compression = "lzw")
-
+       width = 10, height = 8, dpi = 300, compression = "lzw")
 
 # ---- 6. FLOATER VS. TERRITORIAL-NEIGHBOR SPLIT (Table 3) ---------------------
 
