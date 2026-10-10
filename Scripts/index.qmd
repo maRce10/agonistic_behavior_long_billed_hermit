@@ -1,0 +1,29 @@
+---
+title: "Spatial structure and weapon morphology shape aggressive behavior in lekking Long-billed Hermit hummingbirds"
+subtitle: "Data and code repository"
+toc: false
+---
+
+::: {.alert .alert-info}
+This site holds the statistical supplement and data behind the manuscript on territorial aggression in Long-billed Hermits (*Phaethornis longirostris*) at two leks (CCL and SUR) at La Selva Biological Station, Costa Rica, 2013.
+:::
+
+::: {.alert .alert-warning}
+**Please cite the paper as:**
+
+Gonzalez, P., Araya-Salas, M., *et al.* (in preparation). Spatial structure and weapon morphology shape aggressive behavior in lekking Long-billed Hermit hummingbirds. *Behavioral Ecology*. DOI: TBD
+:::
+
+The study asks whether territorial aggression in lekking males is jointly shaped by spatial position within the lek and individual weapon morphology, whether males show a **dear enemy effect** at several social scales (towards familiar territorial neighbors versus unfamiliar floaters, and across territorial experience), and whether current aggressive investment predicts future territorial tenure.
+
+## Statistical supplement
+
+The [statistical supplement](stats_v02_brms.qmd) reproduces, end to end, every analysis, table and figure of the manuscript's Results as Bayesian regressions (`brms` / Stan): dyadic engagement and lek-center position (Table S1, Fig. S1), individual-level morphology, display traits and territory (Table 2), floater versus territorial-neighbor dear enemy analyses (Table 3), territorial experience (Fig. S3), aggression and tenure (Fig. 1), and the correlation matrix among predictors (Fig. S2). Effects are reported as posterior medians, 95% credible intervals and the probability of direction (pd).
+
+## Data
+
+Input files are in [`Data/`](https://github.com/maRce10/long-billed_hermit_dear_enemy/tree/main/Data) of the repository. The supplement resolves all paths from the project root, so it runs as is after cloning.
+
+---
+
+Source code and data: [github.com/maRce10/long-billed_hermit_dear_enemy](https://github.com/maRce10/long-billed_hermit_dear_enemy).

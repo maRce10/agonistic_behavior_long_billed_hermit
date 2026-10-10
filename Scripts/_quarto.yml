@@ -1,0 +1,37 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "LBH aggression"
+  description: "Lek aggression in Long-billed Hermit hummingbirds -- statistical supplement and data"
+  navbar:
+    background: light
+    left:
+      - href: index.qmd
+        text: Home
+      - href: stats_v02_brms.qmd
+        text: "Statistical supplement (brms)"
+    right:
+      - icon: github
+        href: https://github.com/maRce10/long-billed_hermit_dear_enemy
+        aria-label: GitHub repository
+
+format:
+  html:
+    css: qmd.css
+    toc: true
+    toc-depth: 3
+    toc-location: left
+    number-sections: true
+    highlight-style: pygments
+    code-fold: true
+    code-tools: true
+    code-summary: "Show code"
+    df-print: kable
+    fig-width: 7
+    fig-height: 5.5
+    include-after-body: fig_download.html
+
+execute:
+  freeze: true
