@@ -46,7 +46,7 @@ One cosmetic exception: the dashed trend lines drawn on Figs. 1, 3, and S1 (`geo
 
 ## Computational environment and caching
 
-Every `brm()` call below writes its fitted model object to a local `Models/` cache directory (via `brms`'s `file =`argument) and is set to reuse that cache on subsequent renders (`brms.file_refit = "on_change"`), so re-rendering this document after the first time only refits models whose data or formula actually changed. **If you edit the underlying data and want every model refit, delete the `Models/` folder before re-rendering.**
+Every `brm()` call below writes its fitted model object to a local `output/models/` cache directory (via `brms`'s `file =`argument) and is set to reuse that cache on subsequent renders (`brms.file_refit = "on_change"`), so re-rendering this document after the first time only refits models whose data or formula actually changed. **If you edit the underlying data and want every model refit, delete the `output/models/` folder before re-rendering.**
 
 For exact long-term reproducibility of the computational environment (R and package versions, including `brms` and the Stan backend), we recommend recording an `renv` lockfile alongside this document:
 
@@ -126,15 +126,15 @@ bayesplot::color_scheme_set(substr(mako_pal(6, begin = 0.1, end = 0.9), 1, 7))
 # file, a .git folder, a ".here" file, etc.). here::here() looks for exactly
 # those markers and, if none exists, silently falls back to the current
 # working directory instead -- which for a Quarto render is the folder
-# containing *this* .qmd (typically ".../Scripts"), one level below the
+# containing *this* .qmd (typically ".../scripts"), one level below the
 # actual project root. That failure mode is silent (paths are still valid
 # strings, they just point at the wrong place), and is precisely the class
 # of bug this document's data-import chunk was rewritten to eliminate,
 # so we avoid it entirely here: search upward from the working directory
-# for the first ancestor that actually contains a "Data" folder, and fail
+# for the first ancestor that actually contains a "data" folder, and fail
 # with a clear, actionable error if none is found, rather than continuing
 # silently with the wrong path.
-find_project_root <- function(start = getwd(), marker = "Data", max_up = 5) {
+find_project_root <- function(start = getwd(), marker = "data", max_up = 5) {
   d <- normalizePath(start, mustWork = TRUE)
   for (i in seq_len(max_up + 1)) {
     if (dir.exists(file.path(d, marker))) return(d)
@@ -145,19 +145,19 @@ find_project_root <- function(start = getwd(), marker = "Data", max_up = 5) {
   stop(
     "Could not find a '", marker, "' folder above the working directory (",
     start, "). Expected layout:\n",
-    "  <project root>/Data/...\n",
-    "  <project root>/Scripts/<this file>.qmd\n",
+    "  <project root>/data/raw/...\n",
+    "  <project root>/scripts/<this file>.qmd\n",
     "Run this document with its working directory inside that project ",
     "layout (Quarto does this automatically when the .qmd lives in ",
-    "Scripts/), or edit `data_dir` below directly."
+    "scripts/), or edit `data_dir` below directly."
   )
 }
 
 proj_root   <- find_project_root()
-data_dir    <- file.path(proj_root, "Data")
-fig_dir     <- file.path(proj_root, "Figures2")
-model_dir   <- file.path(proj_root, "Models")
-results_dir <- file.path(proj_root, "Results")
+data_dir    <- file.path(proj_root, "data", "raw")
+fig_dir     <- file.path(proj_root, "output", "figures")
+model_dir   <- file.path(proj_root, "output", "models")
+results_dir <- file.path(proj_root, "output", "tables")
 
 for (d in c(fig_dir, model_dir, results_dir)) {
   if (!dir.exists(d)) dir.create(d, recursive = TRUE)
@@ -211,7 +211,7 @@ apply_predictor_transform <- function(x, transform = c("z", "log_z", "log1p_z", 
 p_direction <- function(draws) max(mean(draws > 0), mean(draws < 0))
 
 # TRUE when a template model must be recompiled before `update()` can reuse
-# it. A template read back from the `Models/` cache (rather than fit in this
+# it. A template read back from the `output/models/` cache (rather than fit in this
 # session) keeps a pointer to its compiled cmdstanr executable, which lives in
 # that earlier R session's temporary folder and is gone once that session
 # ends. Recompiling yields the identical Stan program (same formula, family
@@ -516,18 +516,18 @@ All analyses are performed in R. `tidyverse` handles data wrangling and plotting
 
 # Data Import {#sec-data-import}
 
-This document is expected to live in a `Scripts/` folder alongside a sibling `Data/` folder at the project root. All file paths are resolved from the project root via the `find_project_root()` helper defined in the setup chunk above, which searches upward from the working directory for the folder that actually contains `Data/`, so no path should need editing regardless of whether the document is rendered, sourced, or run chunk-by-chunk in the console -- unlike `knitr::opts_knit$set(root.dir = ...)` (execution-context-dependent) or `here::here()` (silently wrong when no `.Rproj`/`.git`/`.here` sentinel file exists at the project root).
+This document is expected to live in a `scripts/` folder, with the input data in `data/raw/` at the project root. All file paths are resolved from the project root via the `find_project_root()` helper defined in the setup chunk above, which searches upward from the working directory for the folder that actually contains `Data/`, so no path should need editing regardless of whether the document is rendered, sourced, or run chunk-by-chunk in the console -- unlike `knitr::opts_knit$set(root.dir = ...)` (execution-context-dependent) or `here::here()` (silently wrong when no `.Rproj`/`.git`/`.here` sentinel file exists at the project root).
 
 Six raw data files underlie the analyses in this supplement:
 
 | File | Content | Used in |
 |------------------------|------------------------|------------------------|
-| `Data/Aggressions_with_charac.csv` | Individual-level aggression outcomes, morphology, and territory geometry for the 19 focal males | Sections 6--10 |
-| `Data/LBH_all_corrected_focal_Bird.csv` | Raw focal-observation interaction records (one row per interaction bout) | Sections 5, 8 |
-| `Data/Bill_tip_length_data_2013.xlsx` / `Data/Bill_morphology_from_pics_2013.xlsx` | Photogrammetric bill-tip and bill-chord measurements | Section 4 |
-| `Data/LBH bird ID account.xlsx` | Longitudinal (2010--2021) territoriality record per bird, used to derive prior/subsequent territorial experience | Section 4 |
-| `Data/Territorial_Characteristics_SUR_CCL_LOC.csv` | Territory geometry (distance to lek center, territory area, distance to territory edge) | Section 4 |
-| `Data/LBH_todo.csv` | Long-term capture database (2010--2021), one row per capture, with morphological measurements | Trait repeatability, body-size PCA |
+| `data/raw/Aggressions_with_charac.csv` | Individual-level aggression outcomes, morphology, and territory geometry for the 19 focal males | Sections 6--10 |
+| `data/raw/LBH_all_corrected_focal_Bird.csv` | Raw focal-observation interaction records (one row per interaction bout) | Sections 5, 8 |
+| `data/raw/Bill_tip_length_data_2013.xlsx` / `data/raw/Bill_morphology_from_pics_2013.xlsx` | Photogrammetric bill-tip and bill-chord measurements | Section 4 |
+| `data/raw/LBH bird ID account.xlsx` | Longitudinal (2010--2021) territoriality record per bird, used to derive prior/subsequent territorial experience | Section 4 |
+| `data/raw/Territorial_Characteristics_SUR_CCL_LOC.csv` | Territory geometry (distance to lek center, territory area, distance to territory edge) | Section 4 |
+| `data/raw/LBH_todo.csv` | Long-term capture database (2010--2021), one row per capture, with morphological measurements | Trait repeatability, body-size PCA |
 
 ```{r}
 #| label: load-raw-data
@@ -810,7 +810,7 @@ Across both leks jointly, dyads in which the focal bird is more central than its
 
 ## Table S1 export (Word document)
 
-The chunk below builds the full, publication-formatted Table S1 (raw dyadic matrix + Bayesian regression summary) as a standalone Word document and CSV, exactly as required for the supplementary submission package. This chunk does not change any analysis; it only formats results already computed above, and writes both outputs to the same `Results/` folder for consistency.
+The chunk below builds the full, publication-formatted Table S1 (raw dyadic matrix + Bayesian regression summary) as a standalone Word document and CSV, exactly as required for the supplementary submission package. This chunk does not change any analysis; it only formats results already computed above, and writes both outputs to the same `output/tables/` folder for consistency.
 
 ```{r}
 #| label: table-s1-export
@@ -903,7 +903,7 @@ doc <- doc %>% body_add_flextable(ft_B)
 
 print(doc, target = file.path(results_dir, "TableS1_dyadic_interactions.docx"))
 
-# Plain-CSV export of Part A for convenience (same Results/ folder as above)
+# Plain-CSV export of Part A for convenience (same output/tables/ folder as above)
 write.csv(dyad_matrix_export, file.path(results_dir, "TableS1_dyadic_matrix.csv"), row.names = FALSE)
 ```
 

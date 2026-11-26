@@ -1,16 +1,21 @@
 project:
   type: website
   output-dir: _site
+  render:
+    - index.qmd
+    - scripts/stats_v02_brms.qmd
 
 website:
   title: "LBH aggression"
+  site-url: https://marce10.github.io/long-billed_hermit_dear_enemy/
+  repo-url: https://github.com/maRce10/long-billed_hermit_dear_enemy
   description: "Lek aggression in Long-billed Hermit hummingbirds -- statistical supplement and data"
   navbar:
     background: light
     left:
       - href: index.qmd
         text: Home
-      - href: stats_v02_brms.qmd
+      - href: scripts/stats_v02_brms.qmd
         text: "Statistical supplement (brms)"
     right:
       - icon: github
