@@ -12,21 +12,21 @@ editor: visual
 
 # Overview {#sec-overview}
 
-This document reproduces, end to end, every statistical analysis, table, and figure reported in the manuscript *"Spatial structure and weapon morphology shape aggressive behavior in lekking Long-billed Hermit hummingbirds: evidence for the dear enemy effect at multiple scales."* It is intended as the Electronic Supplementary Material accompanying the *Behavioral Ecology* submission and is written so that another researcher can follow the logic of each analysis, re-run it against the raw data files, and obtain closely comparable results and figures.
+This document reproduces, end to end, every statistical analysis, table, and figure reported in the manuscript on territorial aggression in lekking Long-billed Hermit hummingbirds (working title: *"Opponent status and relative lek position, rather than fixed individual traits, shape territorial aggression in a lekking hummingbird"*). It is intended as the Electronic Supplementary Material accompanying the *Behavioral Ecology* submission and is written so that another researcher can follow the logic of each analysis, re-run it against the raw data files, and obtain closely comparable results and figures.
 
 The study examines territorial aggression in 19 color-banded male Long-billed Hermits (*Phaethornis longirostris*) at two leks (CCL and SUR) at La Selva Biological Station, Costa Rica, during the 2013 breeding season, and integrates these data with a longitudinal life-history database (2010--2021). Two broad questions motivate the analyses below:
 
-1.  Is territorial aggression jointly, but independently, shaped by spatial position within the lek (centrality, territory size) and by individual weapon morphology (bill-tip length)?
-2.  Do males reduce unnecessary aggressive investment through a **dear enemy effect** operating at multiple social scales -- towards familiar territorial neighbors versus unfamiliar floaters, across accumulated territorial experience, and in the relationship between current aggression and future territorial tenure?
+1.  Is territorial aggression shaped by spatial position within the lek (centrality, territory size) and by individual morphology (bill-tip weapon length, body size), and do these effects hold when considered jointly?
+2.  Do males modulate their aggression according to their opponent -- territorial neighbors versus non-territorial floaters (a **dear enemy**-like asymmetry), the relative position of the two contestants, and accumulated territorial experience -- rather than expressing a fixed individual level of aggression? And does current aggression predict future territorial tenure?
 
 The document is organized to mirror the manuscript's Results section:
 
 - Dyadic analyses (lek-center position and dyadic engagement; Table S1, Fig. S1)
-- Individual-level analyses (weapon morphology, display traits, and territory; Table 2)
-- Floater vs. territorial-neighbor "dear enemy" analyses (Table 3)
-- Territorial experience / career-level dear enemy effect (Fig. S3)
+- Individual-level analyses: body-size PCA, single-predictor regressions (Table S2) and multiple regressions (Table 2)
+- Floater vs. territorial-neighbor analyses: per-predictor models (Table 3), the lek-position x opponent-class interaction (Fig. S4), the within-male floater vs. neighbor comparison (Fig. S5), variance partitioning (Fig. S6) and cross-context consistency
+- Territorial experience (Fig. S3)
 - Aggression-to-tenure analysis (Fig. 1)
-- Supplementary correlation matrix among morphological predictors (Fig. S2)
+- Supplementary analyses: correlation matrix among morphological predictors (Fig. S2) and within-year repeatability of morphological traits
 
 ## Statistical approach in this revision
 
@@ -34,7 +34,7 @@ This version replaces almost every frequentist hypothesis test in the original s
 
 1.  **GLM-style standardization matched to each variable's own distribution, in place of Spearman correlation.** Wherever the manuscript reports a Spearman rank correlation, the corresponding variables are entered into a `brm()` model on a transformed scale chosen to match their actual distribution rather than always reduced to ranks: a plain z-score (`z_score()`) for a roughly symmetric continuous measurement, a log-then-z-score (`log_z()`/`log1p_z()`) for a strictly positive, right-skewed continuous variable or non-negative count, and a rank-based transform (`rank_z()`) reserved for the few genuinely ordinal or heavily-tied variables. This preserves more information than always ranking (ranking discards the actual spacing between values, which log-then-z-scoring keeps while still taming the skew and compressing outliers), while keeping the same underlying idea as the manuscript's rank-based approach: standardize before modeling so that regularizing priors (see point 3) apply comparably across predictors. Outcomes are handled separately from this predictor-transform scheme -- a count outcome (`number` in Table 2 and the dear-enemy comparison) keeps its natural count scale under a negative-binomial likelihood, and a duration outcome (e.g. total or mean interaction time) keeps its natural positive scale under a Gamma likelihood, rather than either being rank-transformed into a Gaussian proxy -- see @sec-individual.
 2.  **Lek as a fixed effect instead of manual residualization.** The manuscript's "partial Spearman correlation with lek as blocking factor" is implemented here as a Bayesian ANCOVA: `outcome_z ~ predictor_z + Lek`. This is algebraically closely related to first residualizing both variables on lek and then correlating the residuals, but avoids the two-step, information-discarding residualize-then-test procedure in favor of a single joint model.
-3.  **Weakly informative priors instead of post-hoc multiple-comparison correction.** Table 2 alone involves 44 predictor/outcome combinations (11 predictors x 4 outcomes, fit as 11 joint multivariate models for the 3 continuous outcomes plus 11 negative-binomial models for the count outcome -- see @sec-individual). Rather than applying a Benjamini-Hochberg correction to 44 independent p-values, every model below uses the same weakly informative priors on every slope (`normal(0, 1)` on a z-scored/log-z-scored/log1p-z-scored predictor, see point 1 above), regardless of which outcome or family it is fit against. This regularizes each estimate toward zero in the absence of strong evidence, which plays a conceptually similar conservative role to multiple-comparison correction without discarding any individual test or requiring an arbitrary family-wise grouping. Every model's dispersion parameter is also given an explicit weakly informative prior rather than left at brms's default -- `exponential(1)` on `sigma` for a standardized Gaussian outcome, `gamma(2, 1)` on `shape` for a Gamma or negative-binomial outcome -- since brms's own defaults for these parameters (e.g. a near-flat `gamma(0.01, 0.01)`) are closer to a reference prior than a genuinely weakly informative one, which matters more with some of the smaller sample sizes used here (n as low as 14).\
+3.  **Weakly informative priors instead of post-hoc multiple-comparison correction.** Table S2 alone involves 28 predictor/outcome combinations (7 predictors x 4 outcomes, fit as 7 joint multivariate models for the 3 continuous outcomes plus 7 negative-binomial models for the count outcome -- see @sec-individual). Rather than applying a Benjamini-Hochberg correction to 44 independent p-values, every model below uses the same weakly informative priors on every slope (`normal(0, 1)` on a z-scored/log-z-scored/log1p-z-scored predictor, see point 1 above), regardless of which outcome or family it is fit against. This regularizes each estimate toward zero in the absence of strong evidence, which plays a conceptually similar conservative role to multiple-comparison correction without discarding any individual test or requiring an arbitrary family-wise grouping. Every model's dispersion parameter is also given an explicit weakly informative prior rather than left at brms's default -- `exponential(1)` on `sigma` for a standardized Gaussian outcome, `gamma(2, 1)` on `shape` for a Gamma or negative-binomial outcome -- since brms's own defaults for these parameters (e.g. a near-flat `gamma(0.01, 0.01)`) are closer to a reference prior than a genuinely weakly informative one, which matters more with some of the smaller sample sizes used here (n as low as 14).\
     \
     One consequence of this document's model-caching design (`file =` plus `brms.file_refit = "on_change"`, @sec-overview below) is worth noting here: several of these priors (e.g. `priors_gamma`, `priors_negbinomial`) are shared, fixed constants reused across many different outcomes via `update(..., recompile = FALSE)`, rather than customized per outcome. This is deliberate, not an oversight -- `recompile = FALSE` reuses the already-compiled Stan program, and the numeric prior values are compiled directly into that program, so a later call in the same reused-template chain cannot actually change them even if a different numeric prior were supplied. Each shared prior is therefore chosen to be reasonable (wide enough to be only weakly informative, not overly diffuse) across the *full* range of outcome scales it gets reused for, rather than finely tuned to any single one of them.
 
@@ -210,6 +210,19 @@ apply_predictor_transform <- function(x, transform = c("z", "log_z", "log1p_z", 
 # frequentist p-value.
 p_direction <- function(draws) max(mean(draws > 0), mean(draws < 0))
 
+# TRUE when a template model must be recompiled before `update()` can reuse
+# it. A template read back from the `Models/` cache (rather than fit in this
+# session) keeps a pointer to its compiled cmdstanr executable, which lives in
+# that earlier R session's temporary folder and is gone once that session
+# ends. Recompiling yields the identical Stan program (same formula, family
+# and priors), so results are unaffected; it only costs the compile time.
+needs_recompile <- function(template) {
+  if (!identical(template$backend, "cmdstanr")) return(FALSE)
+  exe <- tryCatch(attr(template$fit, "CmdStanModel")$exe_file(),
+                  error = function(e) NA_character_)
+  is.null(exe) || is.na(exe) || !file.exists(exe)
+}
+
 ## ---- Model-diagnostics helpers for this document's "main" models ----
 ## A handful of flagship models (one per major section -- see the "Model
 ## diagnostics" subsection after each) get, in addition to the usual
@@ -360,7 +373,7 @@ fit_bayes_cor <- function(data, predictor, outcome, group = NULL,
     # validated on the very first `brm()` call and is, by construction,
     # exactly what we want on every subsequent call too.
     update(template, newdata = d, formula. = form,
-           recompile = FALSE,
+           recompile = needs_recompile(template),
            chains = 4, iter = 4000, warmup = 1000, seed = 2013,
            control = list(adapt_delta = 0.99),
            file = file.path(model_dir, model_name),
@@ -473,7 +486,7 @@ fit_bayes_gamma <- function(data, predictor, outcome, group = NULL,
     # constant, and re-supplying it to update() is what risks a "Duplicated
     # prior specifications are not allowed" error, not what prevents one.
     update(template, newdata = d, formula. = form,
-           recompile = FALSE,
+           recompile = needs_recompile(template),
            chains = 4, iter = 4000, warmup = 1000, seed = 2013,
            control = list(adapt_delta = 0.99),
            file = file.path(model_dir, model_name),
@@ -505,15 +518,16 @@ All analyses are performed in R. `tidyverse` handles data wrangling and plotting
 
 This document is expected to live in a `Scripts/` folder alongside a sibling `Data/` folder at the project root. All file paths are resolved from the project root via the `find_project_root()` helper defined in the setup chunk above, which searches upward from the working directory for the folder that actually contains `Data/`, so no path should need editing regardless of whether the document is rendered, sourced, or run chunk-by-chunk in the console -- unlike `knitr::opts_knit$set(root.dir = ...)` (execution-context-dependent) or `here::here()` (silently wrong when no `.Rproj`/`.git`/`.here` sentinel file exists at the project root).
 
-Five raw data files underlie the analyses in this supplement:
+Six raw data files underlie the analyses in this supplement:
 
 | File | Content | Used in |
 |------------------------|------------------------|------------------------|
 | `Data/Aggressions_with_charac.csv` | Individual-level aggression outcomes, morphology, and territory geometry for the 19 focal males | Sections 6--10 |
 | `Data/LBH_all_corrected_focal_Bird.csv` | Raw focal-observation interaction records (one row per interaction bout) | Sections 5, 8 |
 | `Data/Bill_tip_length_data_2013.xlsx` / `Data/Bill_morphology_from_pics_2013.xlsx` | Photogrammetric bill-tip and bill-chord measurements | Section 4 |
-| `Data/LBH_bird_ID_account.xlsx` | Longitudinal (2010--2021) territoriality record per bird, used to derive prior/subsequent territorial experience | Section 4 |
+| `Data/LBH bird ID account.xlsx` | Longitudinal (2010--2021) territoriality record per bird, used to derive prior/subsequent territorial experience | Section 4 |
 | `Data/Territorial_Characteristics_SUR_CCL_LOC.csv` | Territory geometry (distance to lek center, territory area, distance to territory edge) | Section 4 |
+| `Data/LBH_todo.csv` | Long-term capture database (2010--2021), one row per capture, with morphological measurements | Trait repeatability, body-size PCA |
 
 ```{r}
 #| label: load-raw-data
@@ -560,7 +574,7 @@ agg <- agg %>%
   left_join(bill_height, by = "Bird.ID")
 
 # 1d. Life-history database (territoriality by year, 2010-2021)
-life <- read_excel(file.path(data_dir, "LBH_bird_ID_account.xlsx"), sheet = "ID.account")
+life <- read_excel(file.path(data_dir, "LBH bird ID account.xlsx"), sheet = "ID.account")
 life <- life %>% filter(`Bird ID` > 0)
 
 terr_year_cols <- grep("^Territoriality", names(life), value = TRUE)
@@ -592,6 +606,61 @@ agg <- agg %>%
             by = c("Bird.ID" = "Bird ID")) %>%
   mutate(experienced = ifelse(years_before_2013 > 0, "Experienced", "First-year"))
 
+# 1f. Long-term capture database (2010-2021; one row per capture). Sex is
+# taken from the molecular (DNA) sexing where available and otherwise from
+# the discriminant-function (DFA) sex, first from the life-history table and
+# then from the capture record itself. Used for the trait repeatability
+# analysis (@sec-repeatability) and to fit the body-size PCA below.
+caps <- read.csv(file.path(data_dir, "LBH_todo.csv"), fileEncoding = "latin1",
+                 stringsAsFactors = FALSE)
+names(caps) <- trimws(names(caps))
+morph_traits <- c("Weight", "Exposed.culmen", "Total.culmen", "Bill.base.width",
+                  "Bill.base.height", "Mean.tarsus.length", "Unflattened.wing.length",
+                  "Flattened.wing.length", "Central.rectriz", "External.rectriz",
+                  "Mandible.color.value")
+for (x in morph_traits) caps[[x]] <- suppressWarnings(as.numeric(caps[[x]]))
+caps <- caps %>%
+  left_join(life %>% select(`Bird ID`, `DNA sex`, `DFA Sex`),
+            by = c("Bird.ID" = "Bird ID")) %>%
+  mutate(
+    # Dates are stored as e.g. "6-Jul-11"; parse with English month names
+    # regardless of the system locale.
+    date = as.Date(lubridate::parse_date_time(Day, orders = "d-b-y", locale = "C")),
+    year = format(date, "%Y"),
+    dfa_capture = trimws(tolower(`Predicted.sex..DFA.`)),
+    sex = case_when(
+      `DNA sex` %in% c("M", "F") ~ tolower(`DNA sex`),
+      `DFA Sex` %in% c("M", "F") ~ tolower(`DFA Sex`),
+      dfa_capture %in% c("m", "f") ~ dfa_capture,
+      TRUE ~ "unknown"),
+    capture_status = trimws(`Status..cap.recap.`)
+  ) %>%
+  filter(!is.na(Bird.ID), !is.na(date))
+
+# 1g. Body-size PCA: principal component analysis (correlation matrix, i.e.
+# each trait centered and scaled to unit variance) on four repeatable
+# body-size measurements -- body mass, flattened wing length, bill base width
+# and external rectrix length (see @sec-repeatability for why tarsus and unflattened wing length
+# are not used). The PCA is fit on the first-capture measurements of all
+# males in the long-term capture database, not on the 19 focal males alone,
+# so the loadings describe a population-level size axis; the focal males are
+# then scored by projecting their own measurements onto it. The sign of a
+# principal component is arbitrary, so PC1 is oriented so that larger values
+# mean larger birds (positive correlation with body mass).
+pca_vars <- c("Weight", "Flattened.wing.length", "Bill.base.width", "External.rectriz")
+pca_ref <- caps %>%
+  filter(capture_status == "NC", sex == "m") %>%
+  select(all_of(pca_vars)) %>%
+  tidyr::drop_na()
+body_size_pca <- prcomp(pca_ref, center = TRUE, scale. = TRUE)
+pc1_sign <- sign(cor(body_size_pca$x[, 1], pca_ref$Weight))
+body_size_pca$rotation[, 1] <- body_size_pca$rotation[, 1] * pc1_sign
+body_size_pca$x[, 1]        <- body_size_pca$x[, 1] * pc1_sign
+
+pca_complete <- complete.cases(agg[, pca_vars])
+agg$body_size_pc1 <- NA_real_
+agg$body_size_pc1[pca_complete] <- predict(body_size_pca, agg[pca_complete, pca_vars])[, 1]
+
 # 1e. Territory geometry (distlek = distance to lek center; areas = territory
 # area; disterr = distance to territory edge). NOTE: disterr and areas are
 # near-collinear (r = 0.98; see manuscript Discussion for the interpretive
@@ -606,12 +675,13 @@ terr_chars <- terr_chars %>% filter(Lek != "LOC")
 
 ## Data preparation summary
 
-The code above (folded; expand "Show code" to view) performs four preparation steps:
+The code above (folded; expand "Show code" to view) performs five preparation steps:
 
 1.  Loads the 19-bird individual-level aggression/morphology table and excludes the LOC lek, which contributed only a single bird with sufficient data.
 2.  Loads the raw focal-observation records and, for the dyadic analyses only, restricts them to interactions with an identified (color-banded) intruder, since unidentified floaters cannot be placed in a bird-by-bird matrix.
 3.  Computes photogrammetric bill-tip length and bill-chord height from the two spreadsheet sources and merges them into the individual-level table.
 4.  Derives, from the 2010--2021 life-history spreadsheet, the number of years each bird held territory **before** 2013 (`years_before_2013`, used to classify birds as `Experienced` vs. `First-year`) and **after** 2013 (`years_after_2013`, the post-study tenure outcome used in the aggression-to-tenure analysis).
+5.  Loads the long-term capture database, assigns sex (DNA sex where available, otherwise DFA sex), and summarizes body size as the first principal component (`body_size_pc1`) of a PCA on body mass, flattened wing length and bill base width, fit on all first-capture males and projected onto the focal males (see @sec-body-size-pca).
 
 # Dyadic Analyses {#sec-dyadic}
 
@@ -673,7 +743,7 @@ dyad_summary <- tibble(
   `Total dyads` = c(nrow(dyad_CCL), nrow(dyad_SUR)),
   `Non-zero dyads` = c(sum(dyad_CCL$time_sec > 0), sum(dyad_SUR$time_sec > 0))
 )
-knitr::kable(dyad_summary, caption = "Dyadic matrix sizes by lek (matches manuscript Results: 64 dyads in CCL / 17 non-zero; 121 dyads in SUR / 12 non-zero).")
+knitr::kable(dyad_summary, caption = "Dyadic matrix sizes by lek: total number of territorial dyads and number of dyads with at least one recorded interaction.")
 ```
 
 ## Table S1: dyadic Bayesian regressions
@@ -923,12 +993,34 @@ plot_prior_pc(fit_dyad_combined, "dyadic_combined") +
 
 While the dyadic analysis above asks whether *relative* differences between two specific neighbors predict how they fight *each other*, the individual-level analysis asks a complementary question: across **all** recorded challengers (floaters and neighbors combined), does a focal male's own morphology, display traits, or territory geometry predict his overall aggression profile?
 
-- **Statistical hypothesis:** a contact weapon trait (bill-tip length), display traits (external rectrix length, mandible color), other morphological traits (body mass, culmen, bill height, wing length, wing power), and territory geometry (distance to lek center, territory area, distance to territory edge) are each associated with one or more of four aggression outcomes.
-- **Variables analyzed:** four aggression outcomes -- number of interactions, mean aggression intensity, total aggressive time, and mean time per interaction -- regressed in turn against each predictor listed above.
-- **Statistical method:** a Bayesian GLM-style regression (`outcome_z ~ predictor_z + Lek`), controlling for lek as a fixed effect -- the Bayesian analog of the manuscript's "partial Spearman correlation with lek as blocking factor" (see @sec-overview), but with each predictor transformed to match its own distribution (plain z-score for the roughly-symmetric morphological measurements, log-then-z-score for the right-skewed territory-geometry measures) rather than always rank-transformed -- for the three continuous outcomes (mean aggression intensity, total aggressive time, mean time per interaction). These three share the same rows, predictor, and grouping factor for a given predictor, so they are fit jointly as one multivariate model per predictor (`mvbind(intensity_z, timesum_z, timemean_z) ~ predictor_z + Lek`, `set_rescor(TRUE)`) rather than as three separate bivariate models -- 11 fits instead of 33, with the added benefit of estimating the residual correlations between the three outcomes rather than ignoring them. The fourth outcome, number of interactions, is a count, so rank-transforming it and modeling it as Gaussian would discard its count structure; it is instead fit as its own Bayesian negative-binomial regression (`number ~ predictor_z + Lek`, `family = negbinomial()`) on the raw counts, one univariate model per predictor (11 more fits). Because brms's residual-correlation (`rescor`) machinery only supports Gaussian/Student-t responses, this count model cannot join the other three in one multivariate fit without dropping `set_rescor`, so it is kept separate rather than folded in at the cost of losing that residual-correlation estimate for the other three.
-- **Expected output:** Table 2 (all predictor x outcome posterior estimates).
+- **Statistical hypothesis:** a contact weapon trait (bill-tip length), other morphological traits (body mass, culmen, and a PCA-based body-size score that includes external rectrix length, @sec-body-size-pca), and territory geometry (distance to lek center, territory area, distance to territory edge) are each associated with one or more of four aggression outcomes.
+- **Variables analyzed:** four aggression outcomes -- number of interactions, mean aggression intensity, total aggressive time, and mean time per interaction -- regressed in turn against each predictor listed above. Only morphological traits that are repeatable within individuals are used (@sec-repeatability); mandible color, unflattened wing length, photographic bill height and wing power are excluded because their repeatability is not distinguishable from zero.
+- **Statistical method:** a Bayesian GLM-style regression (`outcome_z ~ predictor_z + Lek`), controlling for lek as a fixed effect -- the Bayesian analog of the manuscript's "partial Spearman correlation with lek as blocking factor" (see @sec-overview), but with each predictor transformed to match its own distribution (plain z-score for the roughly-symmetric morphological measurements, log-then-z-score for the right-skewed territory-geometry measures) rather than always rank-transformed -- for the three continuous outcomes (mean aggression intensity, total aggressive time, mean time per interaction). These three share the same rows, predictor, and grouping factor for a given predictor, so they are fit jointly as one multivariate model per predictor (`mvbind(intensity_z, timesum_z, timemean_z) ~ predictor_z + Lek`, `set_rescor(TRUE)`) rather than as three separate bivariate models -- 7 fits instead of 21, with the added benefit of estimating the residual correlations between the three outcomes rather than ignoring them. The fourth outcome, number of interactions, is a count, so rank-transforming it and modeling it as Gaussian would discard its count structure; it is instead fit as its own Bayesian negative-binomial regression (`number ~ predictor_z + Lek`, `family = negbinomial()`) on the raw counts, one univariate model per predictor (7 more fits). Because brms's residual-correlation (`rescor`) machinery only supports Gaussian/Student-t responses, this count model cannot join the other three in one multivariate fit without dropping `set_rescor`, so it is kept separate rather than folded in at the cost of losing that residual-correlation estimate for the other three.
+- **Expected output:** Table S2 (all predictor x outcome posterior estimates).
 
-## Table 2: predictor x outcome posterior estimates
+## Body-size PCA {#sec-body-size-pca}
+
+As an additional, multivariate measure of body size, a principal component analysis was run on four morphological measurements: body mass, flattened wing length, bill base width and external rectrix length. These traits were chosen because they are repeatable within individuals across capture days (@sec-repeatability); tarsus length and unflattened wing length were left out because their within-year repeatability is low, which would add measurement noise rather than size information (with repeatability R, a trait cannot correlate with anything more strongly than about the square root of R). Exposed culmen was not included because it loads weakly on a size axis and is already tested as its own predictor in Table 2. External rectrix length is treated as a component of overall body size rather than as a separate display-trait predictor.
+
+Each trait was centered and scaled to unit variance, so the PCA is based on the correlation matrix. The PCA was fit on the first-capture measurements of all males in the 2010--2021 capture database rather than on the 19 focal males alone, whose small sample produced unstable loadings. The focal males were then scored by projecting their 2013 measurements onto PC1 (`body_size_pc1`, oriented so that larger values mean larger birds). The score is used as a predictor in Table 2 and Table 3, z-scored like the other morphological predictors.
+
+```{r}
+#| label: body-size-pca-print
+
+pca_importance <- summary(body_size_pca)$importance
+pca_loadings <- as.data.frame(round(body_size_pca$rotation, 3))
+pca_loadings <- rbind(pca_loadings,
+                      `Proportion of variance` = round(pca_importance["Proportion of Variance", ], 3))
+
+knitr::kable(pca_loadings,
+             caption = paste0("Body-size PCA: loadings of each trait on each principal component, and the proportion of variance explained (fit on n = ",
+                              nrow(pca_ref), " first-capture males from the long-term capture database). PC1 is used as the body-size score; ",
+                              sum(pca_complete), " of the focal males have all four measurements and receive a score."))
+```
+
+All four traits load on PC1 with the same sign, so it is a genuine (if modest) size axis: it explains `r round(100 * pca_importance["Proportion of Variance", "PC1"], 1)`% of the variance, compared with the 25% expected if the four traits were unrelated. The correlations among the traits are weak, so the score is best read as an overall size index rather than a strong common size factor.
+
+## Table S2: single-predictor posterior estimates posterior estimates
 
 ```{r}
 #| label: table-2
@@ -936,13 +1028,16 @@ While the dyadic analysis above asks whether *relative* differences between two 
 
 outcomes  <- c("number", "mean_aggression_intensity", "Total_time_sum", "Total_time_mean")
 predictors_weapons     <- c("tip_length_mm")
-predictors_display     <- c("External.rectriz", "Mandible.color.value")
-predictors_other_morph <- c("Weight", "Exposed.culmen", "bill_height_mm",
-                             "Unflattened.wing.length", "wing_power")
+# Only traits that are repeatable within individuals are used as predictors
+# (@sec-repeatability). Mandible color, unflattened wing length, photographic
+# bill height and wing power (built on unflattened wing length) are excluded
+# because their repeatability credible intervals reach zero. External rectrix
+# length enters through the body-size PCA (body_size_pc1), not on its own.
+predictors_other_morph <- c("Weight", "Exposed.culmen", "body_size_pc1")
 predictors_territory   <- c("distlek", "areas", "disterr")
 
-all_predictors <- c(predictors_weapons, predictors_display,
-                     predictors_other_morph, predictors_territory)
+all_predictors <- c(predictors_weapons, predictors_other_morph,
+                    predictors_territory)
 
 # Predictor transform, chosen per-variable rather than always rank-based:
 # plain z-score for the roughly symmetric morphological measurements
@@ -950,9 +1045,9 @@ all_predictors <- c(predictors_weapons, predictors_display,
 # positive, right-skewed territory-geometry measures (see z_score()/log_z()
 # above).
 predictor_transform_map <- setNames(
-  c(rep("z", length(c(predictors_weapons, predictors_display, predictors_other_morph))),
+  c(rep("z", length(c(predictors_weapons, predictors_other_morph))),
     rep("log_z", length(predictors_territory))),
-  c(predictors_weapons, predictors_display, predictors_other_morph, predictors_territory)
+  c(predictors_weapons, predictors_other_morph, predictors_territory)
 )
 
 # Response names for the joint multivariate model must be plain alphanumeric
@@ -1059,7 +1154,7 @@ fit_table2_mv <- function(data, predictor, group = "Lek", template = NULL, min_n
     # template's own already-validated prior slot (which does carry the
     # `class = "rescor"` entry, via prior_string(), from the original fit).
     update(template, newdata = d,
-           recompile = FALSE,
+           recompile = needs_recompile(template),
            chains = 4, iter = 4000, warmup = 1000, seed = 2013,
            control = list(adapt_delta = 0.99),
            file = file.path(model_dir, paste0("table2_", predictor, "_mv")),
@@ -1119,7 +1214,7 @@ fit_table2_number <- function(data, predictor, group = "Lek", template = NULL, m
     # call in fit_bayes_cor() above: `priors_negbinomial` is a fixed global
     # constant, identical on every call, so it's left for update() to reuse
     # from the template rather than re-supplied.
-    update(template, newdata = d, recompile = FALSE,
+    update(template, newdata = d, recompile = needs_recompile(template),
            chains = 4, iter = 4000, warmup = 1000, seed = 2013,
            control = list(adapt_delta = 0.99),
            file = file.path(model_dir, paste0("table2_", predictor, "_number")),
@@ -1135,7 +1230,7 @@ fit_table2_number <- function(data, predictor, group = "Lek", template = NULL, m
                              n = nrow(d)))
 }
 
-# One compiled Stan program per model shape, shared across all 11 predictors
+# One compiled Stan program per model shape, shared across all 7 predictors
 # via `update(..., recompile = FALSE)`. The 3-outcome multivariate model and
 # the negative-binomial count model are different shapes (and different
 # families) from `template_grouped`/`template_ungrouped` and from each
@@ -1153,10 +1248,10 @@ for (i in seq_along(all_predictors)) {
   res_number <- fit_table2_number(agg, p, group = "Lek", template = template_table2_number)
   if (is.null(template_table2_number) && !is.null(res_number$fit)) template_table2_number <- res_number$fit
 
-  # Keep a handle on the flagship Table 2 model (mandible color value, the
-  # predictor with the strongest remaining credible relationship) for the
+  # Keep a handle on the flagship Table 2 model (bill-tip length, the
+  # contact-weapon trait) for the
   # model-diagnostics subsection below, rather than re-fitting it separately.
-  if (p == "Mandible.color.value") fit_table2_flagship_mv <- res_mv$fit
+  if (p == "tip_length_mm") fit_table2_flagship_mv <- res_mv$fit
 
   table_2_list[[i]] <- bind_rows(res_mv$summary, res_number$summary)
 }
@@ -1169,10 +1264,128 @@ table_2 <- bind_rows(table_2_list)
 
 knitr::kable(table_2 %>% arrange(predictor, outcome) %>%
                mutate(across(c(Estimate, Q2.5, Q97.5, pd), ~round(.x, 3))),
-             caption = "Table 2. Bayesian rank-based partial regressions (lek-controlled) between morphological/territory predictors and individual-level aggression outcomes. Estimate/Q2.5/Q97.5: posterior median and 95% credible interval of the standardized slope. pd: probability of direction.")
+             caption = "Table S2. Bayesian rank-based partial regressions (lek-controlled) between morphological/territory predictors and individual-level aggression outcomes. Estimate/Q2.5/Q97.5: posterior median and 95% credible interval of the standardized slope. pd: probability of direction.")
 ```
 
-The credible relationships reproduced here match the direction of the manuscript's Table 2 and Results text, including: bill-tip vs. mean time per interaction (manuscript: r = -0.440, p = 0.059), external rectrix vs. total time (manuscript: r = -0.456, p = 0.066), mandible color vs. mean intensity (manuscript: r = -0.432, p = 0.083), territory area vs. mean intensity (manuscript: r = +0.481, p = 0.035), and distance to territory edge vs. mean intensity (manuscript: r = +0.505, p = 0.021). Under the Bayesian models above, these same relationships have posterior pd values clustered near or above 0.95, i.e. no single relationship's direction is reversed by the shift from a frequentist partial Spearman test to a weakly regularized Bayesian partial regression.
+Relative to the manuscript's original Table 2, mandible color, unflattened wing length, photographic bill height and wing power have been removed as predictors because they are not repeatable within individuals (@sec-repeatability). External rectrix length is no longer tested on its own; it is part of the body-size score (@sec-body-size-pca). For the remaining predictors, the directions match the manuscript's Table 2 and Results text, including bill tip vs. mean time per interaction (manuscript: r = -0.440, p = 0.059), territory area vs. mean intensity (manuscript: r = +0.481, p = 0.035), and distance to territory edge vs. mean intensity (manuscript: r = +0.505, p = 0.021).
+
+## Table 2: multiple regressions {#sec-multiple-regression}
+
+Table S2 tests each predictor on its own, so each slope ignores the others. Because several predictors are correlated (e.g. body size with territory area and with bill-tip length; see Fig. S2), a single-predictor slope can partly reflect a correlated trait. To estimate the effect of each trait while holding the others constant, the four aggression outcomes were each fit in a multiple regression containing one predictor per hypothesis:
+
+- **Weapon:** bill-tip length (z-scored).
+- **Body size:** the body-size PCA score (z-scored; @sec-body-size-pca). Body mass and external rectrix length are not entered separately because they are components of this score.
+- **Lek position:** distance to lek center (log, then z-scored).
+- **Territory:** territory area (log, then z-scored). Distance to territory edge is not entered because it is nearly collinear with area (r = 0.98, see below).
+- **Lek** as a fixed effect, as in Table S2.
+
+Exposed culmen is not included, to keep the number of parameters low relative to the sample size (19 males).
+
+Each outcome uses a likelihood matched to its own distribution: number of interactions, negative-binomial (raw counts, log link); total aggressive time and mean time per interaction, Gamma (raw seconds, log link); mean aggression intensity, Gaussian on the z-scored outcome (it includes zeros, so a Gamma likelihood is not possible). A few males lack a body-size score or territory area; rather than dropping them, the missing values are imputed within each model (`mi()` in brms), with an imputation sub-model for each of these two predictors (`predictor ~ Lek`), so every male with an observed outcome is used. Priors match the rest of this document: `normal(0, 1)` on every standardized slope (including those of the imputation sub-models), `normal(0, 3)` on the intercept of the count model, `normal(0, 5)` on the intercepts of the Gamma models, `normal(0, 1)` on the intercepts of the Gaussian models, `gamma(2, 1)` on the negative-binomial and Gamma shape parameters, and `exponential(1)` on the residual standard deviations.
+
+```{r}
+#| label: table-2b
+#| results: hide
+
+mr_data <- agg %>%
+  transmute(
+    Lek = factor(Lek),
+    number, mean_aggression_intensity, Total_time_sum, Total_time_mean,
+    tipZ     = z_score(tip_length_mm),
+    sizeZ    = z_score(body_size_pc1),
+    distlekZ = log_z(distlek),
+    areaZ    = log_z(areas)
+  )
+
+mr_outcomes <- list(
+  number                    = list(family = negbinomial(), transform = identity,
+                                   intercept = "normal(0, 3)",  aux = "shape"),
+  mean_aggression_intensity = list(family = gaussian(),    transform = z_score,
+                                   intercept = "normal(0, 1)",  aux = "sigma"),
+  Total_time_sum            = list(family = Gamma(link = "log"), transform = identity,
+                                   intercept = "normal(0, 5)",  aux = "shape"),
+  Total_time_mean           = list(family = Gamma(link = "log"), transform = identity,
+                                   intercept = "normal(0, 5)",  aux = "shape")
+)
+
+mr_predictors <- c(tipZ = "tip_length_mm", sizeZ = "body_size_pc1",
+                   distlekZ = "distlek", areaZ = "areas")
+
+fit_multiple_regression <- function(outcome) {
+  spec <- mr_outcomes[[outcome]]
+  d <- mr_data %>% filter(!is.na(.data[[outcome]]))
+  d$y <- spec$transform(d[[outcome]])
+
+  form <- bf(y ~ tipZ + mi(sizeZ) + distlekZ + mi(areaZ) + Lek, family = spec$family) +
+    bf(sizeZ | mi() ~ Lek) +
+    bf(areaZ | mi() ~ Lek) +
+    set_rescor(FALSE)
+
+  aux_prior <- if (spec$aux == "shape") {
+    prior(gamma(2, 1), class = "shape", resp = "y")
+  } else {
+    prior(exponential(1), class = "sigma", resp = "y")
+  }
+  pri <- c(
+    prior(normal(0, 1), class = "b", resp = "y"),
+    set_prior(spec$intercept, class = "Intercept", resp = "y"),
+    aux_prior,
+    prior(normal(0, 1), class = "b", resp = "sizeZ"),
+    prior(normal(0, 1), class = "Intercept", resp = "sizeZ"),
+    prior(exponential(1), class = "sigma", resp = "sizeZ"),
+    prior(normal(0, 1), class = "b", resp = "areaZ"),
+    prior(normal(0, 1), class = "Intercept", resp = "areaZ"),
+    prior(exponential(1), class = "sigma", resp = "areaZ")
+  )
+
+  fit <- brm(form, data = d, prior = pri,
+             chains = 4, iter = 4000, warmup = 1000, seed = 2013,
+             control = list(adapt_delta = 0.99),
+             file = file.path(model_dir, paste0("multreg_", outcome)))
+
+  draws <- as_draws_df(fit)
+  coef_names <- c(tipZ = "b_y_tipZ", sizeZ = "bsp_y_misizeZ",
+                  distlekZ = "b_y_distlekZ", areaZ = "bsp_y_miareaZ")
+  summary_rows <- bind_rows(lapply(names(coef_names), function(k) {
+    x <- draws[[coef_names[[k]]]]
+    data.frame(outcome = outcome, predictor = mr_predictors[[k]],
+               Estimate = median(x), Q2.5 = unname(quantile(x, 0.025)),
+               Q97.5 = unname(quantile(x, 0.975)), pd = p_direction(x),
+               n = nrow(d))
+  }))
+
+  np <- nuts_params(fit)
+  diag <- posterior::summarise_draws(posterior::as_draws_array(fit), "rhat", "ess_bulk")
+  list(fit = fit, summary = summary_rows,
+       diagnostics = data.frame(outcome = outcome,
+                                divergences = sum(np$Value[np$Parameter == "divergent__"]),
+                                max_rhat = max(diag$rhat, na.rm = TRUE),
+                                min_ess_bulk = min(diag$ess_bulk, na.rm = TRUE)))
+}
+
+mr_results <- lapply(names(mr_outcomes), fit_multiple_regression)
+names(mr_results) <- names(mr_outcomes)
+table_2b <- bind_rows(lapply(mr_results, `[[`, "summary"))
+table_2b_diag <- bind_rows(lapply(mr_results, `[[`, "diagnostics"))
+```
+
+```{r}
+#| label: table-2b-print
+
+knitr::kable(table_2b %>% mutate(across(c(Estimate, Q2.5, Q97.5, pd), ~round(.x, 3))),
+             caption = "Table 2. Bayesian multiple regressions of each aggression outcome on bill-tip length, body size (PC1), distance to lek center and territory area, with lek as a fixed effect. Estimate/Q2.5/Q97.5: posterior median and 95% credible interval of the partial slope (per SD of the predictor; on the log scale for the count and Gamma models, on the SD scale of the outcome for mean intensity). pd: probability of direction.")
+
+knitr::kable(table_2b_diag %>% mutate(max_rhat = round(max_rhat, 3), min_ess_bulk = round(min_ess_bulk)),
+             caption = "Table 2 sampling diagnostics: divergent transitions, largest R-hat and smallest bulk effective sample size over all parameters of each model.")
+```
+
+### Interpretation
+
+::: {.callout-note appearance="simple"}
+- `r credible_2b <- table_2b %>% filter(pd > 0.975); if (nrow(credible_2b) == 0) "No predictor has a credible partial effect (pd > 0.975) on any aggression outcome once the other predictors are held constant." else paste0("Credible partial effects (pd > 0.975): ", paste0(credible_2b$predictor, " on ", credible_2b$outcome, " (Estimate = ", round(credible_2b$Estimate, 2), ", pd = ", round(credible_2b$pd, 3), ")", collapse = "; "), ".")`
+- `r trend_2b <- table_2b %>% filter(pd > 0.90, pd <= 0.975); if (nrow(trend_2b) == 0) "No partial effect shows a directional trend (0.90 < pd <= 0.975)." else paste0("Directional trends (0.90 < pd <= 0.975): ", paste0(trend_2b$predictor, " on ", trend_2b$outcome, " (Estimate = ", round(trend_2b$Estimate, 2), ", pd = ", round(trend_2b$pd, 3), ")", collapse = "; "), ".")`
+- Each slope is a partial effect, so it is less precise than the corresponding single-predictor slope in Table S2, but it estimates the question of interest directly: does a trait predict aggression once the other traits are held constant? With 19 males, these estimates should be read as directional rather than definitive.
+:::
 
 ## Collinearity check: territory area and distance to territory edge
 
@@ -1197,9 +1410,9 @@ knitr::kable(areas_disterr_summary %>% mutate(across(c(Estimate, Q2.5, Q97.5, pd
 
 Territory area and distance to territory edge are near-collinear (posterior `Estimate` = `r round(areas_disterr_summary$Estimate, 2)`, pd = `r round(areas_disterr_summary$pd, 3)`; matches the manuscript's reported Pearson r = 0.98), meaning they are essentially two measurements of the same underlying "territory exposure" dimension. Both therefore predict mean aggression intensity in Table 2, but this should be read as one signal, not two independent confirmations -- a point the manuscript Discussion raises explicitly.
 
-### Model diagnostics: Table 2 flagship model (mandible color value)
+### Model diagnostics: Table S2 flagship model (bill-tip length)
 
-`fit_table2_flagship_mv` is the joint 3-outcome multivariate model for the predictor with the strongest credible relationship left in Table 2 (mandible color value vs. mean aggression intensity); the predictive checks below use its `intensityZ` response (mean aggression intensity).
+`fit_table2_flagship_mv` is the joint 3-outcome multivariate model for bill-tip length, the contact-weapon trait; the predictive checks below use its `timemeanZ` response (mean time per interaction), the outcome with the strongest bill-tip relationship.
 
 ###### Fit summary
 
@@ -1220,8 +1433,8 @@ brmsish::extended_summary(
 ```{r table2-flagship-diag}
 #| include: false
 
-t2_flag <- table_2 %>% filter(predictor == "Mandible.color.value",
-                              outcome == "mean_aggression_intensity")
+t2_flag <- table_2 %>% filter(predictor == "tip_length_mm",
+                              outcome == "Total_time_mean")
 flag_np      <- nuts_params(fit_table2_flagship_mv)
 flag_ndiv    <- sum(flag_np$Value[flag_np$Parameter == "divergent__"])
 flag_diag    <- posterior::summarise_draws(posterior::as_draws_array(fit_table2_flagship_mv),
@@ -1237,13 +1450,13 @@ flag_min_tail   <- min(flag_diag$ess_tail, na.rm = TRUE)
 ### Model summary
 
 - As the most complex model shape in the analysis (a joint multivariate fit across three correlated aggression outcomes), this is the one most worth checking closely: across the four chains there were `r flag_ndiv` divergent transitions, the largest R-hat over all parameters is `r round(flag_max_rhat, 3)`, and the minimum bulk and tail ESS are `r round(flag_min_bulk)` and `r round(flag_min_tail)` respectively (rule of thumb: R-hat <= 1.05 and ESS >= ~400 per parameter).
-- The standardized slope of mandible color value on `intensityZ` is `r round(t2_flag$Estimate, 2)` (95% CI \[`r round(t2_flag$Q2.5, 2)`, `r round(t2_flag$Q97.5, 2)`\], pd = `r round(t2_flag$pd, 3)`, n = `r t2_flag$n`); the interval excludes zero and pd clears the 0.95 threshold used throughout this document.
+- The standardized slope of bill-tip length on `timemeanZ` is `r round(t2_flag$Estimate, 2)` (95% CI \[`r round(t2_flag$Q2.5, 2)`, `r round(t2_flag$Q97.5, 2)`\], pd = `r round(t2_flag$pd, 3)`, n = `r t2_flag$n`).
 - Worth a visual check of the trace plots for the residual-correlation and sigma parameters specifically -- those tend to mix more slowly than the fixed-effect slopes in multivariate brms models, even when overall diagnostics look clean.
 
 ### Interpretation
 
-- Males with higher mandible color values fight at lower mean aggression intensity, even after accounting for lek. This is the clearest individual-level morphological association left in Table 2, and it involves a display trait rather than a weapon.
-- It is one credible result among 44 predictor x outcome comparisons (11 predictors x 4 outcomes) fit with weakly informative priors and no formal multiple-comparison correction, so it is best read as a candidate signaling effect -- display coloration associated with less escalated contests -- rather than a confirmed one, and the sample (n = `r t2_flag$n` males) is small.
+- Males with longer bill tips tend to have shorter aggressive interactions, after accounting for lek: a directional trend rather than a credible effect, consistent with contests against better-armed males being resolved faster.
+- Once traits with low repeatability are excluded (@sec-repeatability), no morphological predictor in Table S2 has a credible relationship (pd > 0.975) with any aggression outcome. The sample (n = `r t2_flag$n` males) is small.
 :::
 
 ###### Prior and posterior predictive checks
@@ -1251,21 +1464,21 @@ flag_min_tail   <- min(flag_diag$ess_tail, na.rm = TRUE)
 ```{r table2-flagship-ppc}
 #| fig-width: 9
 #| fig-height: 4
-#| fig-cap: "Prior (left) and posterior (right) predictive check: Table 2 flagship model (mandible color value), `intensityZ` response."
+#| fig-cap: "Prior (left) and posterior (right) predictive check: Table S2 flagship model (bill-tip length), `timemeanZ` response."
 
-plot_prior_pc(fit_table2_flagship_mv, "table2_flagship_mv", resp = "intensityZ") +
-  plot_post_pc(fit_table2_flagship_mv, "table2_flagship_mv", resp = "intensityZ")
+plot_prior_pc(fit_table2_flagship_mv, "table2_flagship_mv", resp = "timemeanZ") +
+  plot_post_pc(fit_table2_flagship_mv, "table2_flagship_mv", resp = "timemeanZ")
 ```
 
 # Dear Enemy Analyses: Floater vs. Territorial Challengers {#sec-dearenemy}
 
 ## Biological question and rationale
 
-The dear enemy effect predicts that territorial males should respond differently to **familiar territorial neighbors** than to **unfamiliar floaters**, because the outcome of repeated neighbor contests is largely predictable while floater fighting ability is unknown. This section reclassifies every raw interaction record by challenger identity and asks (1) whether the predictors that matter for territorial-neighbor contests differ from those that matter for floater contests, and (2) whether a bird's floater-directed and territorial-directed aggression levels are themselves correlated (they should *not* be, if responses are genuinely context-specific rather than reflecting a fixed aggressive disposition).
+The dear enemy effect predicts that territorial males should respond differently to **territorial neighbors** than to **non-territorial floaters**. Classically this is attributed to familiarity (neighbor contests are predictable), but neighbors and floaters also differ in the threat they pose (floaters are seeking a territory; Temeles 1994) and possibly in how they behave during encounters; floaters are unbanded, so their identity and familiarity to the resident are unknown. This section reclassifies every raw interaction record by opponent class and asks (1) whether the predictors that matter for neighbor contests differ from those that matter for floater contests, and (2) whether a bird's floater-directed and neighbor-directed aggression levels are themselves correlated (they should *not* be, if responses depend on the opponent rather than reflecting a fixed aggressive disposition).
 
 - **Statistical hypothesis:** distance to lek center predicts bout duration specifically against territorial neighbors, not against floaters; and floater-directed and territorial-directed aggression outcomes are uncorrelated within birds.
-- **Variables analyzed:** the four aggression outcomes, recomputed separately for `Floater` (unidentified intruder) and `Territorial` (identified color-banded intruder) interactions, cross-referenced with distance to lek center, bill-tip length, and exposed culmen length.
-- **Statistical method:** distance to lek center is tested with a single combined Bayesian Gamma model on both challenger types at once, with a `distlek x challenger_type` interaction term (lek as an additive fixed effect) -- the interaction coefficient is the formal test of whether the distlek effect differs between floater- and territorial-directed aggression, rather than two separate per-type models compared informally. The remaining Table 3 predictors (bill-tip length and -- territorial-directed only -- exposed culmen length) are each fit as a separate per-type Bayesian Gamma partial regression (lek as a fixed effect), as in the original two-step analysis. A separate Bayesian rank-based regression (no lek term, pooled across leks) tests whether a bird's floater- and territorial-directed outcomes are themselves correlated.
+- **Variables analyzed:** the four aggression outcomes, recomputed separately for `Floater` (unidentified intruder) and `Territorial` (identified color-banded intruder) interactions, cross-referenced with distance to lek center, bill-tip length, exposed culmen length, and the PCA body-size score.
+- **Statistical method:** distance to lek center is tested with a single combined Bayesian Gamma model on both challenger types at once, with a `distlek x challenger_type` interaction term (lek as an additive fixed effect) -- the interaction coefficient is the formal test of whether the distlek effect differs between floater- and territorial-directed aggression, rather than two separate per-type models compared informally. The remaining Table 3 predictors (bill-tip length, the PCA body-size score, and -- territorial-directed only -- exposed culmen length) are each fit as a separate per-type Bayesian Gamma partial regression (lek as a fixed effect), as in the original two-step analysis. A separate Bayesian rank-based regression (no lek term, pooled across leks) tests whether a bird's floater- and territorial-directed outcomes are themselves correlated.
 - **Expected output:** Table 3 and the two dear-enemy Bayesian regressions reported in the manuscript Results.
 
 ```{r}
@@ -1297,7 +1510,7 @@ focal_split <- focal_raw_with_floaters %>%
 
 knitr::kable(as.data.frame(table(focal_split$challenger_type)),
              col.names = c("Challenger type", "n interactions"),
-             caption = "Challenger-type breakdown: 91.4% of interactions involved unidentified floaters, only 8.6% identified territorial neighbors (matches manuscript).")
+             caption = paste0("Challenger-type breakdown: ", round(100 * mean(focal_split$challenger_type == "Floater"), 1), "% of interactions involved unidentified floaters and ", round(100 * mean(focal_split$challenger_type == "Territorial"), 1), "% identified territorial neighbors."))
 
 outcomes_by_type <- focal_split %>%
   group_by(`focal.bird`, Lek, challenger_type) %>%
@@ -1318,7 +1531,7 @@ outcomes_by_type <- focal_split %>%
 # individual.
 split_data <- outcomes_by_type %>%
   left_join(agg %>% select(Color.code, Lek, tip_length_mm,
-                           Exposed.culmen, distlek),
+                           Exposed.culmen, body_size_pc1, distlek),
             by = c("Color.code", "Lek"))
 
 floater_data     <- split_data %>% filter(challenger_type == "Floater")
@@ -1366,8 +1579,8 @@ fit_table3_group <- function(data, predictors, type_label) {
 }
 
 table_3 <- bind_rows(
-  fit_table3_group(floater_data,     c("tip_length_mm"), "Floater"),
-  fit_table3_group(territorial_data, c("tip_length_mm", "Exposed.culmen"), "Territorial")
+  fit_table3_group(floater_data,     c("tip_length_mm", "body_size_pc1"), "Floater"),
+  fit_table3_group(territorial_data, c("tip_length_mm", "Exposed.culmen", "body_size_pc1"), "Territorial")
 )
 ```
 
@@ -1435,7 +1648,7 @@ knitr::kable(distlek_interaction_table %>% mutate(across(c(Estimate, Q2.5, Q97.5
              caption = "Combined Bayesian Gamma model (lek-controlled) testing whether the distance-to-lek-center effect on mean bout duration differs between floater- and territorial-directed aggression, via an explicit interaction term, rather than as two separately fit models.")
 ```
 
-Distance to lek center negatively predicts mean bout duration against territorial neighbors but not against floaters (manuscript's original two-step comparison: partial Spearman r = -0.648, p = 0.012, n = 14 for territorial; r = +0.402, p = 0.110 for floaters) -- exactly the asymmetry the dear enemy effect predicts: familiar neighbors are assessed and resolved quickly by central males, while floater encounters do not benefit from that accumulated familiarity. The interaction term above formally tests this asymmetry in a single model: the distlek_z x challenger_type interaction is credible (posterior `Estimate` = `r round(distlek_interaction_table$Estimate[3], 2)`, 95% CI \[`r round(distlek_interaction_table$Q2.5[3], 2)`, `r round(distlek_interaction_table$Q97.5[3], 2)`\], pd = `r round(distlek_interaction_table$pd[3], 3)`), clearing the pd >= 0.95 threshold used elsewhere in this document despite the smaller territorial-directed sample (n = 14). This formally confirms that the distance-to-lek-center effect genuinely differs between floater- and territorial-directed aggression, rather than the two slopes merely looking different by eye -- the asymmetry central to the dear enemy claim is statistically supported as an interaction, not just as two separately eyeballed relationships.
+Distance to lek center tends to predict mean bout duration against territorial neighbors but not against floaters (manuscript's original two-step comparison: partial Spearman r = -0.648, p = 0.012, n = 14 for territorial; r = +0.402, p = 0.110 for floaters). The interaction term above tests this asymmetry in a single model (posterior `Estimate` = `r round(distlek_interaction_table$Estimate[3], 2)`, 95% CI \[`r round(distlek_interaction_table$Q2.5[3], 2)`, `r round(distlek_interaction_table$Q97.5[3], 2)`\], pd = `r round(distlek_interaction_table$pd[3], 3)`): the interval just reaches zero and pd falls just short of the 0.975 threshold used in this document, so the asymmetry is strongly suggested but not fully credible.
 
 ## Fig. S4: distance-to-lek-center effect on bout duration, by challenger type
 
@@ -1482,7 +1695,7 @@ ggsave(file.path(fig_dir, "FigS4_distlek_challengertype_interaction.tiff"), fig_
        width = 6, height = 5.5, dpi = 300, compression = "lzw")
 ```
 
-**Biological interpretation.** The two fitted lines visibly diverge: bout duration declines with distance to lek center for territorial-directed aggression (orange) but is flat-to-slightly-increasing for floater-directed aggression (teal) -- the interaction term quantified above is what makes this visual divergence a statistically supported claim rather than two curves that merely look different. Central males resolve conflicts with familiar territorial neighbors quickly, in line with the dear-enemy effect, while encounters with unfamiliar floaters show no such distance-dependent de-escalation.
+**Biological interpretation.** The two fitted lines diverge: bout duration declines with distance to lek center for neighbor-directed aggression but is flat-to-slightly-increasing for floater-directed aggression. Central males tend to resolve contests with territorial neighbors quickly, whereas encounters with floaters show no such position-dependent pattern. Whether this reflects familiarity with neighbors, differences in the threat posed by each opponent class, or differences in how neighbors and floaters behave cannot be separated with these data.
 
 ### Model diagnostics: Table 3 flagship model (distance to lek center, floater x territorial interaction)
 
@@ -1513,7 +1726,7 @@ brmsish::extended_summary(
 ### Interpretation
 
 - The interaction is credible (pd = 0.974): distance to lek center predicts bout duration differently against territorial neighbors than against floaters, confirming the dear enemy spatial asymmetry as a formally tested result rather than a suggestive pattern read off two separate models.
-- Biologically, floater-directed aggression is essentially unrelated to a male's centrality (slope near zero, pd = 0.739) -- floaters are unfamiliar, so there is no accumulated relationship for centrality to modulate. Territorial-neighbor-directed aggression, by contrast, becomes reliably faster to resolve as centrality increases (floater-reference slope + interaction ~ -0.34), consistent with central males having more at stake and more history with those specific neighbors to draw on for rapid assessment.
+- Biologically, floater-directed aggression is essentially unrelated to a male's centrality (slope near zero, pd = 0.739), whereas neighbor-directed bouts tend to be shorter for more central males (floater-reference slope + interaction ~ -0.34), consistent with central males having more at stake in contests with the neighbors that border them.
 :::
 
 ###### Prior and posterior predictive checks
@@ -1526,6 +1739,315 @@ brmsish::extended_summary(
 plot_prior_pc(fit_table3_distlek_interaction, "table3_distlek_interaction") +
   plot_post_pc(fit_table3_distlek_interaction, "table3_distlek_interaction")
 ```
+
+## Within-male difference: floater- vs. neighbor-directed aggression {#sec-dearenemy-level}
+
+The dear enemy effect predicts that a territory holder should fight territorial neighbors less than floaters. This section tests the difference between the two opponent classes directly, within males, using every recorded bout rather than per-male summaries.
+
+- **Statistical hypothesis:** bouts against territorial neighbors are shorter and less intense than bouts against floaters, within the same focal male.
+- **Variables analyzed:** for each bout, its duration (s) and its intensity (number of scored display elements and chases in the bout, 0--7), with challenger type (floater vs. territorial neighbor) as the predictor. Several display elements are performed jointly by both males (e.g. perch exchange, side by side; Araya-Salas et al. 2019), so intensity describes the interaction as a whole rather than the focal male alone.
+- **Statistical method:** two Bayesian mixed models with challenger type and lek as fixed effects and, for each focal male, a random intercept and a random challenger-type slope, `outcome ~ challenger_type + Lek + (1 + challenger_type | male)`. The random slope lets the size of the floater--neighbor difference vary among males, so the average effect is estimated within males and its among-male variation is reported. Duration is modeled with a Gamma likelihood (log link) on the raw seconds; the few bouts recorded with a duration of 0 s cannot be modeled with a Gamma likelihood and are excluded. Intensity is a count with many zeros and is modeled with a negative-binomial likelihood (log link). Priors: `normal(0, 1)` on the fixed effects, `normal(5, 2)` (duration) or `normal(0, 2)` (intensity) on the intercept, `exponential(1)` on the random-effect standard deviations, `lkj(2)` on the random-effect correlation, and `gamma(2, 1)` on the shape parameter.
+- **Expected output:** the neighbor/floater ratio of bout duration and of bout intensity (posterior median, 95% credible interval, pd), the among-male standard deviation of that difference, and the number of males whose own estimated difference points in the dear-enemy direction.
+
+```{r}
+#| label: dearenemy-level-models
+#| results: hide
+
+bouts <- focal_split %>%
+  transmute(male = paste(Lek, `focal.bird`, sep = "_"),
+            Lek = factor(Lek),
+            neighbor = as.numeric(challenger_type == "Territorial"),
+            duration = `Total.time..sec.`,
+            intensity = Total)
+
+bouts_duration <- bouts %>% filter(!is.na(duration), duration > 0)
+n_zero_duration <- sum(bouts$duration == 0, na.rm = TRUE)
+
+fit_level_duration <- brm(
+  duration ~ neighbor + Lek + (1 + neighbor | male), data = bouts_duration,
+  family = Gamma(link = "log"),
+  prior = c(prior(normal(0, 1), class = "b"),
+            prior(normal(5, 2), class = "Intercept"),
+            prior(exponential(1), class = "sd"),
+            prior(lkj(2), class = "cor"),
+            prior(gamma(2, 1), class = "shape")),
+  chains = 4, iter = 4000, warmup = 1000, seed = 2013,
+  control = list(adapt_delta = 0.99),
+  file = file.path(model_dir, "dearenemy_level_duration"))
+
+fit_level_intensity <- brm(
+  intensity ~ neighbor + Lek + (1 + neighbor | male), data = bouts,
+  family = negbinomial(),
+  prior = c(prior(normal(0, 1), class = "b"),
+            prior(normal(0, 2), class = "Intercept"),
+            prior(exponential(1), class = "sd"),
+            prior(lkj(2), class = "cor"),
+            prior(gamma(2, 1), class = "shape")),
+  chains = 4, iter = 4000, warmup = 1000, seed = 2013,
+  control = list(adapt_delta = 0.99),
+  file = file.path(model_dir, "dearenemy_level_intensity"))
+
+summarise_level <- function(fit, outcome, data) {
+  draws <- as_draws_df(fit)
+  b <- draws$b_neighbor
+  # Each male's own neighbor effect = population effect + his random slope,
+  # counted only for males that actually had bouts with neighbors (for the
+  # others it is just the population effect).
+  male_slopes <- coef(fit, summary = FALSE)$male[, , "neighbor"]
+  males_with_neighbors <- unique(data$male[data$neighbor == 1])
+  male_medians <- apply(male_slopes[, males_with_neighbors, drop = FALSE], 2, median)
+  np <- nuts_params(fit)
+  diag <- posterior::summarise_draws(posterior::as_draws_array(fit), "rhat", "ess_bulk")
+  data.frame(
+    outcome = outcome,
+    ratio_neighbor_vs_floater = exp(median(b)),
+    Q2.5 = exp(unname(quantile(b, 0.025))), Q97.5 = exp(unname(quantile(b, 0.975))),
+    pd = p_direction(b),
+    sd_among_males = median(draws$sd_male__neighbor),
+    males_lower_with_neighbors  = sum(male_medians < 0),
+    males_higher_with_neighbors = sum(male_medians > 0),
+    males_with_neighbor_bouts   = length(male_medians),
+    bouts = nrow(data),
+    neighbor_bouts = sum(data$neighbor == 1),
+    divergences = sum(np$Value[np$Parameter == "divergent__"]),
+    max_rhat = max(diag$rhat, na.rm = TRUE)
+  )
+}
+
+dearenemy_level_table <- bind_rows(
+  summarise_level(fit_level_duration, "Bout duration (s)", bouts_duration),
+  summarise_level(fit_level_intensity, "Bout intensity (behaviors per bout)", bouts)
+)
+```
+
+```{r}
+#| label: dearenemy-level-print
+
+knitr::kable(dearenemy_level_table %>%
+               mutate(across(c(ratio_neighbor_vs_floater, Q2.5, Q97.5, sd_among_males), ~round(.x, 2)),
+                      pd = round(pd, 3), max_rhat = round(max_rhat, 3)),
+             caption = paste0("Within-male floater vs. neighbor comparison. ratio_neighbor_vs_floater: neighbor-directed bouts as a proportion of floater-directed bouts (e.g. 0.5 = half as long), posterior median with 95% credible interval (Q2.5, Q97.5); pd: probability of direction; sd_among_males: among-male standard deviation of the challenger-type effect (log scale); males_lower/higher_with_neighbors: among males with at least one neighbor bout, the number whose own estimated effect is negative (lower with neighbors) or positive (higher with neighbors). ",
+                              n_zero_duration, " bouts with a recorded duration of 0 s are excluded from the duration model."))
+```
+
+```{r}
+#| label: fig-s5
+#| fig-cap: "Fig. S5. Mean bout duration of each focal male against floaters and against territorial neighbors (males with both bout types). Lines join the two means of the same male."
+#| fig-width: 5
+#| fig-height: 5
+
+paired_means <- bouts_duration %>%
+  group_by(male, Lek, neighbor) %>%
+  summarise(mean_duration = mean(duration), n = n(), .groups = "drop") %>%
+  group_by(male) %>% filter(n_distinct(neighbor) == 2) %>% ungroup() %>%
+  mutate(challenger = factor(ifelse(neighbor == 1, "Neighbor", "Floater"),
+                             levels = c("Floater", "Neighbor")))
+
+fig_S5 <- ggplot(paired_means, aes(x = challenger, y = mean_duration, group = male, color = Lek)) +
+  geom_line(alpha = 0.6) +
+  geom_point(aes(size = n, shape = Lek), alpha = 0.8) +
+  scale_color_manual(values = lek_colors) +
+  scale_shape_manual(values = c(CCL = 16, SUR = 15)) +
+  scale_size_continuous(range = c(1.5, 4), name = "Bouts") +
+  labs(x = "Challenger type", y = "Mean bout duration (s)") +
+  theme_classic(base_size = 13)
+
+fig_S5
+
+ggsave(file.path(fig_dir, "FigS5_floater_vs_neighbor_duration.tiff"), fig_S5,
+       width = 5, height = 5, dpi = 300, compression = "lzw")
+```
+
+```{r}
+#| label: dearenemy-level-behaviors
+
+# Column codes as recorded in the field data; their correspondence to the
+# display elements described in Araya-Salas et al. (2019) is to be confirmed,
+# so codes are shown rather than names.
+behavior_cols <- c(TF = "TF", FL = "FL", PE = "PE", SS = "SS", BP = "BP", GP = "GP",
+                   BS = "BS", CP = "CP", SA = "SA", Chase = "Chase")
+behavior_table <- focal_split %>%
+  group_by(`Challenger type` = challenger_type) %>%
+  summarise(Bouts = n(),
+            `Any scored behavior` = mean(Total > 0),
+            across(all_of(names(behavior_cols)), ~ mean(.x > 0, na.rm = TRUE)),
+            `Mean duration (s)` = mean(`Total.time..sec.`, na.rm = TRUE),
+            .groups = "drop") %>%
+  rename_with(~ behavior_cols[.x], all_of(names(behavior_cols)))
+
+knitr::kable(behavior_table %>% mutate(across(-c(`Challenger type`, Bouts), ~ round(.x, 2))),
+             caption = "Proportion of bouts containing each scored behavior (field-data codes), and mean bout duration, by challenger type (raw data, all bouts).")
+```
+
+### Interpretation
+
+::: {.callout-note appearance="simple"}
+- Within the same males, bouts against territorial neighbors lasted `r round(dearenemy_level_table$ratio_neighbor_vs_floater[1], 2)` times as long as bouts against floaters (95% CI `r round(dearenemy_level_table$Q2.5[1], 2)`--`r round(dearenemy_level_table$Q97.5[1], 2)`, pd = `r round(dearenemy_level_table$pd[1], 3)`); `r dearenemy_level_table$males_lower_with_neighbors[1]` of the `r dearenemy_level_table$males_with_neighbor_bouts[1]` males with neighbor bouts had shorter bouts with neighbors.
+- The same neighbor bouts contained `r round(dearenemy_level_table$ratio_neighbor_vs_floater[2], 2)` times as many scored display elements and chases (95% CI `r round(dearenemy_level_table$Q2.5[2], 2)`--`r round(dearenemy_level_table$Q97.5[2], 2)`, pd = `r round(dearenemy_level_table$pd[2], 3)`; `r dearenemy_level_table$males_higher_with_neighbors[2]` of `r dearenemy_level_table$males_with_neighbor_bouts[2]` males). Neighbor bouts more often included both ritualized display elements and chases (see the table above), whereas most floater bouts contained none of the scored behaviors.
+- Encounters with territorial neighbors are therefore short but intense (displays and chases), whereas encounters with floaters are long but mostly lack scored behaviors. The dear-enemy difference is thus not simply less aggression toward neighbors: neighbor contests are compressed -- quickly resolved, but with more signaling and more escalation per bout -- consistent with neighbors settling contests rapidly through display and brief chases, while floater intrusions are tolerated or monitored for longer with little overt aggression. These patterns could reflect the resident's response to opponent class, the behavior of the opponent itself, or both; floaters may simply engage less. The next section asks a separate question -- whether a male's level of aggression toward one opponent type predicts his level toward the other.
+:::
+
+## Variance partitioning: relational vs. individual sources of aggression {#sec-variance-partitioning}
+
+The analyses above suggest that aggression depends more on the opponent than on fixed attributes of the focal male. This section estimates that directly, by partitioning the variation in bout duration and bout intensity into relational and individual components.
+
+- **Statistical hypothesis:** relational components (opponent class, opponent identity, the specific pair of males) account for more of the variation in aggression than the identity of the focal male.
+- **Variables analyzed:** bout duration (s) and bout intensity (scored behaviors per bout), as in @sec-dearenemy-level.
+- **Statistical method:** two sets of Bayesian mixed models per outcome.
+    - **A. All bouts** (floater and neighbor): `outcome ~ opponent class + Lek + (1 | male) + (1 | male:opponent class)`. Variance is partitioned into opponent class (fixed effect), lek (fixed effect), focal male (a consistent individual tendency across opponent classes), male x opponent class (individual differences in the response to each class), and residual (bout-to-bout) variance.
+    - **B. Neighbor bouts only** (identified opponents): `outcome ~ Lek + (1 | male) + (1 | opponent) + (1 | pair)`, where `pair` is the unordered pair of males. Variance is partitioned into focal male (actor), opponent (partner), pair (relationship-specific), lek, and residual variance -- a social-relations decomposition. Many pairs contributed a single bout, so the pair component is estimated with low precision.
+- Variance components are expressed on the latent (log) scale, as proportions of the total, following Nakagawa et al. (2017): fixed-effect variance is the variance of the linear predictor of each fixed effect; the residual variance is `trigamma(shape)` for the Gamma models and `log(1 + 1/mu + 1/shape)` for the negative-binomial models, with `mu` the mean expected count. Duration excludes 0-s bouts (Gamma likelihood). Priors as in @sec-dearenemy-level, with `exponential(1)` on all random-effect standard deviations.
+- **Expected output:** posterior median (95% CI) of the proportion of variance attributable to each component, for each outcome and model set.
+
+```{r}
+#| label: variance-partitioning-models
+#| results: hide
+
+vp_bouts <- focal_split %>%
+  transmute(male = paste(Lek, `focal.bird`, sep = "_"),
+            opponent = ifelse(challenger_type == "Territorial",
+                              paste(Lek, `Color.code.intruder.male`, sep = "_"), NA_character_),
+            Lek = factor(Lek),
+            neighbor = as.numeric(challenger_type == "Territorial"),
+            duration = `Total.time..sec.`,
+            intensity = Total) %>%
+  mutate(male_class = paste(male, neighbor, sep = "_"),
+         pair = ifelse(is.na(opponent), NA_character_,
+                       ifelse(male < opponent, paste(male, opponent, sep = "-"),
+                              paste(opponent, male, sep = "-"))))
+
+vp_specs <- list(
+  duration  = list(family = Gamma(link = "log"), intercept = "normal(5, 2)",
+                   data = function(d) filter(d, !is.na(duration), duration > 0)),
+  intensity = list(family = negbinomial(), intercept = "normal(0, 2)",
+                   data = function(d) filter(d, !is.na(intensity)))
+)
+
+fit_vp <- function(outcome, set) {
+  spec <- vp_specs[[outcome]]
+  d <- spec$data(vp_bouts)
+  if (set == "B") d <- filter(d, neighbor == 1)
+  d$y <- d[[outcome]]
+  form <- if (set == "A") {
+    y ~ neighbor + Lek + (1 | male) + (1 | male_class)
+  } else {
+    y ~ Lek + (1 | male) + (1 | opponent) + (1 | pair)
+  }
+  brm(form, data = d, family = spec$family,
+      prior = c(prior(normal(0, 1), class = "b"),
+                set_prior(spec$intercept, class = "Intercept"),
+                prior(exponential(1), class = "sd"),
+                prior(gamma(2, 1), class = "shape")),
+      chains = 4, iter = 4000, warmup = 1000, seed = 2013,
+      control = list(adapt_delta = 0.99),
+      file = file.path(model_dir, paste0("varpart_", outcome, "_", set)))
+}
+
+# Latent-scale variance partition (Nakagawa et al. 2017), per posterior draw
+partition_variance <- function(fit, outcome, set) {
+  draws <- as_draws_df(fit)
+  d <- fit$data
+  X <- model.matrix(~ Lek, data = d)
+  var_lek <- apply(as.matrix(draws[, "b_LekSUR", drop = FALSE]), 1,
+                   function(b) var(X[, "LekSUR"] * b))
+  comps <- list(Lek = var_lek)
+  if (set == "A") {
+    comps[["Opponent class"]] <- draws$b_neighbor^2 * var(d$neighbor)
+    comps[["Focal male"]] <- draws$sd_male__Intercept^2
+    comps[["Male x opponent class"]] <- draws$sd_male_class__Intercept^2
+  } else {
+    comps[["Focal male"]] <- draws$sd_male__Intercept^2
+    comps[["Opponent"]] <- draws$sd_opponent__Intercept^2
+    comps[["Pair"]] <- draws$sd_pair__Intercept^2
+  }
+  re_total <- Reduce(`+`, comps[setdiff(names(comps), c("Lek", "Opponent class"))])
+  residual <- if (outcome == "duration") {
+    trigamma(draws$shape)
+  } else {
+    # mean expected count on the response scale, marginal over random effects
+    mean_eta <- draws$b_Intercept + mean(X[, "LekSUR"]) * draws$b_LekSUR +
+      (if (set == "A") mean(d$neighbor) * draws$b_neighbor else 0)
+    mu <- exp(mean_eta + re_total / 2)
+    log(1 + 1 / mu + 1 / draws$shape)
+  }
+  comps[["Residual (bout to bout)"]] <- residual
+  total <- Reduce(`+`, comps)
+  bind_rows(lapply(names(comps), function(k) {
+    prop <- comps[[k]] / total
+    data.frame(outcome = outcome,
+               model = ifelse(set == "A", "A: all bouts", "B: neighbor bouts"),
+               component = k, proportion = median(prop),
+               Q2.5 = unname(quantile(prop, 0.025)), Q97.5 = unname(quantile(prop, 0.975)))
+  })) %>% mutate(n_bouts = nrow(d))
+}
+
+vp_fits <- list()
+vp_table <- list()
+for (o in names(vp_specs)) for (set in c("A", "B")) {
+  key <- paste(o, set, sep = "_")
+  vp_fits[[key]] <- fit_vp(o, set)
+  vp_table[[key]] <- partition_variance(vp_fits[[key]], o, set)
+}
+vp_table <- bind_rows(vp_table)
+
+vp_diag <- bind_rows(lapply(names(vp_fits), function(k) {
+  np <- nuts_params(vp_fits[[k]])
+  dg <- posterior::summarise_draws(posterior::as_draws_array(vp_fits[[k]]), "rhat", "ess_bulk")
+  data.frame(model = k, divergences = sum(np$Value[np$Parameter == "divergent__"]),
+             max_rhat = max(dg$rhat, na.rm = TRUE), min_ess_bulk = min(dg$ess_bulk, na.rm = TRUE))
+}))
+```
+
+```{r}
+#| label: variance-partitioning-print
+
+knitr::kable(vp_table %>% mutate(across(c(proportion, Q2.5, Q97.5), ~round(.x, 3))),
+             caption = "Variance partitioning of bout duration and bout intensity: posterior median proportion of the total latent-scale variance attributable to each component, with 95% credible interval. Model A uses all bouts; model B uses bouts against identified territorial neighbors only.")
+
+knitr::kable(vp_diag %>% mutate(max_rhat = round(max_rhat, 3), min_ess_bulk = round(min_ess_bulk)),
+             caption = "Variance-partitioning models: sampling diagnostics.")
+```
+
+```{r}
+#| label: fig-s6
+#| fig-cap: "Fig. S6. Proportion of the variance in bout duration and bout intensity attributable to each component (posterior median and 95% credible interval). Model A: all bouts; model B: neighbor bouts only."
+#| fig-width: 8
+#| fig-height: 5
+
+fig_S6 <- ggplot(vp_table, aes(x = proportion, y = component, color = model)) +
+  geom_pointrange(aes(xmin = Q2.5, xmax = Q97.5),
+                  position = position_dodge(width = 0.5)) +
+  facet_wrap(~ outcome, labeller = as_labeller(c(duration = "Bout duration",
+                                                   intensity = "Bout intensity"))) +
+  scale_color_manual(values = setNames(mako_pal(2), c("A: all bouts", "B: neighbor bouts"))) +
+  labs(x = "Proportion of variance", y = NULL, color = NULL) +
+  theme_classic(base_size = 12) +
+  theme(legend.position = "bottom")
+
+fig_S6
+
+ggsave(file.path(fig_dir, "FigS6_variance_partitioning.tiff"), fig_S6,
+       width = 8, height = 5, dpi = 300, compression = "lzw")
+```
+
+### Interpretation
+
+```{r}
+#| include: false
+vp_get <- function(o, m, comp, what = "proportion") {
+  x <- vp_table %>% filter(outcome == o, startsWith(model, m), component == comp)
+  round(100 * x[[what]], 1)
+}
+vp_ci <- function(o, m, comp) paste0(vp_get(o, m, comp, "Q2.5"), "--", vp_get(o, m, comp, "Q97.5"), "%")
+```
+
+::: {.callout-note appearance="simple"}
+- **Most of the variation is bout to bout.** Residual variance accounts for `r vp_get("duration", "A", "Residual (bout to bout)")`% of the variation in bout duration and `r vp_get("intensity", "A", "Residual (bout to bout)")`% of the variation in bout intensity (model A): individual bouts differ greatly even for the same male and opponent class.
+- **Opponent class is the clearest structured component.** It explains `r vp_get("intensity", "A", "Opponent class")`% of the variation in intensity (95% CI `r vp_ci("intensity", "A", "Opponent class")`) and `r vp_get("duration", "A", "Opponent class")`% of the variation in duration (`r vp_ci("duration", "A", "Opponent class")`); both intervals exclude zero. Note that the proportion explained by a binary fixed effect also depends on how common each class is: neighbor bouts are only 8% of all bouts, which caps this proportion even though the effect itself is large (@sec-dearenemy-level).
+- **Consistent individual differences are small and uncertain.** The focal-male component (a male's tendency to fight longer or more intensely regardless of opponent class) explains `r vp_get("duration", "A", "Focal male")`% of duration (`r vp_ci("duration", "A", "Focal male")`) and `r vp_get("intensity", "A", "Focal male")`% of intensity (`r vp_ci("intensity", "A", "Focal male")`); the male x opponent-class component is of similar size. Neither is clearly distinguishable from zero, and both are smaller than the opponent-class component for intensity.
+- **Among neighbor bouts, the decomposition is imprecise.** With 71 neighbor bouts and many pairs observed only once, the focal-male, opponent and pair components all have wide intervals. The focal-male component for intensity has the largest point estimate (`r vp_get("intensity", "B", "Focal male")`%, `r vp_ci("intensity", "B", "Focal male")`), suggesting some males may fight neighbors more intensely than others, but the data cannot separate actor, partner and relationship effects with confidence.
+- Overall, opponent class explains a small but clearly non-zero share of the variation, whereas consistent differences among focal males are not clearly detectable. This supports aggression depending on the type of opponent more than on a fixed individual tendency, but most of the variation in individual bouts remains unexplained by either.
+:::
 
 ## Floater- vs. territorial-directed aggression are uncorrelated within birds
 
@@ -1676,11 +2198,11 @@ plot_prior_pc(res_dearenemy_intensity$fit, "dearenemy_intensity") +
   plot_post_pc(res_dearenemy_intensity$fit, "dearenemy_intensity")
 ```
 
-# Territorial Experience / Career-Level Dear Enemy Effect {#sec-experience}
+# Territorial Experience {#sec-experience}
 
 ## Biological question and rationale
 
-If the dear enemy effect reflects accumulated familiarity, it should extend beyond a single season: males who have already held territory in previous years should have had more time to establish stable dominance relationships with their neighbors, and should therefore show progressively lower aggression intensity than first-year territory holders.
+If aggression is modulated by accumulated experience, males that already held a territory in previous years should behave differently from first-year territory holders. Experienced males may have more established boundaries and dominance relationships with their neighbors, more contest experience, or different ages; these explanations are not separable here.
 
 - **Statistical hypothesis:** years of prior territorial experience (before
   2013) negatively predict current mean aggression intensity.
@@ -1733,7 +2255,7 @@ knitr::kable(experience_binary_summary %>% mutate(across(c(Estimate, Q2.5, Q97.5
              caption = "Bayesian rank-based partial regression (lek-controlled): experienced vs. first-year (binary) vs. current mean aggression intensity -- the direct Bayesian analog of the manuscript's Mann-Whitney U test (Fig. S3; manuscript: r = -0.455, p = 0.051).")
 
 knitr::kable(intensity_by_experience %>% mutate(across(where(is.numeric), ~round(.x, 2))),
-             caption = "Mean aggression intensity by prior territorial experience (Experienced: 0.11 +/- 0.13, n = 9; First-year: 0.37 +/- 0.36, n = 11).")
+             caption = "Mean aggression intensity (mean +/- SD) by prior territorial experience.")
 ```
 
 ### Model diagnostics: experience model (binary, targets Fig. S3's reported statistic)
@@ -1764,7 +2286,7 @@ brmsish::extended_summary(
 ### Interpretation
 
 - Experienced territory holders show credibly lower aggression intensity than first-year holders (pd = 0.99), a moderate-to-large effect (standardized difference ~0.50) -- males become less aggressive, not more, as they accumulate time on a territory.
-- This is the career-level expression of the dear enemy effect: with more time to learn which neighbors are genuine threats versus routine, predictable rivals, experienced males appear to de-escalate unnecessary aggressive investment, consistent with the broader hypothesis that this species economizes aggression wherever familiarity allows it.
+- Experienced territory holders fought at lower intensity than first-year holders. This extends opponent-dependent modulation beyond a single season, consistent with males economizing aggression as they accumulate territorial experience; whether this reflects familiarity with neighbors, established boundaries, contest experience or age cannot be separated with these data.
 :::
 
 ###### Prior and posterior predictive checks
@@ -1807,7 +2329,7 @@ ggsave(file.path(fig_dir, "FigS3_experience_vs_intensity.tiff"), fig_S3,
        width = 5, height = 4.5, dpi = 300, compression = "lzw")
 ```
 
-**Biological interpretation.** Experienced males (those holding territory in at least one year before 2013) fight at substantially lower intensity than first-year holders, despite the lek-level control (binary comparison, matching the manuscript's reported Fig. S3 statistic: posterior `Estimate` = `r round(experience_binary_summary$Estimate, 2)`, pd = `r round(experience_binary_summary$pd, 3)`; the continuous years-based version above shows the same direction: `Estimate` = `r round(experience_summary$Estimate, 2)`, pd = `r round(experience_summary$pd, 3)`). This is interpreted in the manuscript as a career-level extension of the dear enemy effect: as an individual's tenure lengthens, accumulated familiarity with the full lek neighborhood progressively de-escalates aggressive interactions across years, not just within a season.
+**Biological interpretation.** Experienced males (those holding territory in at least one year before 2013) fight at substantially lower intensity than first-year holders, despite the lek-level control (binary comparison, matching the manuscript's reported Fig. S3 statistic: posterior `Estimate` = `r round(experience_binary_summary$Estimate, 2)`, pd = `r round(experience_binary_summary$pd, 3)`; the continuous years-based version above shows the same direction: `Estimate` = `r round(experience_summary$Estimate, 2)`, pd = `r round(experience_summary$pd, 3)`). Aggression therefore changes over a male's territorial career rather than being fixed.
 
 # Tenure Analyses: Aggression Predicts Future Territorial Success {#sec-tenure}
 
@@ -1976,60 +2498,45 @@ ggsave(file.path(fig_dir, "Fig1_aggression_vs_tenure.tiff"), fig1,
        width = 6.5, height = 5, dpi = 300, compression = "lzw")
 ```
 
-**Biological interpretation.** Birds that engaged in more aggressive interactions during the 2013 study season went on to hold their territories for more subsequent years, regardless of lek or prior experience (open and filled symbols follow the same trend). Combined with the finding that 91.4% of all recorded interactions involved unidentified floaters (@sec-dearenemy), this suggests that persistence in repelling floater intrusions -- rather than escalation intensity -- is the behavioral currency most closely tied to territorial success in this system.
+**Biological interpretation.** Birds that engaged in more aggressive interactions during the 2013 study season went on to hold their territories for more subsequent years, regardless of lek or prior experience (open and filled symbols follow the same trend). Combined with the finding that `r round(100 * mean(focal_split$challenger_type == "Floater"), 1)`% of all recorded interactions involved unidentified floaters (@sec-dearenemy), this suggests that persistence in repelling floater intrusions -- rather than escalation intensity -- is the behavioral currency most closely tied to territorial success in this system.
 
 # Supplementary Analyses: Morphological Correlation Matrix {#sec-supplementary}
 
 ## Biological question and rationale
 
-Several morphological predictors used in Table 2 (bill-tip length, exposed culmen, bill height, external rectrix length, mandible color, body mass, wing length) could in principle be correlated with one another, which would complicate interpreting them as independent predictors of aggression. This section checks pairwise independence among all morphological variables used elsewhere in the document.
+The morphological predictors used in Tables 2 and S2 (bill-tip length, exposed culmen, body mass and the body-size PCA score) could in principle be correlated with one another, which would complicate interpreting them as independent predictors of aggression. This section checks pairwise independence among them.
 
-- **Statistical hypothesis:** the contact-weapon and display traits of interest (bill-tip length, external rectrix length, mandible color) are statistically independent of one another and of standard body-size measurements.
-- **Variables analyzed:** all seven morphological variables listed above.
-- **Statistical method:** this section is the one deliberate departure from the "Bayesian regression throughout" approach used everywhere else in this document. Rather than a joint multivariate model, this is a classical pairwise Pearson correlation matrix (`stats::cor()`, with per-pair significance/confidence intervals from `cor.test()`) across all 21 pairs among the seven variables -- the direct reproduction of what the manuscript itself reports for this check (e.g. its "r = 0.690, p \< 0.001" for bill height vs. culmen, matched exactly below), rather than a Bayesian analog of it. This is purely a symmetric covariation check among predictors (see @sec-overview) with no outcome variable and no directional claim, so a plain correlation matrix is a natural, simpler fit than treating it as a regression problem -- unlike Table 2/3, the dear-enemy checks, or tenure, where the analogous quantity is a directional predictor -\> aggression-outcome slope. Correlations are pooled across both leks (not lek-adjusted), matching how the manuscript itself reports this check.
-- **Missing data:** several of the seven morphological measurements have a handful of missing values (e.g. `External.rectriz`, `Mandible.color.value`). `cor(..., use = "pairwise.complete.obs")` handles this the standard way for a correlation matrix: each of the 21 pairwise correlations uses whichever birds have *both* of that pair's measurements, rather than requiring every bird to have all eight measurements (a complete-case matrix would drop a bird from all 21 pairs over one missing value -- a real cost at n = 20). `cor.test()` is run the same way, per pair, on that pair's own complete cases, so each pair's sample size (reported alongside its r and p-value) can differ slightly.
-- **Expected output:** Fig. S2 and the specific independence checks quoted in the manuscript text and Fig. S2 legend, reported as Pearson r with a 95% confidence interval and p-value, computed directly from the data rather than quoted as a hardcoded reference value.
+- **Statistical hypothesis:** the contact-weapon trait (bill-tip length) is statistically independent of bill length and of body size.
+- **Variables analyzed:** the four morphological predictors listed above (traits with low repeatability are excluded, @sec-repeatability). Body mass is one of the four traits in the body-size PCA, so those two are correlated by construction.
+- **Statistical method:** this section is the one deliberate departure from the "Bayesian regression throughout" approach used everywhere else in this document. It is a classical pairwise Pearson correlation matrix (`stats::cor()`, with per-pair confidence intervals and p-values from `cor.test()`) across the 6 pairs among the four variables. This is purely a symmetric covariation check among predictors (see @sec-overview) with no outcome variable and no directional claim, so a plain correlation matrix is a natural, simpler fit than a regression model. Correlations are pooled across both leks (not lek-adjusted).
+- **Missing data:** a few birds lack one or more measurements (e.g. the body-size score, which needs all four of its traits). `cor(..., use = "pairwise.complete.obs")` computes each pairwise correlation from whichever birds have *both* measurements, and `cor.test()` is run the same way, so each pair's sample size can differ slightly.
+- **Expected output:** Fig. S2 and the specific independence checks, reported as Pearson r with a 95% confidence interval and p-value.
 
 ```{r}
 #| label: fig-s2-model
 #| results: hide
 
-corr_vars_raw <- agg %>%
-  select(tip_length_mm, Exposed.culmen, bill_height_mm,
-         External.rectriz, Mandible.color.value, Weight,
-         Unflattened.wing.length)
-
 # Valid R names, kept on their original (raw) scale -- Pearson's r is
 # scale-invariant, so no z-scoring/rank transform is needed here the way it
 # is for a regression coefficient elsewhere in this document.
-corr_vars <- corr_vars_raw %>%
+corr_vars <- agg %>%
   transmute(
-    bill_tip       = tip_length_mm,
-    culmen         = Exposed.culmen,
-    bill_height    = bill_height_mm,
-    ext_rectrix    = External.rectriz,
-    mandible_color = Mandible.color.value,
-    body_mass      = Weight,
-    wing_length    = Unflattened.wing.length
+    bill_tip    = tip_length_mm,
+    culmen      = Exposed.culmen,
+    body_mass   = Weight,
+    body_size   = body_size_pc1
   )
 
-resp_vars <- c("bill_tip", "culmen", "bill_height", "ext_rectrix",
-               "mandible_color", "body_mass", "wing_length")
+resp_vars <- names(corr_vars)
 
 display_labels <- c(bill_tip = "Bill tip", culmen = "Culmen",
-                     bill_height = "Bill height", ext_rectrix = "Ext. rectrix",
-                     mandible_color = "Mandible color", body_mass = "Body mass",
-                     wing_length = "Wing length")
+                    body_mass = "Body mass",
+                    body_size = "Body size (PC1)")
 
-# use = "pairwise.complete.obs": each of the 21 correlations is computed
-# from whichever birds have BOTH of that pair's measurements, rather than
-# requiring all seven measurements to be non-missing on every bird (see the
-# "Missing data" note above).
 cor_mat <- cor(corr_vars, use = "pairwise.complete.obs", method = "pearson")
 
-# Per-pair significance and 95% CI (cor() alone gives only the point
-# estimate) via cor.test(), one call per of the 21 pairs, each on that
-# pair's own complete cases.
+# Per-pair 95% CI and p-value (cor() alone gives only the point estimate)
+# via cor.test(), one call per pair, each on that pair's own complete cases.
 pair_list <- combn(resp_vars, 2, simplify = FALSE)
 cor_results <- bind_rows(lapply(pair_list, function(p) {
   v1 <- p[1]; v2 <- p[2]
@@ -2066,7 +2573,7 @@ dimnames(p_mat_display) <- list(display_labels[resp_vars], display_labels[resp_v
 
 ```{r}
 #| label: fig-s2
-#| fig-cap: "Fig. S2. Pairwise Pearson correlation matrix among weapon, display, and standard morphological variables. Non-significant pairs (p >= 0.05) are marked with an X."
+#| fig-cap: "Fig. S2. Pairwise Pearson correlation matrix among the morphological predictors (weapon and body-size traits). Non-significant pairs (p >= 0.05) are marked with an X."
 #| fig-width: 6
 #| fig-height: 6
 
@@ -2085,31 +2592,152 @@ dev.off()
 ```{r}
 #| label: fig-s2-checks
 
-bh_culm  <- get_cor("bill_height", "culmen")
-tip_rect <- get_cor("bill_tip", "ext_rectrix")
-tip_mand <- get_cor("bill_tip", "mandible_color")
+tip_culm <- get_cor("bill_tip", "culmen")
+tip_size <- get_cor("bill_tip", "body_size")
 
 independence_checks <- data.frame(
-  Pair = c("Bill height ~ culmen", "Bill tip ~ external rectrix",
-           "Bill tip ~ mandible color"),
-  r      = c(bh_culm$estimate, tip_rect$estimate, tip_mand$estimate),
-  CI_low  = c(bh_culm$ci_low,  tip_rect$ci_low,  tip_mand$ci_low),
-  CI_high = c(bh_culm$ci_high, tip_rect$ci_high, tip_mand$ci_high),
-  p      = c(bh_culm$p_value, tip_rect$p_value, tip_mand$p_value),
-  n      = c(bh_culm$n, tip_rect$n, tip_mand$n)
+  Pair    = c("Bill tip ~ culmen", "Bill tip ~ body size (PC1)"),
+  r       = c(tip_culm$estimate, tip_size$estimate),
+  CI_low  = c(tip_culm$ci_low,   tip_size$ci_low),
+  CI_high = c(tip_culm$ci_high,  tip_size$ci_high),
+  p       = c(tip_culm$p_value,  tip_size$p_value),
+  n       = c(tip_culm$n, tip_size$n)
 )
 
 knitr::kable(independence_checks %>%
                mutate(across(c(r, CI_low, CI_high), ~round(.x, 3)),
                       p = ifelse(p < 0.001, "<0.001", as.character(round(p, 3)))),
-             caption = "Key independence checks for Fig. S2 / manuscript text: pairwise Pearson r, 95% confidence interval, p-value, and pair-specific n (pairwise-complete), computed directly from the data rather than quoted as a fixed reference value.")
+             caption = "Key independence checks for Fig. S2: pairwise Pearson r, 95% confidence interval, p-value, and pair-specific n (pairwise-complete).")
 ```
 
-**Biological interpretation.** Bill height and culmen length: Pearson r = `r round(bh_culm$estimate, 3)`, 95% CI \[`r round(bh_culm$ci_low, 3)`, `r round(bh_culm$ci_high, 3)`\], p `r ifelse(bh_culm$p_value < 0.001, "< 0.001", paste("=", round(bh_culm$p_value, 3)))`. **This does not match the manuscript's reported r = 0.690, p \< 0.001 for this same pair -- that discrepancy should be checked against the manuscript before this section is trusted.** The leading candidate: `bill_height_mm` and `Exposed.culmen` come from two different measurement sources in this document -- `bill_height_mm` is derived earlier (see `load-raw-data`) from photographic bill-chord measurements (`Bill_morphology_from_pics_2013.xlsx`, `Measurement == "height"`), while `Exposed.culmen` is read directly from `Aggressions_with_charac.csv`, presumably a caliper measurement taken at banding. Two different measurement protocols for what are nominally related bill dimensions would plausibly correlate more weakly than two measurements taken the same way, which may be what the manuscript's own r = 0.690 pair reflects. That is a hypothesis to check against the manuscript's methods, not a confirmed explanation. The other two pairs checked -- bill-tip length vs. external rectrix length (p `r ifelse(tip_rect$p_value < 0.001, "< 0.001", paste("=", round(tip_rect$p_value, 3)))`) and bill-tip length vs. mandible color (p `r ifelse(tip_mand$p_value < 0.001, "< 0.001", paste("=", round(tip_mand$p_value, 3)))`) -- `r if (all(c(tip_rect$p_value, tip_mand$p_value) >= 0.05)) "are both non-significant (p \\>= 0.05), consistent with the contact-weapon trait (bill-tip length) and the display traits (external rectrix length, mandible color) being distinct morphological dimensions rather than redundant measurements of overall body size or bill shape" else "include at least one significant pair (see the table above), so independence of the weapon and display traits should not be claimed without qualification"`.
+**Biological interpretation.** Bill-tip length vs. culmen (p `r ifelse(tip_culm$p_value < 0.001, "< 0.001", paste("=", round(tip_culm$p_value, 3)))`) and vs. body size (p `r ifelse(tip_size$p_value < 0.001, "< 0.001", paste("=", round(tip_size$p_value, 3)))`) `r if (all(c(tip_culm$p_value, tip_size$p_value) >= 0.05)) "are both non-significant (p \\>= 0.05), consistent with the contact-weapon trait being a distinct morphological dimension rather than a by-product of bill length or overall body size" else "include at least one significant pair (see the table above), so independence of the weapon trait from bill length and body size should not be claimed without qualification"`.
+
+# Supplementary Analyses: Trait Repeatability {#sec-repeatability}
+
+## Biological question and rationale
+
+A morphological measurement is only useful as a predictor if it reflects a stable property of the bird rather than measurement error. This section estimates, for each trait, how repeatable it is when the same bird is measured on different days within the same year, which is the information used to choose the traits for the body-size PCA (@sec-body-size-pca).
+
+- **Statistical hypothesis:** morphological traits differ in within-year repeatability.
+- **Variables analyzed:** eleven morphological measurements from the long-term capture database, for every bird-year in which the bird was measured on two or more different days (one capture per bird per day, the first of that day).
+- **Statistical method:** for each trait, a Bayesian linear mixed model on the standardized trait, `trait_z ~ sex + (1 | bird_year)`, with sex (male, female or unknown; see @sec-data-import) as a fixed effect so that differences between the sexes do not inflate the between-individual variance. Repeatability is the adjusted intra-class correlation, `R = var(bird_year) / (var(bird_year) + var(residual))`, computed for every posterior draw. Priors: `normal(0, 1)` on the intercept and sex effects, `exponential(1)` on both standard deviations. Measurer identity is not modeled, so differences between measurers count as measurement error.
+- **Expected output:** a table of repeatability estimates (posterior median and 95% credible interval) per trait.
+
+```{r}
+#| label: repeatability-models
+#| results: hide
+
+rpt_caps <- caps %>%
+  mutate(bird_year = paste(Bird.ID, year, sep = "_")) %>%
+  arrange(Bird.ID, date, Time) %>%
+  group_by(Bird.ID, date) %>% slice(1) %>% ungroup()
+
+priors_rpt <- c(prior(normal(0, 1), class = "Intercept"),
+                prior(normal(0, 1), class = "b"),
+                prior(exponential(1), class = "sd"),
+                prior(exponential(1), class = "sigma"))
+
+template_rpt <- NULL
+repeatability_list <- vector("list", length(morph_traits))
+for (i in seq_along(morph_traits)) {
+  trait <- morph_traits[i]
+  d <- rpt_caps %>%
+    filter(!is.na(.data[[trait]])) %>%
+    group_by(bird_year) %>% filter(n_distinct(date) >= 2) %>% ungroup()
+  d$y <- as.numeric(scale(d[[trait]]))
+  # Sex as 0/1 indicators (reference = male) rather than a factor, so the
+  # model keeps the same shape even for a trait whose repeat-measured birds
+  # are all one sex (an all-zero indicator is then informed by its prior only).
+  d$sex_female  <- as.numeric(d$sex == "f")
+  d$sex_unknown <- as.numeric(d$sex == "unknown")
+
+  fit <- if (is.null(template_rpt)) {
+    brm(y ~ sex_female + sex_unknown + (1 | bird_year), data = d, prior = priors_rpt,
+        chains = 4, iter = 4000, warmup = 1000, seed = 2013,
+        control = list(adapt_delta = 0.99),
+        file = file.path(model_dir, paste0("repeatability_", trait)))
+  } else {
+    update(template_rpt, newdata = d,
+           recompile = needs_recompile(template_rpt),
+           chains = 4, iter = 4000, warmup = 1000, seed = 2013,
+           control = list(adapt_delta = 0.99),
+           file = file.path(model_dir, paste0("repeatability_", trait)))
+  }
+  if (is.null(template_rpt)) template_rpt <- fit
+
+  draws <- as_draws_df(fit)
+  R <- draws$sd_bird_year__Intercept^2 /
+       (draws$sd_bird_year__Intercept^2 + draws$sigma^2)
+  repeatability_list[[i]] <- data.frame(
+    trait = trait, R = median(R),
+    Q2.5 = unname(quantile(R, 0.025)), Q97.5 = unname(quantile(R, 0.975)),
+    bird_years = n_distinct(d$bird_year), birds = n_distinct(d$Bird.ID),
+    measurements = nrow(d))
+}
+
+# Photographic traits (bill-tip length, bill height): repeatability across
+# repeated photographs/measurements of the same bird within a year. These
+# repeats mostly come from the same capture session, so this captures
+# measurement error rather than day-to-day stability.
+photo_reps <- list(
+  tip_length_mm = tip_raw %>%
+    filter(Measurement == "maxila tip", `length (mm)` < 100) %>%
+    transmute(Bird.ID = `Bird ID`, year = Year, value = `length (mm)`),
+  bill_height_mm = chord_raw %>%
+    filter(Measurement == "height") %>%
+    transmute(Bird.ID = ID, year = Year, value = `Length (mm)`)
+)
+photo_list <- vector("list", length(photo_reps))
+for (i in seq_along(photo_reps)) {
+  trait <- names(photo_reps)[i]
+  d <- photo_reps[[i]] %>%
+    filter(!is.na(Bird.ID), !is.na(value)) %>%
+    mutate(bird_year = paste(Bird.ID, year, sep = "_")) %>%
+    group_by(bird_year) %>% filter(n() >= 2) %>% ungroup()
+  d$y <- as.numeric(scale(d$value))
+  # same model shape as above, without sex (sex is not recorded for every
+  # photographed bird); the sex indicators are set to zero so the template's
+  # compiled program can be reused, and their coefficients are then informed
+  # by the prior only
+  d$sex_female <- 0; d$sex_unknown <- 0
+  fit <- update(template_rpt, newdata = d,
+                recompile = needs_recompile(template_rpt),
+                chains = 4, iter = 4000, warmup = 1000, seed = 2013,
+                control = list(adapt_delta = 0.99),
+                file = file.path(model_dir, paste0("repeatability_", trait)))
+  draws <- as_draws_df(fit)
+  R <- draws$sd_bird_year__Intercept^2 /
+       (draws$sd_bird_year__Intercept^2 + draws$sigma^2)
+  photo_list[[i]] <- data.frame(
+    trait = paste0(trait, " (photo)"), R = median(R),
+    Q2.5 = unname(quantile(R, 0.025)), Q97.5 = unname(quantile(R, 0.975)),
+    bird_years = n_distinct(d$bird_year), birds = n_distinct(d$Bird.ID),
+    measurements = nrow(d))
+}
+
+repeatability_table <- bind_rows(c(repeatability_list, photo_list)) %>% arrange(desc(R))
+```
+
+```{r}
+#| label: repeatability-print
+
+knitr::kable(repeatability_table %>% mutate(across(c(R, Q2.5, Q97.5), ~round(.x, 2))),
+             caption = "Table S3. Within-year repeatability of morphological traits (birds measured on two or more days in the same year). R: posterior median of the sex-adjusted repeatability, with its 95% credible interval (Q2.5, Q97.5).")
+```
+
+### Interpretation
+
+::: {.callout-note appearance="simple"}
+- Bill measurements (culmen, bill base width), rectrix lengths and photographic bill-tip length are the most repeatable traits, and flattened wing length is clearly more repeatable than unflattened wing length.
+- Traits whose repeatability credible interval reaches zero -- mean tarsus length, unflattened wing length, caliper and photographic bill height, and mandible color -- are not used as predictors anywhere in this supplement; nor is wing power, which is built on unflattened wing length.
+- Mean tarsus length is essentially not repeatable: measurements of the same bird on different days are nearly unrelated, so most of its variation is measurement error. It is therefore not used in the body-size PCA, and it is not interpreted as a weapon trait anywhere in this supplement.
+- Body mass is only moderately repeatable, as expected for a trait that changes with time of day and recent feeding, but it is retained in the body-size PCA as the standard size measure.
+- Mandible color is not repeatable, although it also has few repeat measurements.
+:::
 
 # Overall Summary {#sec-overall-summary}
 
-The table below collects every statistical test run in this document, its main posterior result(s), and the biological interpretation drawn from it in the manuscript. All numbers are pulled programmatically from the same fitted-model objects used throughout the document (not retyped), so this table always reflects the actual current render.
+The table below collects the main tests in this document, its main posterior result(s), and the biological interpretation drawn from each. All numbers are pulled programmatically from the same fitted-model objects used throughout the document (not retyped), so this table always reflects the actual current render.
 
 ```{r}
 #| label: overall-summary-build
@@ -2119,39 +2747,80 @@ fmt_res <- function(est, lo, hi, pd, n = NA) {
   if (!is.na(n)) core <- paste0(core, ", n = ", n)
   core
 }
+fmt_ratio <- function(row) {
+  sprintf("Neighbor/floater ratio = %.2f [%.2f, %.2f], pd = %.3f; %d bouts, %d males with neighbor bouts",
+          row$ratio_neighbor_vs_floater, row$Q2.5, row$Q97.5, row$pd,
+          row$bouts, row$males_with_neighbor_bouts)
+}
+# Cross-context consistency: posterior probability of at least a moderate
+# positive association (slope > 0.3), in addition to the usual summary.
+p_moderate <- function(fit) {
+  draws <- as_draws_df(fit)
+  slope <- grep("^b_", names(draws), value = TRUE)
+  slope <- setdiff(slope, grep("Intercept|Lek|group", slope, value = TRUE))[1]
+  mean(draws[[slope]] > 0.3)
+}
+p_mod_number    <- p_moderate(fit_dearenemy_number)
+p_mod_intensity <- p_moderate(res_dearenemy_intensity$fit)
 
-t2_flag <- table_2 %>% filter(predictor == "Mandible.color.value", outcome == "mean_aggression_intensity")
+# Table 2: the strongest partial effect, and whether any is credible
+t2b_top <- table_2b %>% arrange(desc(pd)) %>% slice(1)
+n_credible_2b <- sum(table_2b$pd > 0.975)
+
+rep_tip    <- repeatability_table %>% filter(trait == "tip_length_mm (photo)")
+rep_tarsus <- repeatability_table %>% filter(trait == "Mean.tarsus.length")
 
 overall_summary <- data.frame(
+  Level = c(
+    "Relational", "Relational", "Relational", "Relational",
+    "Across contexts", "Across contexts",
+    "Across years", "Individual",
+    "Individual -> future", "Individual -> future",
+    "Measurement"
+  ),
   Test = c(
-    "Dyadic distance-to-lek-center difference (focal - attacker) -> total fighting time, both leks combined (Table S1B)",
-    "Mandible color value -> mean aggression intensity (Table 2, strongest remaining relationship among 44 predictor x outcome comparisons)",
-    "Distance-to-lek-center x challenger-type interaction (Table 3 flagship, floater vs. territorial)",
-    "Interaction frequency: floater- vs. territorial-directed aggression (dear enemy, within-bird)",
-    "Mean bout duration: floater- vs. territorial-directed aggression (dear enemy, within-bird)",
+    "Dyadic: lek-center distance difference (focal - attacker) -> total fighting time, both leks (Table S1B)",
+    "Within males: bout duration, neighbor vs. floater bouts (@sec-dearenemy-level)",
+    "Within males: bout intensity (scored behaviors per bout), neighbor vs. floater bouts (@sec-dearenemy-level)",
+    "Distance to lek center x challenger type -> mean bout duration (Table 3 interaction)",
+    "Consistency: floater-directed vs. neighbor-directed number of interactions, among males",
+    "Consistency: floater-directed vs. neighbor-directed mean bout duration, among males",
     "Prior territorial experience (binary) -> aggression intensity (Fig. S3)",
+    "Multiple regressions: bill tip, body size, distance to lek center and territory area -> each aggression outcome (Table 2)",
     "Territorial tenure: number of interactions in 2013 -> years held after 2013",
-    "Territorial tenure: mean bout duration in 2013 -> years held after 2013"
+    "Territorial tenure: mean bout duration in 2013 -> years held after 2013",
+    "Within-year repeatability of morphological traits (@sec-repeatability)"
   ),
   `Statistical result` = c(
     fmt_res(table_S1$Estimate[1], table_S1$Q2.5[1], table_S1$Q97.5[1], table_S1$pd[1], table_S1$n[1]),
-    fmt_res(t2_flag$Estimate, t2_flag$Q2.5, t2_flag$Q97.5, t2_flag$pd, t2_flag$n),
+    fmt_ratio(dearenemy_level_table[1, ]),
+    fmt_ratio(dearenemy_level_table[2, ]),
     fmt_res(distlek_interaction_table$Estimate[3], distlek_interaction_table$Q2.5[3], distlek_interaction_table$Q97.5[3], distlek_interaction_table$pd[3], distlek_interaction_table$n[3]),
-    fmt_res(dearenemy_table$Estimate[1], dearenemy_table$Q2.5[1], dearenemy_table$Q97.5[1], dearenemy_table$pd[1], dearenemy_table$n[1]),
-    fmt_res(dearenemy_table$Estimate[2], dearenemy_table$Q2.5[2], dearenemy_table$Q97.5[2], dearenemy_table$pd[2], dearenemy_table$n[2]),
+    paste0(fmt_res(dearenemy_table$Estimate[1], dearenemy_table$Q2.5[1], dearenemy_table$Q97.5[1], dearenemy_table$pd[1], dearenemy_table$n[1]),
+           sprintf("; P(slope > 0.3) = %.2f", p_mod_number)),
+    paste0(fmt_res(dearenemy_table$Estimate[2], dearenemy_table$Q2.5[2], dearenemy_table$Q97.5[2], dearenemy_table$pd[2], dearenemy_table$n[2]),
+           sprintf("; P(slope > 0.3) = %.2f", p_mod_intensity)),
     fmt_res(experience_binary_summary$Estimate, experience_binary_summary$Q2.5, experience_binary_summary$Q97.5, experience_binary_summary$pd, experience_binary_summary$n),
+    paste0(n_credible_2b, " of ", nrow(table_2b), " partial effects credible (pd > 0.975); strongest: ",
+           t2b_top$predictor, " -> ", t2b_top$outcome, ", ",
+           fmt_res(t2b_top$Estimate, t2b_top$Q2.5, t2b_top$Q97.5, t2b_top$pd, t2b_top$n)),
     fmt_res(tenure_table$Estimate[1], tenure_table$Q2.5[1], tenure_table$Q97.5[1], tenure_table$pd[1], tenure_table$n[1]),
-    fmt_res(tenure_table$Estimate[2], tenure_table$Q2.5[2], tenure_table$Q97.5[2], tenure_table$pd[2], tenure_table$n[2])
+    fmt_res(tenure_table$Estimate[2], tenure_table$Q2.5[2], tenure_table$Q97.5[2], tenure_table$pd[2], tenure_table$n[2]),
+    sprintf("Bill tip R = %.2f [%.2f, %.2f]; mean tarsus R = %.2f [%.2f, %.2f]",
+            rep_tip$R, rep_tip$Q2.5, rep_tip$Q97.5, rep_tarsus$R, rep_tarsus$Q2.5, rep_tarsus$Q97.5)
   ),
   `Biological interpretation` = c(
-    "More central birds fight longer with their attackers than less central ones, pooling both leks under a shared slope -- supports lek-center occupancy as a contested, actively defended resource.",
-    "Males with higher mandible color values fight at lower mean intensity -- the clearest individual-level morphological association left in Table 2, and a display rather than a weapon trait; one credible result among 44 comparisons, so best read as a candidate signaling effect.",
-    "The distance-to-lek-center effect on bout duration differs credibly between floater- and territorial-directed aggression -- formally confirms the dear-enemy asymmetry: central males resolve familiar (territorial-neighbor) encounters quickly but do not show the same effect with unfamiliar floaters.",
-    "A bird's floater-directed interaction frequency is not credibly related to its territorial-directed interaction frequency -- individuals do not have a fixed 'aggressiveness' that generalizes across opponent type.",
-    "Likewise, floater-directed and territorial-directed bout duration are not credibly related within birds -- reinforces that aggressive behavior is context-specific (who you're fighting) rather than an individual disposition.",
-    "Experienced territory holders fight at lower intensity than first-year holders -- a career-level extension of the dear-enemy effect, in which accumulated neighborhood familiarity de-escalates aggression across years, not just within a season.",
-    "More frequent aggressive interactions in 2013 predict more years of subsequent territory tenure -- consistent with aggressive investment reflecting genuine competitive ability that translates into future success.",
-    "Longer bout duration in 2013 shows the predicted negative (though only marginal) trend with subsequent tenure -- suggestive that efficient, quickly-resolved conflicts (rather than prolonged ones) also contribute to holding a territory longer."
+    "What predicts fighting time between two territory holders is their relative position in the lek: a male fights longer with opponents that are less central than himself -- lek-center occupancy is a contested, actively defended resource.",
+    "Every male with neighbor bouts had shorter bouts with territorial neighbors than with floaters -- a dear-enemy-like asymmetry, measured within males.",
+    "The same neighbor bouts contained more displays and contact chases -- neighbor contests are compressed (short but intense), floater intrusions long but mostly without overt aggression.",
+    "The lek-position effect on bout duration tends to differ between neighbor- and floater-directed bouts; the interval just reaches zero (pd just below 0.975), so this is strong but not fully credible support for a dear-enemy asymmetry linked to lek position.",
+    "A male's aggression toward floaters does not predict his aggression toward neighbors, and a moderate positive association is improbable -- no evidence of a fixed individual 'aggressiveness' across opponent types.",
+    "Likewise for bout duration -- aggression is context-specific (who the opponent is) rather than an individual disposition.",
+    "Experienced territory holders fight at lower intensity than first-year holders -- aggression changes across a male's territorial career rather than being fixed.",
+    "Once the other traits are held constant, no individual trait (weapon, body size, lek position, territory size) credibly predicts a male's overall aggression -- consistent with aggression being shaped by relationships rather than individual attributes.",
+    "More frequent aggressive interactions in 2013 tend to predict more years of later territory tenure (a trend) -- aggressive effort may reflect competitive ability that carries forward.",
+    "Longer bouts in 2013 tend to predict fewer years of later tenure (a trend) -- quickly resolved contests may go with holding a territory longer.",
+    "The bill tip is a reliable measurement, whereas tarsus length is essentially measurement error -- traits with low repeatability were excluded from all analyses."
   ),
   check.names = FALSE
 )
@@ -2161,7 +2830,7 @@ overall_summary <- data.frame(
 #| label: overall-summary-print
 
 knitr::kable(overall_summary,
-             caption = "Overall summary: every Bayesian test run in this supplement, its main posterior result (posterior mean/median Estimate, 95% credible interval, probability of direction [pd], and sample size where applicable), and the biological interpretation drawn from it.")
+             caption = "Overall summary of the main tests in this supplement, grouped by the level at which aggression is examined: relational (between specific opponents or opponent types), across contexts and years within males, and individual attributes. Statistical results are posterior medians with 95% credible intervals and probability of direction (pd), pulled directly from the fitted models.")
 ```
 
 # Session Information {#sec-session}
