@@ -2833,6 +2833,22 @@ knitr::kable(overall_summary,
              caption = "Overall summary of the main tests in this supplement, grouped by the level at which aggression is examined: relational (between specific opponents or opponent types), across contexts and years within males, and individual attributes. Statistical results are posterior medians with 95% credible intervals and probability of direction (pd), pulled directly from the fitted models.")
 ```
 
+```{r}
+#| label: web-figures
+#| include: false
+
+# Web-sized PNG copies of the figures, used on the website's landing page
+# (index.qmd). Regenerated on every render from the TIFF files written above.
+web_dir <- file.path(fig_dir, "web")
+if (!dir.exists(web_dir)) dir.create(web_dir, recursive = TRUE)
+for (f in list.files(fig_dir, pattern = "\\.tiff$", full.names = TRUE)) {
+  img <- magick::image_read(f)
+  img <- magick::image_scale(img, "1400x")
+  magick::image_write(img, file.path(web_dir, sub("\\.tiff$", ".png", basename(f))),
+                      format = "png")
+}
+```
+
 # Session Information {#sec-session}
 
 ```{r}
