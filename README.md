@@ -1,6 +1,6 @@
 # dear_enemy_long_billed_hermit
 
-Territorial aggression in lekking Long-billed Hermits (*Phaethornis longirostris*) at La Selva Biological Station, Costa Rica, 2013: data, code and statistical supplement.
+Agonistic behavior in lekking Long-billed Hermits (*Phaethornis longirostris*) at La Selva Biological Station, Costa Rica, 2013: data, code and statistical analysis.
 
 - **Repository**: <https://github.com/maRce10/dear_enemy_long_billed_hermit>
 - **Website**: <https://marce10.github.io/dear_enemy_long_billed_hermit/>
@@ -14,10 +14,10 @@ Territorial aggression in lekking Long-billed Hermits (*Phaethornis longirostris
     ├── qmd.css, fig_download.html      # styling / figure download buttons
     ├── _freeze/                        # cached chunk outputs used by the site build
     ├── scripts/
-    │   └── stats_v02_brms.qmd          # Bayesian (brms) statistical supplement
+    │   └── stats_v02_brms.qmd          # statistical analysis (brms)
     ├── data/raw/                       # input data
     ├── output/
-    │   ├── figures/                    # figures written by the supplement
+    │   ├── figures/                    # figures written by the analysis
     │   ├── tables/                     # Table S1 exports
     │   └── models/                     # cached brms fits (not tracked)
     ├── manuscript/                     # manuscript versions (.docx)

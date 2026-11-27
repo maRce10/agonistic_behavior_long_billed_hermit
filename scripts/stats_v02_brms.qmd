@@ -1,6 +1,6 @@
 ---
 title: "Opponent status and relative lek position, rather than fixed individual traits, shape agonistic behavior in a lekking hummingbird"
-subtitle: "Reproducible Statistical Supplement: Bayesian (brms) Reanalysis"
+subtitle: "Statistical analysis"
 author: "Marcelo Araya-Salas"
 date: last-modified
 execute:
@@ -12,7 +12,7 @@ editor: visual
 
 # Overview {#sec-overview}
 
-This document reproduces, end to end, every statistical analysis, table, and figure reported in the manuscript on agonistic behavior in lekking Long-billed Hermit hummingbirds (working title: *"Opponent status and relative lek position, rather than fixed individual traits, shape agonistic behavior in a lekking hummingbird"*). It is intended as the Electronic Supplementary Material accompanying the *Behavioral Ecology* submission and is written so that another researcher can follow the logic of each analysis, re-run it against the raw data files, and obtain closely comparable results and figures.
+This document reproduces, end to end, every statistical analysis, table, and figure reported in the manuscript on agonistic behavior in lekking Long-billed Hermit hummingbirds (working title: *"Opponent status and relative lek position, rather than fixed individual traits, shape agonistic behavior in a lekking hummingbird"*). It accompanies the *Behavioral Ecology* submission and is written so that another researcher can follow the logic of each analysis, re-run it against the raw data files, and obtain closely comparable results and figures.
 
 The study examines agonistic behavior in 19 color-banded male Long-billed Hermits (*Phaethornis longirostris*) at two leks (CCL and SUR) at La Selva Biological Station, Costa Rica, during the 2013 breeding season, and integrates these data with a longitudinal life-history database (2010--2021). Two broad questions motivate the analyses below:
 
@@ -38,7 +38,7 @@ This version replaces almost every frequentist hypothesis test in the original s
     \
     One consequence of this document's model-caching design (`file =` plus `brms.file_refit = "on_change"`, @sec-overview below) is worth noting here: several of these priors (e.g. `priors_gamma`, `priors_negbinomial`) are shared, fixed constants reused across many different outcomes via `update(..., recompile = FALSE)`, rather than customized per outcome. This is deliberate, not an oversight -- `recompile = FALSE` reuses the already-compiled Stan program, and the numeric prior values are compiled directly into that program, so a later call in the same reused-template chain cannot actually change them even if a different numeric prior were supplied. Each shared prior is therefore chosen to be reasonable (wide enough to be only weakly informative, not overly diffuse) across the *full* range of outcome scales it gets reused for, rather than finely tuned to any single one of them.
 
-Throughout, effects are reported as a posterior median (`Estimate`), a 95% credible interval (`Q2.5`, `Q97.5`), and the **probability of direction** (`pd`): the proportion of the posterior on the same side of zero as the median. `pd > 0.975` corresponds approximately to a 95% credible interval excluding zero; `pd` between 0.90 and 0.975 indicates a directional trend without full credible-interval exclusion of zero. The manuscript's original frequentist statistic is quoted alongside each Bayesian result purely as a cross-reference for readers comparing this supplement to the published text, not as the object of inference here.
+Throughout, effects are reported as a posterior median (`Estimate`), a 95% credible interval (`Q2.5`, `Q97.5`), and the **probability of direction** (`pd`): the proportion of the posterior on the same side of zero as the median. `pd > 0.975` corresponds approximately to a 95% credible interval excluding zero; `pd` between 0.90 and 0.975 indicates a directional trend without full credible-interval exclusion of zero. The manuscript's original frequentist statistic is quoted alongside each Bayesian result purely as a cross-reference for readers comparing this analysis to the published text, not as the object of inference here.
 
 One cosmetic exception: the dashed trend lines drawn on Figs. 1, 3, and S1 (`geom_smooth(method = "lm", ...)`) remain simple OLS lines. They are a visual guide to the scatterplot only -- the actual inferential claims for those relationships are the `brm()` posteriors reported in the surrounding tables and text, not the line itself.
 
@@ -2729,7 +2729,7 @@ knitr::kable(repeatability_table %>% mutate(across(c(R, Q2.5, Q97.5), ~round(.x,
 
 ::: {.callout-note appearance="simple"}
 - Bill measurements (culmen, bill base width), rectrix lengths and photographic bill-tip length are the most repeatable traits, and flattened wing length is clearly more repeatable than unflattened wing length.
-- Traits whose repeatability credible interval reaches zero -- mean tarsus length, unflattened wing length, caliper and photographic bill height, and mandible color -- are not used as predictors anywhere in this supplement; nor is wing power, which is built on unflattened wing length.
+- Traits whose repeatability credible interval reaches zero -- mean tarsus length, unflattened wing length, caliper and photographic bill height, and mandible color -- are not used as predictors anywhere in this analysis; nor is wing power, which is built on unflattened wing length.
 - Mean tarsus length is essentially not repeatable: measurements of the same bird on different days are nearly unrelated, so most of its variation is measurement error. It is therefore not used in the body-size PCA, and it is not interpreted as a weapon trait anywhere in this supplement.
 - Body mass is only moderately repeatable, as expected for a trait that changes with time of day and recent feeding, but it is retained in the body-size PCA as the standard size measure.
 - Mandible color is not repeatable, although it also has few repeat measurements.
@@ -2830,7 +2830,7 @@ overall_summary <- data.frame(
 #| label: overall-summary-print
 
 knitr::kable(overall_summary,
-             caption = "Overall summary of the main tests in this supplement, grouped by the level at which agonistic behavior is examined: relational (between specific opponents or opponent types), across contexts and years within males, and individual attributes. Statistical results are posterior medians with 95% credible intervals and probability of direction (pd), pulled directly from the fitted models.")
+             caption = "Overall summary of the main tests in this analysis, grouped by the level at which agonistic behavior is examined: relational (between specific opponents or opponent types), across contexts and years within males, and individual attributes. Statistical results are posterior medians with 95% credible intervals and probability of direction (pd), pulled directly from the fitted models.")
 ```
 
 ```{r}

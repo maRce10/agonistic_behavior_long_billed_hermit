@@ -5,7 +5,7 @@ toc: false
 ---
 
 ::: {.alert .alert-info}
-This site holds the statistical supplement and data behind the manuscript on agonistic behavior in Long-billed Hermits (*Phaethornis longirostris*) at two leks (CCL and SUR) at La Selva Biological Station, Costa Rica, 2013.
+This site holds the statistical analysis and data behind the manuscript on agonistic behavior in Long-billed Hermits (*Phaethornis longirostris*) at two leks (CCL and SUR) at La Selva Biological Station, Costa Rica, 2013.
 :::
 
 ::: {.alert .alert-warning}
@@ -57,13 +57,13 @@ Results from 846 agonistic interactions involving 19 color-banded territorial ma
 
 **In short:** males modulate their agonistic behavior according to the opponent (its class and its position relative to their own) rather than expressing a fixed level of agonistic behavior. The neighbor-floater asymmetry is consistent with a dear enemy effect, although differences in familiarity, threat or behavior between the two opponent classes cannot yet be separated.
 
-## Statistical supplement
+## Statistical analysis
 
-The [statistical supplement](scripts/stats_v02_brms.qmd) reproduces, end to end, every analysis, table and figure of the manuscript's Results as Bayesian regressions (`brms` / Stan): dyadic engagement and lek-center position (Table S1, Fig. S1); individual-level effects of bill-tip length, body size (a PCA of repeatable morphological traits) and territory, tested one at a time (Table S2) and jointly in multiple regressions (Table 2); floater versus territorial-neighbor analyses, including a within-male comparison of interaction duration and intensity (Table 3, Figs S4--S5); a partition of the variation in agonistic behavior into opponent-class and individual components (Fig. S6); territorial experience (Fig. S3); agonistic behavior and tenure (Fig. 1); the correlation matrix among predictors (Fig. S2); and the within-year repeatability of morphological traits. Effects are reported as posterior medians, 95% credible intervals and the probability of direction (pd).
+The [statistical analysis](scripts/stats_v02_brms.qmd) reproduces, end to end, every analysis, table and figure of the manuscript's Results as Bayesian regressions (`brms` / Stan): dyadic engagement and lek-center position (Table S1, Fig. S1); individual-level effects of bill-tip length, body size (a PCA of repeatable morphological traits) and territory, tested one at a time (Table S2) and jointly in multiple regressions (Table 2); floater versus territorial-neighbor analyses, including a within-male comparison of interaction duration and intensity (Table 3, Figs S4--S5); a partition of the variation in agonistic behavior into opponent-class and individual components (Fig. S6); territorial experience (Fig. S3); agonistic behavior and tenure (Fig. 1); the correlation matrix among predictors (Fig. S2); and the within-year repeatability of morphological traits. Effects are reported as posterior medians, 95% credible intervals and the probability of direction (pd).
 
 ## Data
 
-Input files are in [`data/raw/`](https://github.com/maRce10/dear_enemy_long_billed_hermit/tree/main/data/raw) of the repository. The supplement resolves all paths from the project root, so it runs as is after cloning.
+Input files are in [`data/raw/`](https://github.com/maRce10/dear_enemy_long_billed_hermit/tree/main/data/raw) of the repository. The analysis resolves all paths from the project root, so it runs as is after cloning.
 
 ---
 

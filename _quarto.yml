@@ -9,14 +9,14 @@ website:
   title: "LBH agonistic behavior"
   site-url: https://marce10.github.io/dear_enemy_long_billed_hermit/
   repo-url: https://github.com/maRce10/dear_enemy_long_billed_hermit
-  description: "Agonistic behavior in lekking Long-billed Hermit hummingbirds -- statistical supplement and data"
+  description: "Agonistic behavior in lekking Long-billed Hermit hummingbirds -- statistical analysis and data"
   navbar:
     background: light
     left:
       - href: index.qmd
         text: Home
       - href: scripts/stats_v02_brms.qmd
-        text: "Statistical supplement (brms)"
+        text: "Statistical analysis"
     right:
       - icon: github
         href: https://github.com/maRce10/dear_enemy_long_billed_hermit
