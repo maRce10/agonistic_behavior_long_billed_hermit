@@ -63,8 +63,8 @@ The [statistical supplement](scripts/stats_v02_brms.qmd) reproduces, end to end,
 
 ## Data
 
-Input files are in [`data/raw/`](https://github.com/maRce10/long-billed_hermit_dear_enemy/tree/main/data/raw) of the repository. The supplement resolves all paths from the project root, so it runs as is after cloning.
+Input files are in [`data/raw/`](https://github.com/maRce10/dear_enemy_long_billed_hermit/tree/main/data/raw) of the repository. The supplement resolves all paths from the project root, so it runs as is after cloning.
 
 ---
 
-Source code and data: [github.com/maRce10/long-billed_hermit_dear_enemy](https://github.com/maRce10/long-billed_hermit_dear_enemy).
+Source code and data: [github.com/maRce10/dear_enemy_long_billed_hermit](https://github.com/maRce10/dear_enemy_long_billed_hermit).

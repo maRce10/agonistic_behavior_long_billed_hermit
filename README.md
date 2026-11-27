@@ -1,9 +1,9 @@
-# long-billed_hermit_dear_enemy
+# dear_enemy_long_billed_hermit
 
 Territorial aggression in lekking Long-billed Hermits (*Phaethornis longirostris*) at La Selva Biological Station, Costa Rica, 2013: data, code and statistical supplement.
 
-- **Repository**: <https://github.com/maRce10/long-billed_hermit_dear_enemy>
-- **Website**: <https://marce10.github.io/long-billed_hermit_dear_enemy/>
+- **Repository**: <https://github.com/maRce10/dear_enemy_long_billed_hermit>
+- **Website**: <https://marce10.github.io/dear_enemy_long_billed_hermit/>
 
 ## Structure
 
