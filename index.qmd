@@ -23,25 +23,25 @@ Results from 846 agonistic interactions involving 19 color-banded territorial ma
 **Agonistic behavior depends on the opponent**
 
 - **Relative lek position.** Two territory holders fought longer when the focal male held a more central territory than his opponent (slope = -0.54, 95% CI -0.94 to -0.13, pd = 0.994; 27 dyads). What mattered was the difference between the two males, not either male's own position. [Details](scripts/stats_v02_brms.qmd#sec-dyadic)
-- **Neighbors vs. floaters.** Within every male, bouts against neighboring territory holders were about half as long as bouts against non-territorial floaters (0.55 times as long, 95% CI 0.38--0.77) but contained five times more display elements and chases (5.0 times, 95% CI 2.2--9.0); all 14 males with neighbor bouts showed both patterns. Neighbor contests were short and intense, floater intrusions long and mostly without display or chases. [Details](scripts/stats_v02_brms.qmd#sec-dearenemy-level)
-- **Lek position x opponent class.** Central males tended to have shorter bouts with neighbors but not with floaters (interaction = -0.43, 95% CI -0.87 to 0.00, pd = 0.974; just short of credible).
+- **Neighbors vs. floaters.** Within every male, interactions with neighboring territory holders were about half as long as interactions with non-territorial floaters (0.55 times as long, 95% CI 0.38--0.77) but contained five times more display elements and chases (5.0 times, 95% CI 2.2--9.0); all 14 males that interacted with neighbors showed both patterns. Neighbor contests were short and intense, floater intrusions long and mostly without display or chases. [Details](scripts/stats_v02_brms.qmd#sec-dearenemy-level)
+- **Lek position x opponent class.** Central males tended to have shorter interactions with neighbors but not with floaters (distance x opponent-class term = -0.43, 95% CI -0.87 to 0.00, pd = 0.974; just short of credible).
 
 ::: {layout-ncol=2}
 ![Relative lek position: two territory holders fought longer when the focal male was more central than his opponent.](output/figures/web/FigS1_dyadic_distlek_combined.png)
 
-![Neighbors vs. floaters: each male's mean bout duration against floaters and against neighbors (lines join the same male).](output/figures/web/FigS5_floater_vs_neighbor_duration.png)
+![Neighbors vs. floaters: each male's mean interaction duration against floaters and against neighbors (lines join the same male).](output/figures/web/FigS5_floater_vs_neighbor_duration.png)
 :::
 
-![Lek position x opponent class: bout duration declined with centrality for neighbor-directed but not for floater-directed bouts.](output/figures/web/FigS4_distlek_challengertype_interaction.png){width=60%}
+![Lek position x opponent class: interaction duration declined with centrality for neighbor-directed but not for floater-directed interactions.](output/figures/web/FigS4_distlek_challengertype_interaction.png){width=60%}
 
 **Agonistic behavior is not a fixed individual trait**
 
 - A male's agonistic behavior toward floaters did not predict his agonistic behavior toward neighbors (pd = 0.65--0.71, n = 14), and a moderate positive association was improbable (posterior probability 0.04--0.06). [Details](scripts/stats_v02_brms.qmd#sec-dearenemy)
-- Opponent class explained a small but clearly non-zero share of the variation in bout intensity (9.6%) and duration (1.8%), whereas consistent differences among males were small and uncertain (2--3.5%). Most variation occurred from bout to bout. [Details](scripts/stats_v02_brms.qmd#sec-variance-partitioning)
+- Opponent class explained a small but clearly non-zero share of the variation in interaction intensity (9.6%) and duration (1.8%), whereas consistent differences among males were small and uncertain (2--3.5%). Most variation occurred among interactions. [Details](scripts/stats_v02_brms.qmd#sec-variance-partitioning)
 - Males with previous territorial experience fought at lower intensity than first-year territory holders (effect = -0.50, 95% CI -0.91 to -0.10, pd = 0.990). [Details](scripts/stats_v02_brms.qmd#sec-experience)
 
 ::: {layout-ncol=2}
-![Variance partitioning: most variation occurs from bout to bout; opponent class explains more than consistent differences among males.](output/figures/web/FigS6_variance_partitioning.png)
+![Variance partitioning: most variation occurs among interactions; opponent class explains more than consistent differences among males.](output/figures/web/FigS6_variance_partitioning.png)
 
 ![Experienced territory holders fought at lower intensity than first-year holders.](output/figures/web/FigS3_experience_vs_intensity.png)
 :::
@@ -59,7 +59,7 @@ Results from 846 agonistic interactions involving 19 color-banded territorial ma
 
 ## Statistical supplement
 
-The [statistical supplement](scripts/stats_v02_brms.qmd) reproduces, end to end, every analysis, table and figure of the manuscript's Results as Bayesian regressions (`brms` / Stan): dyadic engagement and lek-center position (Table S1, Fig. S1); individual-level effects of bill-tip length, body size (a PCA of repeatable morphological traits) and territory, tested one at a time (Table S2) and jointly in multiple regressions (Table 2); floater versus territorial-neighbor analyses, including a within-male comparison of bout duration and intensity (Table 3, Figs S4--S5); a partition of the variation in agonistic behavior into opponent-class and individual components (Fig. S6); territorial experience (Fig. S3); agonistic behavior and tenure (Fig. 1); the correlation matrix among predictors (Fig. S2); and the within-year repeatability of morphological traits. Effects are reported as posterior medians, 95% credible intervals and the probability of direction (pd).
+The [statistical supplement](scripts/stats_v02_brms.qmd) reproduces, end to end, every analysis, table and figure of the manuscript's Results as Bayesian regressions (`brms` / Stan): dyadic engagement and lek-center position (Table S1, Fig. S1); individual-level effects of bill-tip length, body size (a PCA of repeatable morphological traits) and territory, tested one at a time (Table S2) and jointly in multiple regressions (Table 2); floater versus territorial-neighbor analyses, including a within-male comparison of interaction duration and intensity (Table 3, Figs S4--S5); a partition of the variation in agonistic behavior into opponent-class and individual components (Fig. S6); territorial experience (Fig. S3); agonistic behavior and tenure (Fig. 1); the correlation matrix among predictors (Fig. S2); and the within-year repeatability of morphological traits. Effects are reported as posterior medians, 95% credible intervals and the probability of direction (pd).
 
 ## Data
 
