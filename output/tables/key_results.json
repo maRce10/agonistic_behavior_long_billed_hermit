@@ -740,210 +740,308 @@
     "p": 0.367203623374958,
     "n": 542
   },
-  "consistency": [
+  "reaction_norm": [
     {
-      "Estimate": 0.0746500004664568,
-      "Q2.5": -0.42594608275,
-      "Q97.5": 0.56944240375,
-      "pd": 0.618416666666667,
-      "n": 14,
-      "comparison": "Interaction frequency (floater vs. territorial)"
+      "quantity": "Repeatability, floater interactions",
+      "median": 0.130975909697038,
+      "Q2.5": 0.0546422086646577,
+      "Q97.5": 0.278936117112977,
+      "model": "A: character-state",
+      "outcome": "duration",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 533
     },
     {
-      "Estimate": -0.147043749712254,
-      "Q2.5": -0.62477535175,
-      "Q97.5": 0.31013183375,
-      "pd": 0.738083333333333,
-      "n": 14,
-      "comparison": "Mean interaction duration (floater vs. territorial)",
-      "predictor": "intensity_f",
-      "outcome": "intensity_t"
+      "quantity": "Repeatability, neighbor interactions",
+      "median": 0.0697017796962965,
+      "Q2.5": 0.000342347097052342,
+      "Q97.5": 0.349800026371947,
+      "model": "A: character-state",
+      "outcome": "duration",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 533
+    },
+    {
+      "quantity": "Cross-context correlation (floater vs. neighbor)",
+      "median": 0.0083519524,
+      "Q2.5": -0.71621485775,
+      "Q97.5": 0.7527810855,
+      "p_positive": 0.507916666666667,
+      "model": "A: character-state",
+      "outcome": "duration",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 533
+    },
+    {
+      "quantity": "Repeatability, floater interactions",
+      "median": 0.115585714662105,
+      "Q2.5": 0.0465079787992083,
+      "Q97.5": 0.254092723570935,
+      "model": "B: random slope",
+      "outcome": "duration",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 533
+    },
+    {
+      "quantity": "Repeatability, neighbor interactions",
+      "median": 0.142574554548014,
+      "Q2.5": 0.0384247663551769,
+      "Q97.5": 0.413164048059101,
+      "model": "B: random slope",
+      "outcome": "duration",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 533
+    },
+    {
+      "quantity": "Share: fixed effects (opponent class, lek)",
+      "median": 0.0269075050043398,
+      "Q2.5": 0.00487247174390792,
+      "Q97.5": 0.0773884339844973,
+      "model": "B: random slope",
+      "outcome": "duration",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 533
+    },
+    {
+      "quantity": "Share: among males (intercepts, slopes, covariance)",
+      "median": 0.117991059382707,
+      "Q2.5": 0.0497137040555451,
+      "Q97.5": 0.248646663678861,
+      "model": "B: random slope",
+      "outcome": "duration",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 533
+    },
+    {
+      "quantity": "Share: random slopes only",
+      "median": 0.00982958438728645,
+      "Q2.5": 3.61011048708981e-05,
+      "Q97.5": 0.0591704359964195,
+      "model": "B: random slope",
+      "outcome": "duration",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 533
+    },
+    {
+      "quantity": "Share: residual (among interactions)",
+      "median": 0.850607767064886,
+      "Q2.5": 0.711377984891273,
+      "Q97.5": 0.930521587840408,
+      "model": "B: random slope",
+      "outcome": "duration",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 533
+    },
+    {
+      "quantity": "Repeatability, floater interactions",
+      "median": 0.109908695231328,
+      "Q2.5": 0.0117573062092891,
+      "Q97.5": 0.348680358998932,
+      "model": "A: character-state",
+      "outcome": "intensity",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 542
+    },
+    {
+      "quantity": "Repeatability, neighbor interactions",
+      "median": 0.534340576228739,
+      "Q2.5": 0.150890352710471,
+      "Q97.5": 0.864746548203133,
+      "model": "A: character-state",
+      "outcome": "intensity",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 542
+    },
+    {
+      "quantity": "Cross-context correlation (floater vs. neighbor)",
+      "median": 0.446772655,
+      "Q2.5": -0.32042685675,
+      "Q97.5": 0.90246149375,
+      "p_positive": 0.87625,
+      "model": "A: character-state",
+      "outcome": "intensity",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 542
+    },
+    {
+      "quantity": "Repeatability, floater interactions",
+      "median": 0.152916499578849,
+      "Q2.5": 0.0240027713301592,
+      "Q97.5": 0.440018307461627,
+      "model": "B: random slope",
+      "outcome": "intensity",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 542
+    },
+    {
+      "quantity": "Repeatability, neighbor interactions",
+      "median": 0.490463855861014,
+      "Q2.5": 0.169312751760676,
+      "Q97.5": 0.83954733325167,
+      "model": "B: random slope",
+      "outcome": "intensity",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 542
+    },
+    {
+      "quantity": "Share: fixed effects (opponent class, lek)",
+      "median": 0.124501003191266,
+      "Q2.5": 0.0399318458308031,
+      "Q97.5": 0.235478951319184,
+      "model": "B: random slope",
+      "outcome": "intensity",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 542
+    },
+    {
+      "quantity": "Share: among males (intercepts, slopes, covariance)",
+      "median": 0.17227334378865,
+      "Q2.5": 0.0511731781588497,
+      "Q97.5": 0.430016936536605,
+      "model": "B: random slope",
+      "outcome": "intensity",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 542
+    },
+    {
+      "quantity": "Share: random slopes only",
+      "median": 0.0139016174153649,
+      "Q2.5": 2.99206104553805e-05,
+      "Q97.5": 0.107883918845599,
+      "model": "B: random slope",
+      "outcome": "intensity",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 542
+    },
+    {
+      "quantity": "Share: residual (among interactions)",
+      "median": 0.696062308845628,
+      "Q2.5": 0.460442369827081,
+      "Q97.5": 0.829201011110779,
+      "model": "B: random slope",
+      "outcome": "intensity",
+      "n_males": 19,
+      "n_males_neighbor": 14,
+      "n_interactions": 542
     }
   ],
-  "p_moderate": {
-    "number": 0.182583333333333,
-    "duration": 0.0278333333333333
-  },
-  "variance": [
+  "predictability": [
     {
+      "quantity": "Among-male SD of log(shape)",
+      "median": 0.0869093395,
+      "Q2.5": 0.0041653883575,
+      "Q97.5": 0.27886594475,
       "outcome": "duration",
-      "model": "A: all interactions",
-      "component": "Lek",
-      "proportion": 0.00348274782538913,
-      "Q2.5": 7.38121907056265e-06,
-      "Q97.5": 0.037758418582562,
-      "n_bouts": 533
+      "elpd_diff": -1.12807056797449,
+      "elpd_se": 0.82292130483812
     },
     {
-      "outcome": "duration",
-      "model": "A: all interactions",
-      "component": "Opponent class",
-      "proportion": 0.0227395603269163,
-      "Q2.5": 0.00260010303416756,
-      "Q97.5": 0.0625757700302184,
-      "n_bouts": 533
-    },
+      "quantity": "Among-male SD of log(shape)",
+      "median": 2.0516944,
+      "Q2.5": 0.56853767225,
+      "Q97.5": 4.2586550925,
+      "outcome": "intensity",
+      "elpd_diff": 2.57269014040174,
+      "elpd_se": 3.99960870471681
+    }
+  ],
+  "variance_neighbors": [
     {
-      "outcome": "duration",
-      "model": "A: all interactions",
-      "component": "Focal male",
-      "proportion": 0.0244579957383715,
-      "Q2.5": 4.47390978801334e-05,
-      "Q97.5": 0.155692299671153,
-      "n_bouts": 533
-    },
-    {
-      "outcome": "duration",
-      "model": "A: all interactions",
-      "component": "Male x opponent class",
-      "proportion": 0.0868034923674459,
-      "Q2.5": 0.00240194765569542,
-      "Q97.5": 0.212996032772072,
-      "n_bouts": 533
-    },
-    {
-      "outcome": "duration",
-      "model": "A: all interactions",
-      "component": "Residual (among interactions)",
-      "proportion": 0.842933262032792,
-      "Q2.5": 0.707955286168203,
-      "Q97.5": 0.924239719861021,
-      "n_bouts": 533
-    },
-    {
-      "outcome": "duration",
-      "model": "B: interactions with neighbors",
-      "component": "Lek",
-      "proportion": 0.0102312409260438,
-      "Q2.5": 2.31477164554637e-05,
-      "Q97.5": 0.108216687441372,
-      "n_bouts": 56
-    },
-    {
-      "outcome": "duration",
-      "model": "B: interactions with neighbors",
-      "component": "Focal male",
-      "proportion": 0.0420311141961013,
+      "quantity": "Focal male",
+      "median": 0.0420311141961013,
       "Q2.5": 0.000120261349530361,
       "Q97.5": 0.310928296383487,
-      "n_bouts": 56
+      "outcome": "duration",
+      "n_interactions": 56
     },
     {
-      "outcome": "duration",
-      "model": "B: interactions with neighbors",
-      "component": "Opponent",
-      "proportion": 0.0326684012960353,
+      "quantity": "Opponent",
+      "median": 0.0326684012960353,
       "Q2.5": 0.000104419856007545,
       "Q97.5": 0.274299413224201,
-      "n_bouts": 56
+      "outcome": "duration",
+      "n_interactions": 56
     },
     {
-      "outcome": "duration",
-      "model": "B: interactions with neighbors",
-      "component": "Pair",
-      "proportion": 0.017143409744528,
+      "quantity": "Pair",
+      "median": 0.017143409744528,
       "Q2.5": 3.45584678961239e-05,
       "Q97.5": 0.175577323808567,
-      "n_bouts": 56
+      "outcome": "duration",
+      "n_interactions": 56
     },
     {
+      "quantity": "Lek",
+      "median": 0.0102312409260438,
+      "Q2.5": 2.31477164554637e-05,
+      "Q97.5": 0.108216687441372,
       "outcome": "duration",
-      "model": "B: interactions with neighbors",
-      "component": "Residual (among interactions)",
-      "proportion": 0.82712996161921,
+      "n_interactions": 56
+    },
+    {
+      "quantity": "Residual (among interactions)",
+      "median": 0.82712996161921,
       "Q2.5": 0.534623442562179,
       "Q97.5": 0.970637471927581,
-      "n_bouts": 56
+      "outcome": "duration",
+      "n_interactions": 56
     },
     {
-      "outcome": "intensity",
-      "model": "A: all interactions",
-      "component": "Lek",
-      "proportion": 0.0288190138492493,
-      "Q2.5": 9.06774446876329e-05,
-      "Q97.5": 0.138938743939625,
-      "n_bouts": 542
-    },
-    {
-      "outcome": "intensity",
-      "model": "A: all interactions",
-      "component": "Opponent class",
-      "proportion": 0.0979494971290983,
-      "Q2.5": 0.043781728030207,
-      "Q97.5": 0.160274528216736,
-      "n_bouts": 542
-    },
-    {
-      "outcome": "intensity",
-      "model": "A: all interactions",
-      "component": "Focal male",
-      "proportion": 0.146545155612348,
-      "Q2.5": 0.00276427888412678,
-      "Q97.5": 0.433184440194628,
-      "n_bouts": 542
-    },
-    {
-      "outcome": "intensity",
-      "model": "A: all interactions",
-      "component": "Male x opponent class",
-      "proportion": 0.0279568572497761,
-      "Q2.5": 4.88797413470058e-05,
-      "Q97.5": 0.253456331114325,
-      "n_bouts": 542
-    },
-    {
-      "outcome": "intensity",
-      "model": "A: all interactions",
-      "component": "Residual (among interactions)",
-      "proportion": 0.65614806418531,
-      "Q2.5": 0.412822098201448,
-      "Q97.5": 0.794719920018203,
-      "n_bouts": 542
-    },
-    {
-      "outcome": "intensity",
-      "model": "B: interactions with neighbors",
-      "component": "Lek",
-      "proportion": 0.03044900764541,
-      "Q2.5": 6.42327898800858e-05,
-      "Q97.5": 0.239902761033211,
-      "n_bouts": 63
-    },
-    {
-      "outcome": "intensity",
-      "model": "B: interactions with neighbors",
-      "component": "Focal male",
-      "proportion": 0.467400916619803,
+      "quantity": "Focal male",
+      "median": 0.467400916619803,
       "Q2.5": 0.040918521940803,
       "Q97.5": 0.842556406908025,
-      "n_bouts": 63
+      "outcome": "intensity",
+      "n_interactions": 63
     },
     {
-      "outcome": "intensity",
-      "model": "B: interactions with neighbors",
-      "component": "Opponent",
-      "proportion": 0.0295512680528613,
+      "quantity": "Opponent",
+      "median": 0.0295512680528613,
       "Q2.5": 6.00696337740902e-05,
       "Q97.5": 0.331134672885143,
-      "n_bouts": 63
+      "outcome": "intensity",
+      "n_interactions": 63
     },
     {
-      "outcome": "intensity",
-      "model": "B: interactions with neighbors",
-      "component": "Pair",
-      "proportion": 0.0301941746385747,
+      "quantity": "Pair",
+      "median": 0.0301941746385747,
       "Q2.5": 6.21887556465185e-05,
       "Q97.5": 0.4305155483764,
-      "n_bouts": 63
+      "outcome": "intensity",
+      "n_interactions": 63
     },
     {
+      "quantity": "Lek",
+      "median": 0.03044900764541,
+      "Q2.5": 6.42327898800858e-05,
+      "Q97.5": 0.239902761033211,
       "outcome": "intensity",
-      "model": "B: interactions with neighbors",
-      "component": "Residual (among interactions)",
-      "proportion": 0.32694549470598,
+      "n_interactions": 63
+    },
+    {
+      "quantity": "Residual (among interactions)",
+      "median": 0.32694549470598,
       "Q2.5": 0.0842670217643152,
       "Q97.5": 0.662467286109579,
-      "n_bouts": 63
+      "outcome": "intensity",
+      "n_interactions": 63
     }
   ],
   "experience_binary": [

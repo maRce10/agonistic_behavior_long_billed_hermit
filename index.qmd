@@ -25,8 +25,6 @@ f2 <- function(x) sprintf("%.2f", x)
 f3 <- function(x) sprintf("%.3f", x)
 ci <- function(r) paste0(f2(r$Q2.5), " to ", f2(r$Q97.5))
 row_of <- function(tab, ...) { cond <- list(...); keep <- rep(TRUE, nrow(tab)); for (k in names(cond)) keep <- keep & tab[[k]] == cond[[k]]; tab[keep, ][1, ] }
-vp <- function(o, m, comp) { r <- kr$variance[kr$variance$outcome == o & startsWith(kr$variance$model, m) & kr$variance$component == comp, ]; sprintf("%.1f%%", 100 * r$proportion) }
-vp_ci <- function(o, m, comp) { r <- kr$variance[kr$variance$outcome == o & startsWith(kr$variance$model, m) & kr$variance$component == comp, ]; sprintf("%.1f--%.1f%%", 100 * r$Q2.5, 100 * r$Q97.5) }
 lab <- function(pd) ifelse(pd > 0.975, "credible", ifelse(pd >= 0.90, "a trend", "no clear effect"))
 wm_d <- kr$within_male[1, ]; wm_i <- kr$within_male[2, ]
 dint <- kr$distlek_interaction[3, ]
@@ -53,14 +51,21 @@ Results from `r kr$n_interactions` agonistic interactions involving `r kr$n_male
 
 ![Lek position x opponent class: interaction duration and centrality for neighbor-directed and floater-directed interactions.](output/figures/web/FigS4_distlek_challengertype_interaction.png){width=60%}
 
-**Individual consistency and experience**
+**Individual consistency, plasticity and experience**
 
-- Opponent class explained `r vp("intensity", "A", "Opponent class")` of the variation in interaction intensity (`r vp_ci("intensity", "A", "Opponent class")`) and `r vp("duration", "A", "Opponent class")` of the variation in duration (`r vp_ci("duration", "A", "Opponent class")`). Consistent differences among males explained `r vp("intensity", "A", "Focal male")` of intensity (`r vp_ci("intensity", "A", "Focal male")`) but only `r vp("duration", "A", "Focal male")` of duration (`r vp_ci("duration", "A", "Focal male")`). Most variation occurred among interactions. [Details](scripts/stats_v02_brms.qmd#sec-variance-partitioning)
-- A male's interaction frequency and mean duration with floaters did not predict those with neighbors (pd = `r f3(kr$consistency$pd[1])` and `r f3(kr$consistency$pd[2])`, n = `r kr$consistency$n[1]` males). [Details](scripts/stats_v02_brms.qmd#sec-dearenemy)
+```{r}
+#| include: false
+rn <- function(o, m, qty, what = "median") { r <- kr$reaction_norm; r[r$outcome == o & startsWith(r$model, m) & r$quantity == qty, what] }
+rnf <- function(o, m, qty) sprintf("%.2f [%.2f, %.2f]", rn(o, m, qty), rn(o, m, qty, "Q2.5"), rn(o, m, qty, "Q97.5"))
+qr <- "Cross-context correlation (floater vs. neighbor)"
+```
+
+- **Males differ consistently.** Repeatability within floater interactions was `r rnf("duration", "A", "Repeatability, floater interactions")` for duration and `r rnf("intensity", "A", "Repeatability, floater interactions")` for intensity; within neighbor interactions it was `r rnf("duration", "A", "Repeatability, neighbor interactions")` and `r rnf("intensity", "A", "Repeatability, neighbor interactions")`. [Details](scripts/stats_v02_brms.qmd#sec-variance-partitioning)
+- **Whether males differ in how they respond to the opponent class is unresolved.** The correlation between a male's floater and neighbor values was `r rnf("duration", "A", qr)` for duration and `r rnf("intensity", "A", qr)` for intensity (`r rn("duration", "A", qr, "n_males")` males, `r rn("duration", "A", qr, "n_males_neighbor")` with neighbor interactions), and differences among males in their response accounted for about `r sprintf("%.0f", 100 * rn("duration", "B", "Share: random slopes only"))`% of the variance. Most variation occurred among interactions (`r sprintf("%.0f", 100 * rn("duration", "B", "Share: residual (among interactions)"))`% for duration, `r sprintf("%.0f", 100 * rn("intensity", "B", "Share: residual (among interactions)"))`% for intensity). Allowing males to differ in predictability changed out-of-sample predictive accuracy by `r sprintf("%.1f (SE %.1f)", kr$predictability$elpd_diff[1], kr$predictability$elpd_se[1])` for duration and `r sprintf("%.1f (SE %.1f)", kr$predictability$elpd_diff[2], kr$predictability$elpd_se[2])` for intensity (expected log predictive density; positive values would favor it).
 - Males with previous territorial experience fought at lower intensity than first-year territory holders (effect = `r f2(kr$experience_binary$Estimate)`, 95% CI `r ci(kr$experience_binary)`, pd = `r f3(kr$experience_binary$pd)`). [Details](scripts/stats_v02_brms.qmd#sec-experience)
 
 ::: {layout-ncol=2}
-![Variance partitioning of interaction duration and intensity.](output/figures/web/FigS6_variance_partitioning.png)
+![Repeatability of interaction duration and intensity within floater and within neighbor interactions.](output/figures/web/FigS6_variance_partitioning.png)
 
 ![Mean interaction intensity of experienced and first-year territory holders.](output/figures/web/FigS3_experience_vs_intensity.png)
 :::
@@ -71,7 +76,7 @@ Results from `r kr$n_interactions` agonistic interactions involving `r kr$n_male
 - Agonistic behavior in 2013 showed no clear relationship with later territory tenure (number of interactions: pd = `r f3(kr$tenure$pd[1])`; mean duration: pd = `r f3(kr$tenure$pd[2])`). [Details](scripts/stats_v02_brms.qmd#sec-tenure)
 - Bill-tip length is a highly repeatable measurement (R = `r f2(rep_tip$R)`), whereas tarsus length is essentially not repeatable within individuals (R = `r f2(rep_tar$R)`); traits with low repeatability were excluded from all analyses. [Details](scripts/stats_v02_brms.qmd#sec-repeatability)
 
-**In short:** agonistic behavior differs strongly with the opponent's class and with the relative lek position of the two males, males also differ consistently in interaction intensity, and experienced males fight less intensely. None of this requires males to recognize individual opponents: the patterns can arise from the opponent's status or behavior.
+**In short:** agonistic behavior differs strongly with the opponent's class and with the relative lek position of the two males, males also differ consistently in their agonistic behavior, and experienced males fight less intensely. None of this requires males to recognize individual opponents: the patterns can arise from the opponent's status or behavior.
 
 ## Statistical analysis
 

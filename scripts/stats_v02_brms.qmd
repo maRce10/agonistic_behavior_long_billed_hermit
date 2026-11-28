@@ -23,7 +23,7 @@ The document is organized to mirror the manuscript's Results section:
 
 - Dyadic analyses (lek-center position and dyadic engagement; Table S1, Fig. S1)
 - Individual-level analyses: body-size PCA, single-predictor regressions (Table S2) and multiple regressions (Table 2)
-- Floater vs. territorial-neighbor analyses: per-predictor models (Table 3), the lek-position x opponent-class interaction (Fig. S4), the within-male floater vs. neighbor comparison (Fig. S5), variance partitioning (Fig. S6) and cross-context consistency
+- Floater vs. territorial-neighbor analyses: per-predictor models (Table 3), the lek-position x opponent-class interaction (Fig. S4), the within-male floater vs. neighbor comparison (Fig. S5), reaction-norm models of individual consistency, plasticity and predictability (Fig. S6)
 - Territorial experience (Fig. S3)
 - Agonistic behavior-to-tenure analysis (Fig. 1)
 - Supplementary analyses: correlation matrix among morphological predictors (Fig. S2) and within-year repeatability of morphological traits
@@ -1530,7 +1530,7 @@ plot_prior_pc(fit_table2_flagship_mv, "table2_flagship_mv", resp = "timemeanZ") 
 
 The dear enemy effect predicts that territorial males should respond differently to **territorial neighbors** than to **non-territorial floaters**. Classically this is attributed to familiarity (neighbor contests are predictable), but neighbors and floaters also differ in the threat they pose (floaters are seeking a territory; Temeles 1994) and possibly in how they behave during encounters; floaters are unbanded, so their identity and familiarity to the resident are unknown. This section reclassifies every raw interaction record by opponent class and asks (1) whether the predictors that matter for neighbor contests differ from those that matter for floater contests, and (2) whether a bird's floater-directed and neighbor-directed agonistic behavior levels are themselves correlated (they should *not* be, if responses depend on the opponent rather than reflecting a fixed aggressive disposition).
 
-- **Statistical hypothesis:** distance to lek center predicts interaction duration specifically against territorial neighbors, not against floaters; and floater-directed and territorial-directed measures of agonistic behavior are uncorrelated within birds.
+- **Statistical hypothesis:** distance to lek center predicts interaction duration specifically against territorial neighbors, not against floaters; individual consistency and plasticity across opponent classes are estimated in @sec-variance-partitioning.
 - **Variables analyzed:** the four measures of agonistic behavior, recomputed separately for `Floater` (unidentified intruder) and `Territorial` (identified color-banded intruder) interactions, cross-referenced with distance to lek center, bill-tip length, exposed culmen length, and the PCA body-size score.
 - **Statistical method:** distance to lek center is tested with a single combined Bayesian Gamma model on both challenger types at once, with a `distlek x challenger_type` interaction term (lek as an additive fixed effect) -- the interaction coefficient is the formal test of whether the distlek effect differs between floater- and territorial-directed agonistic behavior, rather than two separate per-type models compared informally. The remaining Table 3 predictors (bill-tip length, the PCA body-size score, and -- territorial-directed only -- exposed culmen length) are each fit as a separate per-type Bayesian Gamma partial regression (lek as a fixed effect), as in the original two-step analysis. A separate Bayesian rank-based regression (no lek term, pooled across leks) tests whether a bird's floater- and territorial-directed outcomes are themselves correlated.
 - **Expected output:** Table 3 and the two dear-enemy Bayesian regressions reported in the manuscript Results.
@@ -1957,17 +1957,19 @@ Interaction intensity and duration were essentially uncorrelated (Spearman rho =
 - Encounters with territorial neighbors are therefore short but intense (displays and chases), whereas encounters with floaters are long but mostly lack scored behaviors. The dear-enemy difference is thus not simply less agonistic behavior toward neighbors: neighbor contests are compressed -- quickly resolved, but with more signaling and more escalation per interaction -- consistent with neighbors settling contests rapidly through display and brief chases, while floater intrusions are tolerated or monitored for longer with little overt agonistic behavior. These patterns could reflect the resident's response to opponent class, the behavior of the opponent itself, or both; floaters may simply engage less. The next section asks a separate question -- whether a male's level of agonistic behavior toward one opponent type predicts his level toward the other.
 :::
 
-## Variance partitioning: relational vs. individual sources of agonistic behavior {#sec-variance-partitioning}
+## Reaction norms: plasticity, individual consistency and predictability {#sec-variance-partitioning}
 
-The analyses above suggest that agonistic behavior depends more on the opponent than on fixed attributes of the focal male. This section estimates that directly, by partitioning the variation in interaction duration and interaction intensity into relational and individual components.
+The behavioral reaction norm framework (Dingemanse et al. 2010) separates three ways in which males can differ: in their average agonistic behavior (personality), in how they change it between contexts (plasticity), and in how variable they are from one interaction to the next (predictability). Here the context is the opponent class (floater vs. territorial neighbor). The models follow current recommendations for estimating these components jointly in a single model (Mitchell & Houslay 2021; O'Dea et al. 2022; Schielzeth & Nakagawa 2022) rather than correlating per-male means or predicted random effects in a second step, which ignores their uncertainty (Houslay & Wilson 2017).
 
-- **Statistical hypothesis:** relational components (opponent class, opponent identity, the specific pair of males) account for more of the variation in agonistic behavior than the identity of the focal male.
+- **Statistical hypothesis:** males differ consistently in agonistic behavior (repeatability > 0) and in their response to opponent class (cross-context correlation < 1); males differ in predictability.
 - **Variables analyzed:** interaction duration (s) and interaction intensity (scored behaviors per interaction), as in @sec-dearenemy-level.
-- **Statistical method:** two sets of Bayesian mixed models per outcome.
-    - **A. All interactions** (floater and neighbor): `outcome ~ opponent class + Lek + (1 | male) + (1 | male:opponent class)`. Variance is partitioned into opponent class (fixed effect), lek (fixed effect), focal male (a consistent individual tendency across opponent classes), male x opponent class (individual differences in the response to each class), and residual (among-interaction) variance.
-    - **B. Neighbor interactions only** (identified opponents): `outcome ~ Lek + (1 | male) + (1 | opponent) + (1 | pair)`, where `pair` is the unordered pair of males. Variance is partitioned into focal male (actor), opponent (partner), pair (relationship-specific), lek, and residual variance -- a social-relations decomposition. Many pairs contributed a single interaction, so the pair component is estimated with low precision.
-- Variance components are expressed on the latent (log) scale, as proportions of the total, following Nakagawa et al. (2017): fixed-effect variance is the variance of the linear predictor of each fixed effect; the residual variance is `trigamma(shape)` for the Gamma models and `log(1 + 1/mu + 1/shape)` for the negative-binomial models, with `mu` the mean expected count. Duration excludes 0-s interactions (Gamma likelihood). Priors as in @sec-dearenemy-level, with `exponential(1)` on all random-effect standard deviations.
-- **Expected output:** posterior median (95% CI) of the proportion of variance attributable to each component, for each outcome and model set.
+- **Statistical method:**
+    - **A. Character-state model:** `outcome ~ opponent class + Lek + (0 + opponent class | male)`. It estimates a separate among-male variance for floater and for neighbor interactions and the correlation between a male's floater and neighbor values (cross-context correlation, r). A correlation below 1 means males differ in plasticity. Repeatability within each opponent class is the among-male variance divided by the among-male plus distribution-specific variance, on the latent scale and after removing fixed effects (Nakagawa et al. 2017). With two contexts, this model is equivalent to a random-slope model (Mitchell & Houslay 2021).
+    - **B. Random-slope model:** the within-male model of @sec-dearenemy-level, `outcome ~ neighbor + Lek + (1 + neighbor | male)`. Conditional repeatabilities for each opponent class and the shares of the total latent variance attributable to fixed effects, to among-male differences (intercepts, slopes and their covariance) and to random slopes alone are computed following Schielzeth & Nakagawa (2022).
+    - **C. Predictability:** a double-hierarchical (location-scale) model that adds a random intercept per male to the shape parameter, `shape ~ (1 | male)`, correlated with the among-male effects of model A (O'Dea et al. 2022). It is compared with model A by approximate leave-one-out cross-validation (difference in expected log predictive density, ELPD).
+    - **D. Neighbor interactions only** (identified opponents): `outcome ~ Lek + (1 | male) + (1 | opponent) + (1 | pair)`, where `pair` is the unordered pair of males, partitioning variance into focal male (actor), opponent (partner), pair (relationship) and residual -- a social-relations decomposition. Many pairs contributed a single interaction, so the pair component is imprecise.
+- Distribution-specific variances: `trigamma(shape)` for the Gamma models and `log(1 + 1/mu + 1/shape)` for the negative-binomial models (Nakagawa et al. 2017). Duration excludes 0-s interactions (Gamma likelihood). Priors: `normal(0, 1)` on fixed effects, `exponential(1)` on standard deviations, `lkj(2)` on correlations, `gamma(2, 1)` on the shape parameter, and `normal(0, 1.5)` on the shape intercept of model C.
+- **Expected output:** repeatability per opponent class, cross-context correlation, variance shares, the among-male standard deviation of the shape parameter with its ELPD comparison, and the neighbor-only partition.
 
 ```{r}
 #| label: variance-partitioning-models
@@ -1979,294 +1981,173 @@ vp_bouts <- focal_split %>%
                               paste(Lek, `Color.code.intruder.male`, sep = "_"), NA_character_),
             Lek = factor(Lek),
             neighbor = as.numeric(challenger_type == "Territorial"),
+            class = factor(ifelse(challenger_type == "Territorial", "Neighbor", "Floater"),
+                           levels = c("Floater", "Neighbor")),
             duration = `Total.time..sec.`,
             intensity = Total) %>%
-  mutate(male_class = paste(male, neighbor, sep = "_"),
-         pair = ifelse(is.na(opponent), NA_character_,
+  mutate(pair = ifelse(is.na(opponent), NA_character_,
                        ifelse(male < opponent, paste(male, opponent, sep = "-"),
                               paste(opponent, male, sep = "-"))))
 
 vp_specs <- list(
   duration  = list(family = Gamma(link = "log"), intercept = "normal(5, 2)",
-                   data = function(d) filter(d, !is.na(duration), duration > 0)),
+                   data = function(d) filter(d, !is.na(duration), duration > 0),
+                   rs_fit = fit_level_duration),
   intensity = list(family = negbinomial(), intercept = "normal(0, 2)",
-                   data = function(d) filter(d, !is.na(intensity)))
+                   data = function(d) filter(d, !is.na(intensity)),
+                   rs_fit = fit_level_intensity)
 )
+vp_prior <- function(o, extra = NULL)
+  c(prior(normal(0, 1), class = "b"), set_prior(vp_specs[[o]]$intercept, class = "Intercept"),
+    prior(exponential(1), class = "sd"), extra)
+vp_data <- function(o, neighbors_only = FALSE) {
+  d <- vp_specs[[o]]$data(vp_bouts)
+  if (neighbors_only) d <- filter(d, neighbor == 1)
+  d$y <- d[[o]]
+  d
+}
+fit_rn <- function(form, o, name, extra, neighbors_only = FALSE)
+  brm(form, data = vp_data(o, neighbors_only), family = vp_specs[[o]]$family,
+      prior = vp_prior(o, extra), chains = 4, iter = 4000, warmup = 1000, seed = 2013,
+      control = list(adapt_delta = 0.99), file = file.path(model_dir, name),
+      silent = 2, refresh = 0)
 
-fit_vp <- function(outcome, set) {
-  spec <- vp_specs[[outcome]]
-  d <- spec$data(vp_bouts)
-  if (set == "B") d <- filter(d, neighbor == 1)
-  d$y <- d[[outcome]]
-  form <- if (set == "A") {
-    y ~ neighbor + Lek + (1 | male) + (1 | male_class)
-  } else {
-    y ~ Lek + (1 | male) + (1 | opponent) + (1 | pair)
-  }
-  brm(form, data = d, family = spec$family,
-      prior = c(prior(normal(0, 1), class = "b"),
-                set_prior(spec$intercept, class = "Intercept"),
-                prior(exponential(1), class = "sd"),
-                prior(gamma(2, 1), class = "shape")),
-      chains = 4, iter = 4000, warmup = 1000, seed = 2013,
-      control = list(adapt_delta = 0.99),
-      file = file.path(model_dir, paste0("varpart_", outcome, "_", set)))
+# Distribution-specific latent variance (Nakagawa et al. 2017)
+dist_var <- function(o, shape, eta, v_re)
+  if (o == "duration") trigamma(shape) else log(1 + 1 / exp(eta + v_re / 2) + 1 / shape)
+qsum <- function(x, quantity) data.frame(quantity = quantity, median = median(x),
+                                         Q2.5 = unname(quantile(x, 0.025)),
+                                         Q97.5 = unname(quantile(x, 0.975)))
+
+# A. Character-state model
+cs_summary <- function(fit, o) {
+  dr <- as_draws_df(fit); d <- fit$data
+  vF <- dr$sd_male__classFloater^2; vN <- dr$sd_male__classNeighbor^2
+  r  <- dr$cor_male__classFloater__classNeighbor
+  etaF <- dr$b_Intercept + mean(d$Lek == "SUR") * dr$b_LekSUR
+  etaN <- etaF + dr$b_classNeighbor
+  bind_rows(qsum(vF / (vF + dist_var(o, dr$shape, etaF, vF)), "Repeatability, floater interactions"),
+            qsum(vN / (vN + dist_var(o, dr$shape, etaN, vN)), "Repeatability, neighbor interactions"),
+            qsum(r, "Cross-context correlation (floater vs. neighbor)")) %>%
+    mutate(p_positive = c(NA, NA, mean(r > 0)))
+}
+# B. Random-slope model: conditional repeatability and variance shares
+rs_summary <- function(fit, o) {
+  dr <- as_draws_df(fit); d <- fit$data; x <- d$neighbor
+  s0 <- dr$sd_male__Intercept^2; s1 <- dr$sd_male__neighbor^2
+  s01 <- dr$cor_male__Intercept__neighbor * dr$sd_male__Intercept * dr$sd_male__neighbor
+  V0 <- s0; V1 <- s0 + 2 * s01 + s1
+  eta0 <- dr$b_Intercept + mean(d$Lek == "SUR") * dr$b_LekSUR
+  Vbar <- s0 + 2 * s01 * mean(x) + s1 * (var(x) + mean(x)^2)
+  Vfix <- dr$b_neighbor^2 * var(x) + dr$b_LekSUR^2 * var(as.numeric(d$Lek == "SUR"))
+  Vd   <- dist_var(o, dr$shape, eta0 + mean(x) * dr$b_neighbor, Vbar)
+  Vtot <- Vfix + Vbar + Vd
+  bind_rows(qsum(V0 / (V0 + dist_var(o, dr$shape, eta0, V0)), "Repeatability, floater interactions"),
+            qsum(V1 / (V1 + dist_var(o, dr$shape, eta0 + dr$b_neighbor, V1)), "Repeatability, neighbor interactions"),
+            qsum(Vfix / Vtot, "Share: fixed effects (opponent class, lek)"),
+            qsum(Vbar / Vtot, "Share: among males (intercepts, slopes, covariance)"),
+            qsum(s1 * var(x) / Vtot, "Share: random slopes only"),
+            qsum(Vd / Vtot, "Share: residual (among interactions)")) %>%
+    mutate(p_positive = NA_real_)
 }
 
-# Latent-scale variance partition (Nakagawa et al. 2017), per posterior draw
-partition_variance <- function(fit, outcome, set) {
-  draws <- as_draws_df(fit)
-  d <- fit$data
-  X <- model.matrix(~ Lek, data = d)
-  var_lek <- apply(as.matrix(draws[, "b_LekSUR", drop = FALSE]), 1,
-                   function(b) var(X[, "LekSUR"] * b))
-  comps <- list(Lek = var_lek)
-  if (set == "A") {
-    comps[["Opponent class"]] <- draws$b_neighbor^2 * var(d$neighbor)
-    comps[["Focal male"]] <- draws$sd_male__Intercept^2
-    comps[["Male x opponent class"]] <- draws$sd_male_class__Intercept^2
-  } else {
-    comps[["Focal male"]] <- draws$sd_male__Intercept^2
-    comps[["Opponent"]] <- draws$sd_opponent__Intercept^2
-    comps[["Pair"]] <- draws$sd_pair__Intercept^2
-  }
-  re_total <- Reduce(`+`, comps[setdiff(names(comps), c("Lek", "Opponent class"))])
-  residual <- if (outcome == "duration") {
-    trigamma(draws$shape)
-  } else {
-    # mean expected count on the response scale, marginal over random effects
-    mean_eta <- draws$b_Intercept + mean(X[, "LekSUR"]) * draws$b_LekSUR +
-      (if (set == "A") mean(d$neighbor) * draws$b_neighbor else 0)
-    mu <- exp(mean_eta + re_total / 2)
-    log(1 + 1 / mu + 1 / draws$shape)
-  }
-  comps[["Residual (among interactions)"]] <- residual
+cs_fits <- list(); dh_fits <- list(); nb_fits <- list()
+rn_table <- list(); pred_table <- list(); vp_table <- list()
+for (o in names(vp_specs)) {
+  cs_fits[[o]] <- fit_rn(y ~ class + Lek + (0 + class | male), o, paste0("charstate_", o),
+                         c(prior(lkj(2), class = "cor"), prior(gamma(2, 1), class = "shape")))
+  dh_fits[[o]] <- fit_rn(bf(y ~ class + Lek + (0 + class | p | male), shape ~ (1 | p | male)),
+                         o, paste0("dhglm_", o),
+                         c(prior(lkj(2), class = "cor"),
+                           prior(normal(0, 1.5), class = "Intercept", dpar = "shape"),
+                           prior(exponential(1), class = "sd", dpar = "shape")))
+  nb_fits[[o]] <- fit_rn(y ~ Lek + (1 | male) + (1 | opponent) + (1 | pair), o,
+                         paste0("varpart_", o, "_B"), prior(gamma(2, 1), class = "shape"),
+                         neighbors_only = TRUE)
+  rn_table[[o]] <- bind_rows(cs_summary(cs_fits[[o]], o) %>% mutate(model = "A: character-state"),
+                             rs_summary(vp_specs[[o]]$rs_fit, o) %>% mutate(model = "B: random slope")) %>%
+    mutate(outcome = o, n_males = n_distinct(cs_fits[[o]]$data$male),
+           n_males_neighbor = n_distinct(cs_fits[[o]]$data$male[cs_fits[[o]]$data$class == "Neighbor"]),
+           n_interactions = nrow(cs_fits[[o]]$data))
+  l_cs <- loo(cs_fits[[o]]); l_dh <- loo(dh_fits[[o]])
+  dd <- l_dh$pointwise[, "elpd_loo"] - l_cs$pointwise[, "elpd_loo"]
+  pred_table[[o]] <- qsum(as_draws_df(dh_fits[[o]])$sd_male__shape_Intercept,
+                          "Among-male SD of log(shape)") %>%
+    mutate(outcome = o, elpd_diff = sum(dd), elpd_se = sqrt(length(dd)) * sd(dd))
+  dr <- as_draws_df(nb_fits[[o]])
+  comps <- list(`Focal male` = dr$sd_male__Intercept^2, Opponent = dr$sd_opponent__Intercept^2,
+                Pair = dr$sd_pair__Intercept^2)
+  re_total <- Reduce(`+`, comps)
+  Xl <- as.numeric(nb_fits[[o]]$data$Lek == "SUR")
+  comps$Lek <- dr$b_LekSUR^2 * var(Xl)
+  comps$`Residual (among interactions)` <- dist_var(o, dr$shape, dr$b_Intercept + mean(Xl) * dr$b_LekSUR, re_total)
   total <- Reduce(`+`, comps)
-  bind_rows(lapply(names(comps), function(k) {
-    prop <- comps[[k]] / total
-    data.frame(outcome = outcome,
-               model = ifelse(set == "A", "A: all interactions", "B: interactions with neighbors"),
-               component = k, proportion = median(prop),
-               Q2.5 = unname(quantile(prop, 0.025)), Q97.5 = unname(quantile(prop, 0.975)))
-  })) %>% mutate(n_bouts = nrow(d))
+  vp_table[[o]] <- bind_rows(lapply(names(comps), function(k) qsum(comps[[k]] / total, k))) %>%
+    mutate(outcome = o, n_interactions = nrow(nb_fits[[o]]$data))
 }
-
-vp_fits <- list()
-vp_table <- list()
-for (o in names(vp_specs)) for (set in c("A", "B")) {
-  key <- paste(o, set, sep = "_")
-  vp_fits[[key]] <- fit_vp(o, set)
-  vp_table[[key]] <- partition_variance(vp_fits[[key]], o, set)
-}
-vp_table <- bind_rows(vp_table)
-
-vp_diag <- bind_rows(lapply(names(vp_fits), function(k) {
-  np <- nuts_params(vp_fits[[k]])
-  dg <- posterior::summarise_draws(posterior::as_draws_array(vp_fits[[k]]), "rhat", "ess_bulk")
-  data.frame(model = k, divergences = sum(np$Value[np$Parameter == "divergent__"]),
-             max_rhat = max(dg$rhat, na.rm = TRUE), min_ess_bulk = min(dg$ess_bulk, na.rm = TRUE))
-}))
+rn_table <- bind_rows(rn_table); pred_table <- bind_rows(pred_table); vp_table <- bind_rows(vp_table)
+rn_diag <- bind_rows(lapply(names(vp_specs), function(o) data.frame(
+  outcome = o, model = c("A: character-state", "C: predictability (location-scale)", "D: neighbors only"),
+  diagnostics = c(diag_text(cs_fits[[o]]), diag_text(dh_fits[[o]]), diag_text(nb_fits[[o]])))))
+rn_get <- function(o, m, qty, what = "median")
+  rn_table %>% filter(outcome == o, startsWith(model, m), quantity == qty) %>% pull(what)
+rn_fmt <- function(o, m, qty) sprintf("%.2f [%.2f, %.2f]", rn_get(o, m, qty), rn_get(o, m, qty, "Q2.5"), rn_get(o, m, qty, "Q97.5"))
+vp_get <- function(o, comp, what = "median") round(100 * (vp_table %>% filter(outcome == o, quantity == comp) %>% pull(what)), 1)
+vp_ci <- function(o, comp) paste0(vp_get(o, comp, "Q2.5"), "--", vp_get(o, comp, "Q97.5"), "%")
 ```
 
 ```{r}
 #| label: variance-partitioning-print
 
-knitr::kable(vp_table %>% mutate(across(c(proportion, Q2.5, Q97.5), ~round(.x, 3))),
-             caption = "Variance partitioning of interaction duration and interaction intensity: posterior median proportion of the total latent-scale variance attributable to each component, with 95% credible interval. Model A uses all interactions; model B uses interactions against identified territorial neighbors only.")
+knitr::kable(rn_table %>% select(outcome, model, quantity, median, Q2.5, Q97.5, p_positive, n_males) %>%
+               mutate(across(c(median, Q2.5, Q97.5, p_positive), ~round(.x, 3))),
+             caption = "Reaction-norm components of interaction duration and intensity: repeatability within each opponent class (latent scale, after removing fixed effects), cross-context correlation between a male's floater and neighbor values (p_positive: posterior probability that it is positive) and, for the random-slope model, shares of the total latent variance. Posterior medians with 95% credible intervals.")
 
-knitr::kable(vp_diag %>% mutate(max_rhat = round(max_rhat, 3), min_ess_bulk = round(min_ess_bulk)),
-             caption = "Variance-partitioning models: sampling diagnostics.")
+knitr::kable(pred_table %>% select(outcome, quantity, median, Q2.5, Q97.5, elpd_diff, elpd_se) %>%
+               mutate(across(c(median, Q2.5, Q97.5, elpd_diff, elpd_se), ~round(.x, 2))),
+             caption = "Predictability: among-male standard deviation of the log shape parameter in the location-scale model, and the difference in expected log predictive density between the location-scale and the character-state model (positive values favor the location-scale model).")
+
+knitr::kable(vp_table %>% select(outcome, quantity, median, Q2.5, Q97.5, n_interactions) %>%
+               mutate(across(c(median, Q2.5, Q97.5), ~round(.x, 3))),
+             caption = "Interactions with neighbors only: proportion of the total latent-scale variance attributable to focal male, opponent, pair, lek and residual variation (posterior medians with 95% credible intervals).")
+
+knitr::kable(rn_diag, caption = "Reaction-norm models: sampling diagnostics.")
 ```
 
 ```{r}
 #| label: fig-s6
-#| fig-cap: "Fig. S6. Proportion of the variance in interaction duration and interaction intensity attributable to each component (posterior median and 95% credible interval). Model A: all interactions; model B: interactions with neighbors only."
+#| fig-cap: "Fig. S6. Repeatability of interaction duration and interaction intensity within floater and within neighbor interactions (posterior medians and 95% credible intervals), estimated with the character-state model (A) and as conditional repeatability from the random-slope model (B)."
 #| fig-width: 8
-#| fig-height: 5
+#| fig-height: 4
 
-fig_S6 <- ggplot(vp_table, aes(x = proportion, y = component, color = model)) +
-  geom_pointrange(aes(xmin = Q2.5, xmax = Q97.5),
-                  position = position_dodge(width = 0.5)) +
+fig_S6 <- rn_table %>%
+  filter(startsWith(quantity, "Repeatability")) %>%
+  mutate(class = sub("Repeatability, ", "", quantity)) %>%
+  ggplot(aes(x = median, y = class, color = model)) +
+  geom_pointrange(aes(xmin = Q2.5, xmax = Q97.5), position = position_dodge(width = 0.5)) +
   facet_wrap(~ outcome, labeller = as_labeller(c(duration = "Interaction duration",
                                                    intensity = "Interaction intensity"))) +
-  scale_color_manual(values = setNames(mako_pal(2), c("A: all interactions", "B: interactions with neighbors"))) +
-  labs(x = "Proportion of variance", y = NULL, color = NULL) +
+  scale_color_manual(values = setNames(mako_pal(2), c("A: character-state", "B: random slope"))) +
+  coord_cartesian(xlim = c(0, 1)) +
+  labs(x = "Repeatability (among-male share of latent variance)", y = NULL, color = NULL) +
   theme_classic(base_size = 12) +
   theme(legend.position = "bottom")
 
 fig_S6
 
 ggsave(file.path(fig_dir, "FigS6_variance_partitioning.tiff"), fig_S6,
-       width = 8, height = 5, dpi = 300, compression = "lzw")
+       width = 8, height = 4, dpi = 300, compression = "lzw")
 ```
 
 ### Interpretation
-
-```{r}
-#| include: false
-vp_get <- function(o, m, comp, what = "proportion") {
-  x <- vp_table %>% filter(outcome == o, startsWith(model, m), component == comp)
-  round(100 * x[[what]], 1)
-}
-vp_ci <- function(o, m, comp) paste0(vp_get(o, m, comp, "Q2.5"), "--", vp_get(o, m, comp, "Q97.5"), "%")
-```
 
 ::: {.callout-note appearance="simple"}
-- **Most of the variation occurs among interactions.** Residual variance accounts for `r vp_get("duration", "A", "Residual (among interactions)")`% of the variation in interaction duration and `r vp_get("intensity", "A", "Residual (among interactions)")`% of the variation in interaction intensity (model A): individual interactions differ greatly even for the same male and opponent class.
-- **Opponent class is the clearest structured component.** It explains `r vp_get("intensity", "A", "Opponent class")`% of the variation in intensity (95% CI `r vp_ci("intensity", "A", "Opponent class")`) and `r vp_get("duration", "A", "Opponent class")`% of the variation in duration (`r vp_ci("duration", "A", "Opponent class")`); the lower limits of the intervals are `r vp_get("intensity", "A", "Opponent class", "Q2.5")`% and `r vp_get("duration", "A", "Opponent class", "Q2.5")`%. Note that the proportion explained by a binary fixed effect also depends on how common each class is: interactions with neighbors are only `r round(100 * mean(vp_bouts$neighbor))`% of all interactions, which caps this proportion even though the effect itself is large (@sec-dearenemy-level).
-- **Consistent individual differences.** The focal-male component (a male's tendency to fight longer or more intensely regardless of opponent class) explains `r vp_get("duration", "A", "Focal male")`% of duration (`r vp_ci("duration", "A", "Focal male")`) and `r vp_get("intensity", "A", "Focal male")`% of intensity (`r vp_ci("intensity", "A", "Focal male")`); the male x opponent-class component explains `r vp_get("duration", "A", "Male x opponent class")`% of duration (`r vp_ci("duration", "A", "Male x opponent class")`) and `r vp_get("intensity", "A", "Male x opponent class")`% of intensity (`r vp_ci("intensity", "A", "Male x opponent class")`). For intensity, the focal-male component is `r ifelse(vp_get("intensity", "A", "Focal male") > vp_get("intensity", "A", "Opponent class"), "larger", "smaller")` than the opponent-class component, but its interval is much wider.
-- **Among interactions with neighbors, the decomposition is imprecise.** With `r sum(vp_bouts$neighbor == 1)` interactions with neighbors and many pairs observed only once, the focal-male, opponent and pair components all have wide intervals. The focal-male component for intensity has the largest point estimate (`r vp_get("intensity", "B", "Focal male")`%, `r vp_ci("intensity", "B", "Focal male")`), suggesting some males may fight neighbors more intensely than others, but the data cannot separate actor, partner and relationship effects with confidence.
-- Overall, opponent class explains a small but clearly non-zero share of the variation, consistent differences among focal males are estimated with wide uncertainty, and most of the variation in individual interactions remains unexplained by either.
+- **Individual consistency (personality).** Within floater interactions, repeatability was `r rn_fmt("duration", "A", "Repeatability, floater interactions")` for duration and `r rn_fmt("intensity", "A", "Repeatability, floater interactions")` for intensity; within neighbor interactions, `r rn_fmt("duration", "A", "Repeatability, neighbor interactions")` and `r rn_fmt("intensity", "A", "Repeatability, neighbor interactions")`. The random-slope model gives similar conditional repeatabilities (table above, Fig. S6).
+- **Plasticity.** The average response to opponent class is strong (@sec-dearenemy-level). Whether males differ in that response is captured by the cross-context correlation: `r rn_fmt("duration", "A", "Cross-context correlation (floater vs. neighbor)")` for duration (P(r > 0) = `r round(rn_get("duration", "A", "Cross-context correlation (floater vs. neighbor)", "p_positive"), 2)`) and `r rn_fmt("intensity", "A", "Cross-context correlation (floater vs. neighbor)")` for intensity (P(r > 0) = `r round(rn_get("intensity", "A", "Cross-context correlation (floater vs. neighbor)", "p_positive"), 2)`), with `r rn_get("duration", "A", "Repeatability, floater interactions", "n_males")` males, `r rn_get("duration", "A", "Repeatability, floater interactions", "n_males_neighbor")` of them with neighbor interactions. Random slopes alone account for `r sprintf("%.1f", 100 * rn_get("duration", "B", "Share: random slopes only"))`% (duration) and `r sprintf("%.1f", 100 * rn_get("intensity", "B", "Share: random slopes only"))`% (intensity) of the total variance, with upper limits of `r sprintf("%.1f", 100 * rn_get("duration", "B", "Share: random slopes only", "Q97.5"))`% and `r sprintf("%.1f", 100 * rn_get("intensity", "B", "Share: random slopes only", "Q97.5"))`%.
+- **Variance shares (random-slope model).** Fixed effects (opponent class and lek) account for `r sprintf("%.1f", 100 * rn_get("duration", "B", "Share: fixed effects (opponent class, lek)"))`% of the variance in duration and `r sprintf("%.1f", 100 * rn_get("intensity", "B", "Share: fixed effects (opponent class, lek)"))`% in intensity; among-male differences for `r sprintf("%.1f", 100 * rn_get("duration", "B", "Share: among males (intercepts, slopes, covariance)"))`% and `r sprintf("%.1f", 100 * rn_get("intensity", "B", "Share: among males (intercepts, slopes, covariance)"))`%; residual variation among interactions for `r sprintf("%.1f", 100 * rn_get("duration", "B", "Share: residual (among interactions)"))`% and `r sprintf("%.1f", 100 * rn_get("intensity", "B", "Share: residual (among interactions)"))`%.
+- **Predictability.** The among-male standard deviation of the log shape parameter was `r sprintf("%.2f [%.2f, %.2f]", pred_table$median[1], pred_table$Q2.5[1], pred_table$Q97.5[1])` for duration and `r sprintf("%.2f [%.2f, %.2f]", pred_table$median[2], pred_table$Q2.5[2], pred_table$Q97.5[2])` for intensity, and adding it changed the expected log predictive density by `r sprintf("%.1f (SE %.1f)", pred_table$elpd_diff[1], pred_table$elpd_se[1])` and `r sprintf("%.1f (SE %.1f)", pred_table$elpd_diff[2], pred_table$elpd_se[2])`, respectively (positive values favor the location-scale model).
+- **Interactions with neighbors only.** With `r vp_table$n_interactions[vp_table$outcome == "intensity"][1]` interactions and many pairs observed once, the focal-male component of intensity was `r vp_get("intensity", "Focal male")`% (`r vp_ci("intensity", "Focal male")`), the opponent component `r vp_get("intensity", "Opponent")`% (`r vp_ci("intensity", "Opponent")`) and the pair component `r vp_get("intensity", "Pair")`% (`r vp_ci("intensity", "Pair")`); for duration, `r vp_get("duration", "Focal male")`%, `r vp_get("duration", "Opponent")`% and `r vp_get("duration", "Pair")`%.
 :::
-
-## Floater- vs. territorial-directed agonistic behavior are uncorrelated within birds
-
-```{r}
-#| label: dear-enemy-correlation
-#| results: hide
-
-# Joined on Lek + Color.code (not Color.code alone) for the same reason
-# noted in the split_data merge above: color codes repeat across leks, so a
-# bare Color.code join would silently pair some birds with an unrelated
-# same-coded bird from the other lek.
-wide_check <- floater_data %>%
-  select(Color.code, Lek, number_f = number, intensity_f = Total_time_mean) %>%
-  inner_join(territorial_data %>%
-               select(Color.code, Lek, number_t = number, intensity_t = Total_time_mean),
-             by = c("Color.code", "Lek"))
-
-# number_t (territorial-directed interaction count) is a count, so it is
-# modeled with a negative-binomial regression on its raw scale rather than
-# rank-transformed into a Gaussian proxy -- the same reasoning as Table 2's
-# `number` outcome above. number_f (floater-directed count) is used as the
-# predictor, log1p-then-z-scored (not rank-transformed) since it is itself a
-# non-negative count. `wide_check` spans both leks (n = 14 total, matching
-# the manuscript), so Lek is added as a fixed effect here too.
-wide_check$number_f_z <- log1p_z(wide_check$number_f)
-wide_check$Lek <- factor(wide_check$Lek)
-fit_dearenemy_number <- brm(number_t ~ number_f_z + Lek, data = wide_check, family = negbinomial(),
-                             prior = priors_negbinomial,
-                             chains = 4, iter = 4000, warmup = 1000, seed = 2013,
-                             control = list(adapt_delta = 0.99),
-                             file = file.path(model_dir, "dearenemy_number_negbin"),
-                             silent = 2, refresh = 0)
-fe_dearenemy_number <- fixef(fit_dearenemy_number)["number_f_z", ]
-res_dearenemy_number_summary <- data.frame(
-  Estimate = unname(fe_dearenemy_number["Estimate"]),
-  Q2.5 = unname(fe_dearenemy_number["Q2.5"]), Q97.5 = unname(fe_dearenemy_number["Q97.5"]),
-  pd = p_direction(as_draws_df(fit_dearenemy_number)$b_number_f_z),
-  n = nrow(wide_check)
-)
-
-# intensity_f/intensity_t are both Total_time_mean (mean bout duration): a
-# strictly positive, right-skewed duration, so this comparison is fit with
-# fit_bayes_gamma() (Gamma(link="log") on the raw outcome) rather than
-# rank-transformed into a Gaussian proxy, and with Lek added as a fixed
-# effect for the same reason as the count model above.
-res_dearenemy_intensity <- fit_bayes_gamma(wide_check, "intensity_f", "intensity_t",
-                                            group = "Lek",
-                                            model_name = "dearenemy_intensity",
-                                            template = template_grouped_gamma,
-                                            predictor_transform = "log_z")
-if (is.null(template_grouped_gamma)) template_grouped_gamma <- res_dearenemy_intensity$fit
-
-dearenemy_table <- bind_rows(
-  res_dearenemy_number_summary %>% mutate(comparison = "Interaction frequency (floater vs. territorial)"),
-  res_dearenemy_intensity$summary %>% mutate(comparison = "Mean interaction duration (floater vs. territorial)")
-)
-```
-
-```{r}
-#| label: dear-enemy-correlation-print
-
-knitr::kable(dearenemy_table %>% select(comparison, Estimate, Q2.5, Q97.5, pd, n) %>%
-               mutate(across(c(Estimate, Q2.5, Q97.5, pd), ~round(.x, 3))),
-             caption = "Interaction frequency: Bayesian negative-binomial regression (territorial-directed count on floater-directed count, raw scale, lek-controlled). Mean interaction duration: Bayesian Gamma regression (raw-scale outcome, lek-controlled). Both compare a bird's floater-directed and territorial-directed measures of agonistic behavior.")
-```
-
-The two slopes have pd = `r round(res_dearenemy_number_summary$pd, 3)` (interaction frequency) and pd = `r round(res_dearenemy_intensity$summary$pd, 3)` (mean interaction duration; n = `r nrow(wide_check)` males), both `r pd_label(max(res_dearenemy_number_summary$pd, res_dearenemy_intensity$summary$pd))`, meaning a bird's floater-directed agonistic behavior tells you essentially nothing about its territorial-neighbor- directed agonistic behavior. This is the manuscript's central quantitative evidence for context-specific modulation rather than a fixed individual aggressive disposition.
-
-### Model diagnostics: dear-enemy models
-
-###### Fit summary (interaction frequency)
-
-```{r dearenemy-number-summary}
-#| results: "asis"
-
-
-brmsish::extended_summary(
-  fit_dearenemy_number,
-  highlight = TRUE,
-  trace.palette = viridis::mako,
-  remove.intercepts = TRUE,
-  print.name = FALSE
-)
-
-```
-
-::: {.alert .alert-info}
-###### Summary {.unnumbered .unlisted}
-
-### Model summary
-
-- Sampling diagnostics: `r diag_text(fit_dearenemy_number)`. The negative-binomial shape parameter is included in these values, so the posterior slope reported above (pd = `r round(res_dearenemy_number_summary$pd, 3)`) is not an artifact of poor sampling.
-
-### Interpretation
-
-- A bird's floater-directed and territorial-directed interaction frequency are statistically unrelated (pd = `r round(res_dearenemy_number_summary$pd, 3)`) -- a male's overall tendency to engage often is not a fixed personal trait that carries across challenger types.
-- This is direct evidence against a simple "more aggressive individual" explanation for variation in interaction frequency, and supports the dear-enemy framing instead: how often a male engages depends on who he is engaging with, not on a stable individual disposition.
-:::
-
-###### Prior and posterior predictive checks (interaction frequency)
-
-```{r dearenemy-number-ppc}
-#| fig-width: 9
-#| fig-height: 4
-#| fig-cap: "Prior (left) and posterior (right) predictive check: dear-enemy interaction-frequency model."
-
-plot_prior_pc(fit_dearenemy_number, "dearenemy_number_negbin") +
-  plot_post_pc(fit_dearenemy_number, "dearenemy_number_negbin")
-```
-
-###### Fit summary (mean interaction duration)
-
-```{r dearenemy-intensity-summary}
-#| results: "asis"
-
-
-brmsish::extended_summary(
-  res_dearenemy_intensity$fit,
-  highlight = TRUE,
-  trace.palette = viridis::mako,
-  remove.intercepts = TRUE,
-  print.name = FALSE
-)
-
-```
-
-::: {.alert .alert-info}
-###### Summary {.unnumbered .unlisted}
-
-### Model summary
-
-- Sampling diagnostics: `r diag_text(res_dearenemy_intensity$fit)`.
-
-### Interpretation
-
-- The same null pattern holds for interaction duration (pd = `r round(res_dearenemy_intensity$summary$pd, 3)`): how long a male's fights last against floaters tells you nothing about how long his fights last against territorial neighbors.
-- Together with the interaction-frequency result above, both dear-enemy submodels point the same direction: agonistic behavior in this system is context-specific (who the opponent is) rather than an expression of a fixed individual aggressiveness trait -- the manuscript's central quantitative argument for context-dependent modulation.
-:::
-
-###### Prior and posterior predictive checks (mean interaction duration)
-
-```{r dearenemy-intensity-ppc}
-#| fig-width: 9
-#| fig-height: 4
-#| fig-cap: "Prior (left) and posterior (right) predictive check: dear-enemy interaction-duration model."
-
-plot_prior_pc(res_dearenemy_intensity$fit, "dearenemy_intensity") +
-  plot_post_pc(res_dearenemy_intensity$fit, "dearenemy_intensity")
-```
 
 # Territorial Experience {#sec-experience}
 
@@ -2821,16 +2702,24 @@ fmt_ratio <- function(row) {
           row$ratio_neighbor_vs_floater, row$Q2.5, row$Q97.5, row$pd,
           row$bouts, row$males_with_neighbor_bouts)
 }
-# Cross-context consistency: posterior probability of at least a moderate
-# positive association (slope > 0.3), in addition to the usual summary.
-p_moderate <- function(fit) {
-  draws <- as_draws_df(fit)
-  slope <- grep("^b_", names(draws), value = TRUE)
-  slope <- setdiff(slope, grep("Intercept|Lek|group", slope, value = TRUE))[1]
-  mean(draws[[slope]] > 0.3)
+# Individual consistency and plasticity from the character-state models
+fmt_rn <- function(o) {
+  q <- "Cross-context correlation (floater vs. neighbor)"
+  sprintf("Repeatability: floater %s, neighbor %s; cross-context r = %s, P(r > 0) = %.2f; n = %d males (%d with neighbor interactions)",
+          rn_fmt(o, "A", "Repeatability, floater interactions"), rn_fmt(o, "A", "Repeatability, neighbor interactions"),
+          rn_fmt(o, "A", q), rn_get(o, "A", q, "p_positive"), rn_get(o, "A", q, "n_males"), rn_get(o, "A", q, "n_males_neighbor"))
 }
-p_mod_number    <- p_moderate(fit_dearenemy_number)
-p_mod_intensity <- p_moderate(res_dearenemy_intensity$fit)
+interp_rn <- function(o) {
+  lowF <- rn_get(o, "A", "Repeatability, floater interactions", "Q2.5")
+  lowN <- rn_get(o, "A", "Repeatability, neighbor interactions", "Q2.5")
+  r_ci <- c(rn_get(o, "A", "Cross-context correlation (floater vs. neighbor)", "Q2.5"),
+            rn_get(o, "A", "Cross-context correlation (floater vs. neighbor)", "Q97.5"))
+  paste0("Consistent differences among males are ",
+         ifelse(lowF > 0.01 & lowN > 0.01, "supported in both opponent classes",
+                ifelse(lowF > 0.01 | lowN > 0.01, "supported in one opponent class", "not clearly supported")),
+         "; whether males differ in their response to opponent class is ",
+         ifelse(r_ci[2] < 0.95, "supported (r credibly below 1)", "unresolved (wide cross-context correlation)"), ".")
+}
 
 # Table 2: the strongest partial effect, and whether any is credible
 t2b_top <- table_2b %>% arrange(desc(pd)) %>% slice(1)
@@ -2852,8 +2741,8 @@ overall_summary <- data.frame(
     "Within males: interaction duration, neighbor vs. interactions with floaters (@sec-dearenemy-level)",
     "Within males: interaction intensity (scored behaviors per interaction), neighbor vs. interactions with floaters (@sec-dearenemy-level)",
     "Distance to lek center x challenger type -> mean interaction duration (Table 3 interaction)",
-    "Consistency: floater-directed vs. neighbor-directed number of interactions, among males",
-    "Consistency: floater-directed vs. neighbor-directed mean interaction duration, among males",
+    "Character-state model: individual consistency and plasticity of interaction duration (@sec-variance-partitioning)",
+    "Character-state model: individual consistency and plasticity of interaction intensity (@sec-variance-partitioning)",
     "Prior territorial experience (binary) -> agonistic behavior intensity (Fig. S3)",
     "Multiple regressions: bill tip, body size, distance to lek center and territory area -> each measure of agonistic behavior (Table 2)",
     "Territorial tenure: number of interactions in 2013 -> years held after 2013",
@@ -2865,10 +2754,8 @@ overall_summary <- data.frame(
     fmt_ratio(dearenemy_level_table[1, ]),
     fmt_ratio(dearenemy_level_table[2, ]),
     fmt_res(distlek_interaction_table$Estimate[3], distlek_interaction_table$Q2.5[3], distlek_interaction_table$Q97.5[3], distlek_interaction_table$pd[3], distlek_interaction_table$n[3]),
-    paste0(fmt_res(dearenemy_table$Estimate[1], dearenemy_table$Q2.5[1], dearenemy_table$Q97.5[1], dearenemy_table$pd[1], dearenemy_table$n[1]),
-           sprintf("; P(slope > 0.3) = %.2f", p_mod_number)),
-    paste0(fmt_res(dearenemy_table$Estimate[2], dearenemy_table$Q2.5[2], dearenemy_table$Q97.5[2], dearenemy_table$pd[2], dearenemy_table$n[2]),
-           sprintf("; P(slope > 0.3) = %.2f", p_mod_intensity)),
+    fmt_rn("duration"),
+    fmt_rn("intensity"),
     fmt_res(experience_binary_summary$Estimate, experience_binary_summary$Q2.5, experience_binary_summary$Q97.5, experience_binary_summary$pd, experience_binary_summary$n),
     paste0(n_credible_2b, " of ", nrow(table_2b), " partial effects credible (pd > 0.975); strongest: ",
            t2b_top$predictor, " -> ", t2b_top$outcome, ", ",
@@ -2883,10 +2770,10 @@ overall_summary <- data.frame(
     paste0(dearenemy_level_table$males_lower_with_neighbors[1], " of ", dearenemy_level_table$males_lower_with_neighbors[1] + dearenemy_level_table$males_higher_with_neighbors[1], " males with interactions with neighbors had shorter interactions with territorial neighbors than with floaters -- a dear-enemy-like asymmetry, measured within males."),
     "The same interactions with neighbors contained more displays and contact chases -- neighbor contests are compressed (short but intense), floater intrusions long but mostly without overt agonistic behavior.",
     paste0("Evidence that the lek-position effect on interaction duration differs between neighbor- and floater-directed interactions is ", pd_label(distlek_interaction_table$pd[3]), "."),
-    paste0("Whether a male's interaction frequency toward floaters predicts his frequency toward neighbors: ", pd_label(res_dearenemy_number_summary$pd), "; probability of a moderate positive association = ", sprintf("%.2f", p_mod_number), "."),
-    paste0("Same test for mean interaction duration: ", pd_label(res_dearenemy_intensity$summary$pd), "; probability of a moderate positive association = ", sprintf("%.2f", p_mod_intensity), "."),
+    interp_rn("duration"),
+    interp_rn("intensity"),
     paste0("Lower interaction intensity in experienced than in first-year territory holders: ", pd_label(experience_binary_summary$pd), "."),
-    "Once the other traits are held constant, no individual trait (weapon, body size, lek position, territory size) credibly predicts a male's overall agonistic behavior -- consistent with agonistic behavior being shaped by relationships rather than individual attributes.",
+    if (n_credible_2b == 0) "Once the other traits are held constant, no individual trait (weapon, body size, lek position, territory size) credibly predicts a male's overall agonistic behavior." else paste0("Once the other traits are held constant, credible partial effects: ", paste(table_2b$predictor[table_2b$pd > 0.975], "->", table_2b$outcome[table_2b$pd > 0.975], collapse = "; "), "."),
     paste0("Number of agonistic interactions in 2013 and later territory tenure: ", pd_label(tenure_table$pd[1]), "."),
     paste0("Mean interaction duration in 2013 and later territory tenure: ", pd_label(tenure_table$pd[2]), "."),
     "The bill tip is a reliable measurement, whereas tarsus length is essentially measurement error -- traits with low repeatability were excluded from all analyses."
@@ -2954,9 +2841,9 @@ key_results <- list(
   within_male = dearenemy_level_table,
   behaviors = behavior_table,
   spearman = list(rho = unname(int_dur_spearman$estimate), p = int_dur_spearman$p.value, n = nrow(bouts)),
-  consistency = dearenemy_table,
-  p_moderate = list(number = p_mod_number, duration = p_mod_intensity),
-  variance = vp_table,
+  reaction_norm = rn_table,
+  predictability = pred_table,
+  variance_neighbors = vp_table,
   experience_binary = experience_binary_summary,
   experience_years = experience_summary,
   tenure = tenure_table,
