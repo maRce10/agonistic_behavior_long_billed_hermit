@@ -1883,20 +1883,17 @@ knitr::kable(behavior_table %>% mutate(across(-c(`Challenger type`, Interactions
 #| label: intensity-duration-correlation
 
 # Are interaction intensity and duration two measures of the same thing?
-# Spearman (rank) correlation as the main statistic, because intensity is a
-# small, heavily tied count (mostly zeros) and duration is strongly
-# right-skewed; Pearson on log duration as a check.
+# Spearman (rank) correlation, because intensity is a small, heavily tied
+# count (mostly zeros) and duration is strongly right-skewed.
 int_dur_spearman <- cor.test(bouts$duration, bouts$intensity, method = "spearman", exact = FALSE)
-int_dur_pearson  <- cor.test(log1p(bouts$duration), bouts$intensity, method = "pearson")
 knitr::kable(data.frame(
-  method = c("Spearman (duration, intensity)", "Pearson (log duration, intensity)"),
-  correlation = round(c(int_dur_spearman$estimate, int_dur_pearson$estimate), 3),
-  p = signif(c(int_dur_spearman$p.value, int_dur_pearson$p.value), 3),
+  rho = round(unname(int_dur_spearman$estimate), 3),
+  p = signif(int_dur_spearman$p.value, 3),
   n = nrow(bouts)),
-  caption = "Correlation between interaction duration and interaction intensity across all interactions.")
+  caption = "Spearman correlation between interaction duration and interaction intensity across all interactions.")
 ```
 
-Interaction intensity and duration were essentially uncorrelated (Spearman rho = `r round(int_dur_spearman$estimate, 2)`, n = `r nrow(bouts)`; Pearson r with log duration = `r round(int_dur_pearson$estimate, 2)`), so they capture different aspects of agonistic behavior and are analyzed separately.
+Interaction intensity and duration were essentially uncorrelated (Spearman rho = `r round(int_dur_spearman$estimate, 2)`, p = `r signif(int_dur_spearman$p.value, 2)`, n = `r nrow(bouts)`), so they capture different aspects of agonistic behavior and are analyzed separately.
 
 ### Interpretation
 
