@@ -18,13 +18,32 @@ The study asks whether agonistic behavior in lekking males depends on fixed attr
 
 ## Main results
 
-Results from 846 agonistic interactions involving 19 color-banded territorial males. Estimates are posterior medians with 95% credible intervals (CI) and the probability of direction (pd); pd > 0.975 is treated as a credible effect and 0.90--0.975 as a trend.
+```{r}
+#| include: false
+kr <- readRDS("output/tables/key_results.rds")
+f2 <- function(x) sprintf("%.2f", x)
+f3 <- function(x) sprintf("%.3f", x)
+ci <- function(r) paste0(f2(r$Q2.5), " to ", f2(r$Q97.5))
+row_of <- function(tab, ...) { cond <- list(...); keep <- rep(TRUE, nrow(tab)); for (k in names(cond)) keep <- keep & tab[[k]] == cond[[k]]; tab[keep, ][1, ] }
+vp <- function(o, m, comp) { r <- kr$variance[kr$variance$outcome == o & startsWith(kr$variance$model, m) & kr$variance$component == comp, ]; sprintf("%.1f%%", 100 * r$proportion) }
+vp_ci <- function(o, m, comp) { r <- kr$variance[kr$variance$outcome == o & startsWith(kr$variance$model, m) & kr$variance$component == comp, ]; sprintf("%.1f--%.1f%%", 100 * r$Q2.5, 100 * r$Q97.5) }
+lab <- function(pd) ifelse(pd > 0.975, "credible", ifelse(pd >= 0.90, "a trend", "no clear effect"))
+wm_d <- kr$within_male[1, ]; wm_i <- kr$within_male[2, ]
+dint <- kr$distlek_interaction[3, ]
+t2_tip_dur <- row_of(kr$table_2, outcome = "Total_time_mean", predictor = "tip_length_mm")
+t2_area_int <- row_of(kr$table_2, outcome = "mean_aggression_intensity", predictor = "areas")
+t3_tip_fl <- row_of(kr$table_3, type = "Floater", predictor = "tip_length_mm")
+rep_tip <- row_of(kr$repeatability, trait = "tip_length_mm (photo)")
+rep_tar <- row_of(kr$repeatability, trait = "Mean.tarsus.length")
+```
+
+Results from `r kr$n_interactions` agonistic interactions involving `r kr$n_males` color-banded territorial males, using only records in which the focal male was observed (`r kr$records$n_total - kr$records$n_kept` of `r kr$records$n_total` records were excluded: `r kr$records$n_not_seen` in which the focal male could not be seen or heard and `r kr$records$n_other` blank or incomplete). Estimates are posterior medians with 95% credible intervals (CI) and the probability of direction (pd); pd > 0.975 is treated as a credible effect and 0.90--0.975 as a trend.
 
 **Agonistic behavior depends on the opponent**
 
-- **Relative lek position.** Two territory holders fought longer when the focal male held a more central territory than his opponent (slope = -0.54, 95% CI -0.94 to -0.13, pd = 0.994; 27 dyads). What mattered was the difference between the two males, not either male's own position. [Details](scripts/stats_v02_brms.qmd#sec-dyadic)
-- **Neighbors vs. floaters.** Within every male, interactions with neighboring territory holders were about half as long as interactions with non-territorial floaters (0.55 times as long, 95% CI 0.38--0.77) but contained five times more display elements and chases (5.0 times, 95% CI 2.2--9.0); all 14 males that interacted with neighbors showed both patterns. Neighbor contests were short and intense, floater intrusions long and mostly without display or chases. [Details](scripts/stats_v02_brms.qmd#sec-dearenemy-level)
-- **Lek position x opponent class.** Central males tended to have shorter interactions with neighbors but not with floaters (distance x opponent-class term = -0.43, 95% CI -0.87 to 0.00, pd = 0.974; just short of credible).
+- **Relative lek position.** Two territory holders fought longer when the focal male held a more central territory than his opponent (slope = `r f2(kr$dyadic$Estimate)`, 95% CI `r ci(kr$dyadic)`, pd = `r f3(kr$dyadic$pd)`; `r kr$dyadic$n` dyads). What mattered was the difference between the two males, not either male's own position. [Details](scripts/stats_v02_brms.qmd#sec-dyadic)
+- **Neighbors vs. floaters.** Within males, interactions with neighboring territory holders were `r f2(wm_d$ratio_neighbor_vs_floater)` times as long as interactions with non-territorial floaters (95% CI `r f2(wm_d$Q2.5)`--`r f2(wm_d$Q97.5)`) but contained `r sprintf("%.1f", wm_i$ratio_neighbor_vs_floater)` times more display elements and chases (95% CI `r sprintf("%.1f", wm_i$Q2.5)`--`r sprintf("%.1f", wm_i$Q97.5)`); `r wm_d$males_lower_with_neighbors` of `r wm_d$males_with_neighbor_bouts` males had shorter and `r wm_i$males_higher_with_neighbors` of `r wm_i$males_with_neighbor_bouts` more intense interactions with neighbors. [Details](scripts/stats_v02_brms.qmd#sec-dearenemy-level)
+- **Lek position x opponent class.** Central males tended to have shorter interactions with neighbors but not with floaters (distance x opponent-class term = `r f2(dint$Estimate)`, 95% CI `r ci(dint)`, pd = `r f3(dint$pd)`; `r lab(dint$pd)`).
 
 ::: {layout-ncol=2}
 ![Relative lek position: two territory holders fought longer when the focal male was more central than his opponent.](output/figures/web/FigS1_dyadic_distlek_combined.png)
@@ -32,30 +51,27 @@ Results from 846 agonistic interactions involving 19 color-banded territorial ma
 ![Neighbors vs. floaters: each male's mean interaction duration against floaters and against neighbors (lines join the same male).](output/figures/web/FigS5_floater_vs_neighbor_duration.png)
 :::
 
-![Lek position x opponent class: interaction duration declined with centrality for neighbor-directed but not for floater-directed interactions.](output/figures/web/FigS4_distlek_challengertype_interaction.png){width=60%}
+![Lek position x opponent class: interaction duration and centrality for neighbor-directed and floater-directed interactions.](output/figures/web/FigS4_distlek_challengertype_interaction.png){width=60%}
 
-**Agonistic behavior is not a fixed individual trait**
+**Individual consistency and experience**
 
-- A male's agonistic behavior toward floaters did not predict his agonistic behavior toward neighbors (pd = 0.65--0.71, n = 14), and a moderate positive association was improbable (posterior probability 0.04--0.06). [Details](scripts/stats_v02_brms.qmd#sec-dearenemy)
-- Opponent class explained a small but clearly non-zero share of the variation in interaction intensity (9.6%) and duration (1.8%), whereas consistent differences among males were small and uncertain (2--3.5%). Most variation occurred among interactions. [Details](scripts/stats_v02_brms.qmd#sec-variance-partitioning)
-- Males with previous territorial experience fought at lower intensity than first-year territory holders (effect = -0.50, 95% CI -0.91 to -0.10, pd = 0.990). [Details](scripts/stats_v02_brms.qmd#sec-experience)
+- Opponent class explained `r vp("intensity", "A", "Opponent class")` of the variation in interaction intensity (`r vp_ci("intensity", "A", "Opponent class")`) and `r vp("duration", "A", "Opponent class")` of the variation in duration (`r vp_ci("duration", "A", "Opponent class")`). Consistent differences among males explained `r vp("intensity", "A", "Focal male")` of intensity (`r vp_ci("intensity", "A", "Focal male")`) but only `r vp("duration", "A", "Focal male")` of duration (`r vp_ci("duration", "A", "Focal male")`). Most variation occurred among interactions. [Details](scripts/stats_v02_brms.qmd#sec-variance-partitioning)
+- A male's interaction frequency and mean duration with floaters did not predict those with neighbors (pd = `r f3(kr$consistency$pd[1])` and `r f3(kr$consistency$pd[2])`, n = `r kr$consistency$n[1]` males). [Details](scripts/stats_v02_brms.qmd#sec-dearenemy)
+- Males with previous territorial experience fought at lower intensity than first-year territory holders (effect = `r f2(kr$experience_binary$Estimate)`, 95% CI `r ci(kr$experience_binary)`, pd = `r f3(kr$experience_binary$pd)`). [Details](scripts/stats_v02_brms.qmd#sec-experience)
 
 ::: {layout-ncol=2}
-![Variance partitioning: most variation occurs among interactions; opponent class explains more than consistent differences among males.](output/figures/web/FigS6_variance_partitioning.png)
+![Variance partitioning of interaction duration and intensity.](output/figures/web/FigS6_variance_partitioning.png)
 
-![Experienced territory holders fought at lower intensity than first-year holders.](output/figures/web/FigS3_experience_vs_intensity.png)
+![Mean interaction intensity of experienced and first-year territory holders.](output/figures/web/FigS3_experience_vs_intensity.png)
 :::
 
-**Individual traits predict little**
+**Individual traits**
 
-- When considered jointly, bill-tip length, body size, distance to lek center and territory area did not credibly predict any measure of agonistic behavior; the strongest trends were larger territories with higher intensity (pd = 0.954) and longer bill tips with lower intensity (pd = 0.919). [Details](scripts/stats_v02_brms.qmd#sec-multiple-regression)
-- Males that fought more often in 2013 tended to hold their territories for more years afterwards (pd = 0.912). [Details](scripts/stats_v02_brms.qmd#sec-tenure)
+- Considered jointly with body size, distance to lek center and territory area, longer bill tips were associated with shorter interactions (mean interaction duration: partial slope = `r f2(t2_tip_dur$Estimate)`, 95% CI `r ci(t2_tip_dur)`, pd = `r f3(t2_tip_dur$pd)`), an association driven by interactions with floaters (`r f2(t3_tip_fl$Estimate)`, 95% CI `r ci(t3_tip_fl)`, pd = `r f3(t3_tip_fl$pd)`). Larger territories showed `r lab(t2_area_int$pd)` toward higher intensity (pd = `r f3(t2_area_int$pd)`). The strongest association of body size or distance to lek center with any measure had pd = `r f3(max(kr$table_2$pd[kr$table_2$predictor %in% c("body_size_pc1", "distlek")]))`. [Details](scripts/stats_v02_brms.qmd#sec-multiple-regression)
+- Agonistic behavior in 2013 showed no clear relationship with later territory tenure (number of interactions: pd = `r f3(kr$tenure$pd[1])`; mean duration: pd = `r f3(kr$tenure$pd[2])`). [Details](scripts/stats_v02_brms.qmd#sec-tenure)
+- Bill-tip length is a highly repeatable measurement (R = `r f2(rep_tip$R)`), whereas tarsus length is essentially not repeatable within individuals (R = `r f2(rep_tar$R)`); traits with low repeatability were excluded from all analyses. [Details](scripts/stats_v02_brms.qmd#sec-repeatability)
 
-- Bill-tip length is a highly repeatable measurement (R = 0.87), whereas tarsus length is essentially not repeatable within individuals (R = 0.02); traits with low repeatability were excluded from all analyses. [Details](scripts/stats_v02_brms.qmd#sec-repeatability)
-
-![Males that fought more often in 2013 tended to hold their territories for more years afterwards.](output/figures/web/Fig1_aggression_vs_tenure.png){width=60%}
-
-**In short:** males modulate their agonistic behavior according to the opponent (its class and its position relative to their own) rather than expressing a fixed level of agonistic behavior. The neighbor-floater asymmetry is consistent with a dear enemy effect, although differences in familiarity, threat or behavior between the two opponent classes cannot yet be separated.
+**In short:** agonistic behavior differs strongly with the opponent's class and with the relative lek position of the two males, males also differ consistently in interaction intensity, and experienced males fight less intensely. None of this requires males to recognize individual opponents: the patterns can arise from the opponent's status or behavior.
 
 ## Statistical analysis
 

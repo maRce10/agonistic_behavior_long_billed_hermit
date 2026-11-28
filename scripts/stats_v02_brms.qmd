@@ -14,7 +14,7 @@ editor: visual
 
 This document reproduces, end to end, every statistical analysis, table, and figure reported in the manuscript on agonistic behavior in lekking Long-billed Hermit hummingbirds (working title: *"Opponent status and relative lek position, rather than fixed individual traits, shape agonistic behavior in a lekking hummingbird"*). It accompanies the *Behavioral Ecology* submission and is written so that another researcher can follow the logic of each analysis, re-run it against the raw data files, and obtain closely comparable results and figures.
 
-The study examines agonistic behavior in 19 color-banded male Long-billed Hermits (*Phaethornis longirostris*) at two leks (CCL and SUR) at La Selva Biological Station, Costa Rica, during the 2013 breeding season, and integrates these data with a longitudinal life-history database (2010--2021). Two broad questions motivate the analyses below:
+The study examines agonistic behavior in color-banded male Long-billed Hermits (*Phaethornis longirostris*) at two leks (CCL and SUR) at La Selva Biological Station, Costa Rica, during the 2013 breeding season, and integrates these data with a longitudinal life-history database (2010--2021). Two broad questions motivate the analyses below:
 
 1.  Is agonistic behavior shaped by spatial position within the lek (centrality, territory size) and by individual morphology (bill-tip weapon length, body size), and do these effects hold when considered jointly?
 2.  Do males modulate their agonistic behavior according to their opponent -- territorial neighbors versus non-territorial floaters (a **dear enemy**-like asymmetry), the relative position of the two contestants, and accumulated territorial experience -- rather than expressing a fixed individual level of agonistic behavior? And does current agonistic behavior predict future territorial tenure?
@@ -209,6 +209,22 @@ apply_predictor_transform <- function(x, transform = c("z", "log_z", "log1p_z", 
 # on the same side of zero as its median. Used throughout in place of a
 # frequentist p-value.
 p_direction <- function(draws) max(mean(draws > 0), mean(draws < 0))
+
+# Sampling diagnostics of a brms fit as text, so that every convergence
+# statement in the prose is computed from the fitted model itself.
+diag_text <- function(fit) {
+  np   <- brms::nuts_params(fit)
+  ndiv <- sum(np$Value[np$Parameter == "divergent__"])
+  rh   <- max(brms::rhat(fit), na.rm = TRUE)
+  ess  <- posterior::summarise_draws(posterior::as_draws_array(fit), "ess_bulk", "ess_tail")
+  sprintf("%d divergent transitions, largest R-hat = %.3f, smallest bulk and tail ESS = %s and %s",
+          ndiv, rh, format(round(min(ess$ess_bulk, na.rm = TRUE)), big.mark = ","),
+          format(round(min(ess$ess_tail, na.rm = TRUE)), big.mark = ","))
+}
+
+# Verbal label for a probability of direction, using this document's thresholds
+pd_label <- function(pd) ifelse(pd > 0.975, "credible (pd > 0.975)",
+                         ifelse(pd >= 0.90, "a trend (0.90 <= pd <= 0.975)", "not supported (pd < 0.90)"))
 
 # TRUE when a template model must be recompiled before `update()` can reuse
 # it. A template read back from the `output/models/` cache (rather than fit in this
@@ -522,7 +538,7 @@ Six raw data files underlie the analyses in this supplement:
 
 | File | Content | Used in |
 |------------------------|------------------------|------------------------|
-| `data/raw/Aggressions_with_charac.csv` | Individual-level measures of agonistic behavior, morphology, and territory geometry for the 19 focal males | Sections 6--10 |
+| `data/raw/Aggressions_with_charac.csv` | Individual-level measures of agonistic behavior, morphology, and territory geometry for the focal males | Sections 6--10 |
 | `data/raw/LBH_all_corrected_focal_Bird.csv` | Raw focal-observation interaction records (one row per interaction interaction) | Sections 5, 8 |
 | `data/raw/Bill_tip_length_data_2013.xlsx` / `data/raw/Bill_morphology_from_pics_2013.xlsx` | Photogrammetric bill-tip and bill-chord measurements | Section 4 |
 | `data/raw/LBH bird ID account.xlsx` | Longitudinal (2010--2021) territoriality record per bird, used to derive prior/subsequent territorial experience | Section 4 |
@@ -537,9 +553,45 @@ Six raw data files underlie the analyses in this supplement:
 agg <- read.csv(file.path(data_dir, "Aggressions_with_charac.csv"), stringsAsFactors = FALSE)
 agg <- agg %>% filter(Lek != "LOC")   # LOC excluded: only 1 bird has enough data
 
-# 1b. Raw focal-observation interaction records (used for dyadic matrices)
-focal <- read.csv(file.path(data_dir, "LBH_all_corrected_focal_Bird.csv"), stringsAsFactors = FALSE)
-focal <- focal %>%
+# 1b. Raw focal-observation interaction records. Only records in which the
+# focal male was actually observed (Observed = "Y"/"y") are used anywhere in
+# this document. Records coded "N" (observer could not see/hear the focal
+# male), blank, "n/a", "x" (no observation) or mixed ("N/Y", "Y/N") are
+# dropped: in them display elements could not be scored, so keeping them
+# would add spurious near-zero intensities (almost all of them are floater
+# records).
+focal_all_raw <- read.csv(file.path(data_dir, "LBH_all_corrected_focal_Bird.csv"), stringsAsFactors = FALSE)
+focal_all_raw$observed_ok <- trimws(focal_all_raw$Observed) %in% c("Y", "y")
+observed_filter_summary <- list(
+  n_total = nrow(focal_all_raw),
+  n_kept = sum(focal_all_raw$observed_ok),
+  n_not_seen = sum(trimws(focal_all_raw$Observed) == "N"),
+  n_other = sum(!focal_all_raw$observed_ok & trimws(focal_all_raw$Observed) != "N"),
+  n_floater_dropped = sum(!focal_all_raw$observed_ok & focal_all_raw$Color.code.intruder.male == "U"))
+focal_obs_raw <- focal_all_raw %>% filter(observed_ok)
+
+# Per-male summaries of agonistic behavior (number of interactions, summed
+# and mean interaction intensity, summed and mean interaction duration).
+# The values stored in Aggressions_with_charac.csv were computed from ALL
+# records (they match exactly: count, sum/mean of
+# Extra.point.for.chase.initiation and of Total.time..sec. per Bird.ID), so
+# they are recomputed here from the observed records only, keeping every
+# analysis in this document on the same data.
+per_male_obs <- focal_all_raw %>%
+  filter(!is.na(Bird.ID)) %>%
+  group_by(Bird.ID) %>%
+  summarise(number = sum(observed_ok),
+            sum_aggression_intensity = sum(Extra.point.for.chase.initiation[observed_ok]),
+            mean_aggression_intensity = if (any(observed_ok)) mean(Extra.point.for.chase.initiation[observed_ok]) else NA_real_,
+            Total_time_sum = sum(Total.time..sec.[observed_ok]),
+            Total_time_mean = if (any(observed_ok)) mean(Total.time..sec.[observed_ok]) else NA_real_,
+            .groups = "drop")
+agg <- agg %>%
+  select(-number, -sum_aggression_intensity, -mean_aggression_intensity, -Total_time_sum, -Total_time_mean) %>%
+  left_join(per_male_obs, by = "Bird.ID")
+
+# Dyadic matrices use observed records between two territory holders
+focal <- focal_obs_raw %>%
   filter(`Color.code.intruder.male` != "U") %>%   # keep territorial-vs-territorial dyads only
   # "JUAN" is a data-entry placeholder for an unresolved identity (no
   # matching band record) and appears in TWO different columns in the raw
@@ -677,7 +729,7 @@ terr_chars <- terr_chars %>% filter(Lek != "LOC")
 
 The code above (folded; expand "Show code" to view) performs five preparation steps:
 
-1.  Loads the 19-bird individual-level agonistic behavior/morphology table and excludes the LOC lek, which contributed only a single bird with sufficient data.
+1.  Loads the individual-level agonistic behavior/morphology table and excludes the LOC lek, which contributed only a single bird with sufficient data.
 2.  Loads the raw focal-observation records and, for the dyadic analyses only, restricts them to interactions with an identified (color-banded) intruder, since unidentified floaters cannot be placed in a bird-by-bird matrix.
 3.  Computes photogrammetric bill-tip length and bill-chord height from the two spreadsheet sources and merges them into the individual-level table.
 4.  Derives, from the 2010--2021 life-history spreadsheet, the number of years each bird held territory **before** 2013 (`years_before_2013`, used to classify birds as `Experienced` vs. `First-year`) and **after** 2013 (`years_after_2013`, the post-study tenure outcome used in the agonistic behavior-to-tenure analysis).
@@ -691,7 +743,7 @@ Within a lek, territorial neighbors interact repeatedly and their relative spati
 
 - **Statistical hypothesis:** dyads in which the focal bird differs more strongly from its attacker in distance to lek center show different total interaction times than more evenly matched dyads.
 - **Variables analyzed:** for every possible territorial-male pair within a lek, the total interaction time (s) summed across all recorded interactions, and the pairwise (focal minus attacker) difference in distance to lek center.
-- **Statistical method:** because the large majority of theoretically possible dyads never interact (73% zero-dyads in CCL, 90% in SUR), the distribution of total interaction time per dyad is strongly zero-inflated. Following the manuscript's approach, we restrict the analysis to **non-zero dyads**. Both leks are combined into **one** Bayesian regression rather than fit separately, with `Lek` entered as an *additive* fixed effect only (no Lek interaction term: the hypothesis under test does not predict that the two leks differ in the *slope* of this relationship, only possibly in baseline interaction time, so a shared slope across leks is fit). Every dyad's interaction time is a joint property of *two* individuals -- the focal bird and the attacker -- and both roles recur across many rows (a bird is a focal male in some dyads and an attacker in others), which is a genuine multi-membership structure: a random intercept keyed on only one of the two roles would silently ignore half of that non-independence. A multi-membership term (`(1 | mm(focal_id, attacker_id))`) gives each bird one shared random intercept regardless of which role it plays in a given row (bird identifiers are lek-qualified, e.g. `"CCL WRW"`, since color codes repeat across leks -- see @sec-data-import). Finally, total interaction time is a strictly positive, right-skewed duration, so rather than rank-transforming it into a Gaussian proxy it is modeled directly with `family = Gamma(link = "log")` (`fit_bayes_gamma()`-style, defined above, extended here with the `mm()` term).
+- **Statistical method:** because the large majority of theoretically possible dyads never interact (see the proportion of zero dyads per lek reported below the dyadic matrix summary), the distribution of total interaction time per dyad is strongly zero-inflated. Following the manuscript's approach, we restrict the analysis to **non-zero dyads**. Both leks are combined into **one** Bayesian regression rather than fit separately, with `Lek` entered as an *additive* fixed effect only (no Lek interaction term: the hypothesis under test does not predict that the two leks differ in the *slope* of this relationship, only possibly in baseline interaction time, so a shared slope across leks is fit). Every dyad's interaction time is a joint property of *two* individuals -- the focal bird and the attacker -- and both roles recur across many rows (a bird is a focal male in some dyads and an attacker in others), which is a genuine multi-membership structure: a random intercept keyed on only one of the two roles would silently ignore half of that non-independence. A multi-membership term (`(1 | mm(focal_id, attacker_id))`) gives each bird one shared random intercept regardless of which role it plays in a given row (bird identifiers are lek-qualified, e.g. `"CCL WRW"`, since color codes repeat across leks -- see @sec-data-import). Finally, total interaction time is a strictly positive, right-skewed duration, so rather than rank-transforming it into a Gaussian proxy it is modeled directly with `family = Gamma(link = "log")` (`fit_bayes_gamma()`-style, defined above, extended here with the `mm()` term).
 - **Expected output:** Table S1 (dyadic matrix and the combined Bayesian regression) and Fig. S1 (both leks, with the model's fitted relationship).
 
 ```{r}
@@ -745,6 +797,8 @@ dyad_summary <- tibble(
 )
 knitr::kable(dyad_summary, caption = "Dyadic matrix sizes by lek: total number of territorial dyads and number of dyads with at least one recorded interaction.")
 ```
+
+Zero dyads (pairs of territory holders with no recorded interaction) make up `r round(100 * mean(dyad_CCL$time_sec == 0))`% of the possible dyads in CCL and `r round(100 * mean(dyad_SUR$time_sec == 0))`% in SUR.
 
 ## Table S1: dyadic Bayesian regressions
 
@@ -941,7 +995,7 @@ ggsave(file.path(fig_dir, "FigS1_dyadic_distlek_combined.tiff"), fig_S1,
        width = 5.5, height = 4.5, dpi = 300, compression = "lzw")
 ```
 
-**Biological interpretation.** Each point is one non-zero dyad (both leks combined; `r nrow(dyad_nz_all)` dyads total). The negative slope shows that dyads in which the focal bird is relatively more central than its attacker (negative x-axis values) accumulate more total fighting time. This is consistent with lek-center position conferring higher mating opportunities, and therefore stronger incentive to contest, for the dyad member holding the more central territory (Clutton-Brock et al. 1988). This combined estimate is driven mainly by the SUR lek's clearly credible relationship (matching the manuscript's reported Spearman r = -0.886, p = 0.019, n = 6 non-zero dyads in SUR); CCL contributes comparatively little signal on its own, and because a single shared slope was fit across both leks (by design -- see rationale above), this pooled estimate should be read as a combined, lek-controlled summary rather than as strong independent confirmation from both leks.
+**Biological interpretation.** Each point is one non-zero dyad (both leks combined; `r nrow(dyad_nz_all)` dyads total). The negative slope shows that dyads in which the focal bird is relatively more central than its attacker (negative x-axis values) accumulate more total fighting time. This is consistent with lek-center position conferring higher mating opportunities, and therefore stronger incentive to contest, for the dyad member holding the more central territory (Clutton-Brock et al. 1988).
 
 ### Model diagnostics: combined dyadic model
 
@@ -966,13 +1020,13 @@ brmsish::extended_summary(
 
 ### Model summary
 
-- No divergent transitions occurred across the 4 chains x 4,000 iterations (1,000 warmup), and R-hat = 1.00 for every parameter, including the multi-membership dyad-pair random intercept -- the chains converged to a common posterior.
-- Minimum bulk and tail ESS are both above 6,000 (well beyond the ~400-per-parameter rule of thumb used for reliable 95% CIs), so the posterior median and CI reported above for `distlek_diff_z` are not sampling-noise-limited despite the small number of non-zero dyads (n = 14) feeding this multi-membership model.
+- Sampling diagnostics (4 chains x 4,000 iterations, 1,000 warmup): `r diag_text(fit_dyad_combined)`.
+- These values are well within the usual thresholds (R-hat < 1.01, ESS > 400), so the posterior median and CI reported above for `distlek_diff_z` are not limited by sampling noise despite the small number of non-zero dyads (n = `r nrow(dyad_nz_all)`) in this multi-membership model.
 - Trace plots (right panel below) show well-mixed, stationary chains with no visible drift, consistent with these summary diagnostics.
 
 ### Interpretation
 
-- Within a dyad, the bird holding the more central territory accumulates more total fighting time against that particular neighbor (posterior slope = -0.54 on the log scale, pd = 0.994) -- direct support for the geometric half of H1: proximity to the lek center is associated with more intense territorial defense, consistent with central territories being more valuable, more contested mating positions.
+- Within a dyad, the bird holding the more central territory accumulates more total fighting time against that particular neighbor (posterior slope = `r round(fe_dyad["distlek_diff_z", "Estimate"], 2)` on the log scale, pd = `r round(p_direction(draws_dyad$b_distlek_diff_z), 3)`) -- direct support for the geometric half of H1: proximity to the lek center is associated with more intense territorial defense, consistent with central territories being more valuable, more contested mating positions.
 - The pooled estimate is driven mainly by the SUR lek, where this pattern was already strong in the manuscript's original per-lek analysis; the weaker CCL contribution means this result is best read as a lek-controlled combined estimate rather than independent confirmation from both leks separately.
 :::
 
@@ -1267,7 +1321,7 @@ knitr::kable(table_2 %>% arrange(predictor, outcome) %>%
              caption = "Table S2. Bayesian rank-based partial regressions (lek-controlled) between morphological/territory predictors and individual-level measures of agonistic behavior. Estimate/Q2.5/Q97.5: posterior median and 95% credible interval of the standardized slope. pd: probability of direction.")
 ```
 
-Relative to the manuscript's original Table 2, mandible color, unflattened wing length, photographic bill height and wing power have been removed as predictors because they are not repeatable within individuals (@sec-repeatability). External rectrix length is no longer tested on its own; it is part of the body-size score (@sec-body-size-pca). For the remaining predictors, the directions match the manuscript's Table 2 and Results text, including bill tip vs. mean interaction duration (manuscript: r = -0.440, p = 0.059), territory area vs. mean intensity (manuscript: r = +0.481, p = 0.035), and distance to territory edge vs. mean intensity (manuscript: r = +0.505, p = 0.021).
+Relative to the manuscript's original Table 2, mandible color, unflattened wing length, photographic bill height and wing power have been removed as predictors because they are not repeatable within individuals (@sec-repeatability). External rectrix length is no longer tested on its own; it is part of the body-size score (@sec-body-size-pca).
 
 ## Table 2: multiple regressions {#sec-multiple-regression}
 
@@ -1276,10 +1330,10 @@ Table S2 tests each predictor on its own, so each slope ignores the others. Beca
 - **Weapon:** bill-tip length (z-scored).
 - **Body size:** the body-size PCA score (z-scored; @sec-body-size-pca). Body mass and external rectrix length are not entered separately because they are components of this score.
 - **Lek position:** distance to lek center (log, then z-scored).
-- **Territory:** territory area (log, then z-scored). Distance to territory edge is not entered because it is nearly collinear with area (r = 0.98, see below).
+- **Territory:** territory area (log, then z-scored). Distance to territory edge is not entered because it is nearly collinear with area (Pearson r = `r round(cor(agg$areas, agg$disterr, use = "complete.obs"), 2)`, see below).
 - **Lek** as a fixed effect, as in Table S2.
 
-Exposed culmen is not included, to keep the number of parameters low relative to the sample size (19 males).
+Exposed culmen is not included, to keep the number of parameters low relative to the sample size (`r sum(!is.na(agg$number))` males).
 
 Each outcome uses a likelihood matched to its own distribution: number of interactions, negative-binomial (raw counts, log link); total time in agonistic interactions and mean interaction duration, Gamma (raw seconds, log link); mean interaction intensity, Gaussian on the z-scored outcome (it includes zeros, so a Gamma likelihood is not possible). A few males lack a body-size score or territory area; rather than dropping them, the missing values are imputed within each model (`mi()` in brms), with an imputation sub-model for each of these two predictors (`predictor ~ Lek`), so every male with an observed outcome is used. Priors match the rest of this document: `normal(0, 1)` on every standardized slope (including those of the imputation sub-models), `normal(0, 3)` on the intercept of the count model, `normal(0, 5)` on the intercepts of the Gamma models, `normal(0, 1)` on the intercepts of the Gaussian models, `gamma(2, 1)` on the negative-binomial and Gamma shape parameters, and `exponential(1)` on the residual standard deviations.
 
@@ -1408,7 +1462,7 @@ knitr::kable(areas_disterr_summary %>% mutate(across(c(Estimate, Q2.5, Q97.5, pd
              caption = "Bayesian rank-based regression between territory area and distance to territory edge.")
 ```
 
-Territory area and distance to territory edge are near-collinear (posterior `Estimate` = `r round(areas_disterr_summary$Estimate, 2)`, pd = `r round(areas_disterr_summary$pd, 3)`; matches the manuscript's reported Pearson r = 0.98), meaning they are essentially two measurements of the same underlying "territory exposure" dimension. Both therefore predict mean interaction intensity in Table 2, but this should be read as one signal, not two independent confirmations -- a point the manuscript Discussion raises explicitly.
+Territory area and distance to territory edge are near-collinear (posterior `Estimate` = `r round(areas_disterr_summary$Estimate, 2)`, pd = `r round(areas_disterr_summary$pd, 3)`; Pearson r = `r round(cor(agg$areas, agg$disterr, use = "complete.obs"), 2)`), meaning they are essentially two measurements of the same underlying "territory exposure" dimension. Both therefore predict mean interaction intensity in Table 2, but this should be read as one signal, not two independent confirmations -- a point the manuscript Discussion raises explicitly.
 
 ### Model diagnostics: Table S2 flagship model (bill-tip length)
 
@@ -1455,8 +1509,8 @@ flag_min_tail   <- min(flag_diag$ess_tail, na.rm = TRUE)
 
 ### Interpretation
 
-- Males with longer bill tips tend to have shorter agonistic interactions, after accounting for lek: a directional trend rather than a credible effect, consistent with contests against better-armed males being resolved faster.
-- Once traits with low repeatability are excluded (@sec-repeatability), no morphological predictor in Table S2 has a credible relationship (pd > 0.975) with any measure of agonistic behavior. The sample (n = `r t2_flag$n` males) is small.
+- The relationship between bill-tip length and mean interaction duration, after accounting for lek, is `r pd_label(t2_flag$pd)`.
+- Once traits with low repeatability are excluded (@sec-repeatability), `r n_cred_s2 <- sum(table_2$pd > 0.975, na.rm = TRUE); if (n_cred_s2 == 0) "no predictor in Table S2 has a credible relationship (pd > 0.975) with any measure of agonistic behavior" else paste0(n_cred_s2, " of ", nrow(table_2), " predictor-outcome combinations in Table S2 have a credible relationship (pd > 0.975)")`. The sample (n = `r t2_flag$n` males) is small.
 :::
 
 ###### Prior and posterior predictive checks
@@ -1490,7 +1544,7 @@ The dear enemy effect predicts that territorial males should respond differently
 # cannot be placed in a bird-by-bird matrix). This section needs those
 # floater (unidentified-intruder) rows back, so a separate floater-inclusive
 # version is rebuilt directly from the raw file rather than reusing `focal`.
-focal_raw_with_floaters <- read.csv(file.path(data_dir, "LBH_all_corrected_focal_Bird.csv"), stringsAsFactors = FALSE) %>%
+focal_raw_with_floaters <- focal_obs_raw %>%   # observed records only (see @sec-data-import)
   # See the identical fix and explanation in @sec-data-import: "JUAN" is an
   # unresolved-identity placeholder appearing in both the focal-bird and
   # intruder color-code columns, and must be filtered on those columns
@@ -1648,13 +1702,13 @@ knitr::kable(distlek_interaction_table %>% mutate(across(c(Estimate, Q2.5, Q97.5
              caption = "Combined Bayesian Gamma model (lek-controlled) testing whether the distance-to-lek-center effect on mean interaction duration differs between floater- and territorial-directed agonistic behavior, via an explicit interaction term, rather than as two separately fit models.")
 ```
 
-Distance to lek center tends to predict mean interaction duration against territorial neighbors but not against floaters (manuscript's original two-step comparison: partial Spearman r = -0.648, p = 0.012, n = 14 for territorial; r = +0.402, p = 0.110 for floaters). The interaction term above tests this asymmetry in a single model (posterior `Estimate` = `r round(distlek_interaction_table$Estimate[3], 2)`, 95% CI \[`r round(distlek_interaction_table$Q2.5[3], 2)`, `r round(distlek_interaction_table$Q97.5[3], 2)`\], pd = `r round(distlek_interaction_table$pd[3], 3)`): the interval just reaches zero and pd falls just short of the 0.975 threshold used in this document, so the asymmetry is strongly suggested but not fully credible.
+Distance to lek center tends to predict mean interaction duration against territorial neighbors but not against floaters. The interaction term above tests this asymmetry in a single model (posterior `Estimate` = `r round(distlek_interaction_table$Estimate[3], 2)`, 95% CI \[`r round(distlek_interaction_table$Q2.5[3], 2)`, `r round(distlek_interaction_table$Q97.5[3], 2)`\], pd = `r round(distlek_interaction_table$pd[3], 3)`): the asymmetry is `r pd_label(distlek_interaction_table$pd[3])`.
 
 ## Fig. S4: distance-to-lek-center effect on interaction duration, by challenger type
 
 ```{r}
 #| label: fig-s4
-#| fig-cap: "Fig. S4. Distance to lek center (m) vs. mean interaction duration (s), separately for floater-directed (n = larger sample) and territorial-directed (n = 14) agonistic behavior. Lines and shaded bands: fitted relationship and 95% credible interval from the combined interaction model (fit_table3_distlek_interaction), lek held at its reference level."
+#| fig-cap: !expr 'paste0("Fig. S4. Distance to lek center (m) vs. mean interaction duration (s), separately for floater-directed (n = ", sum(split_data$challenger_type == "Floater"), " males) and territorial-directed (n = ", sum(split_data$challenger_type == "Territorial"), " males) agonistic behavior. Lines and shaded bands: fitted relationship and 95% credible interval from the combined interaction model (fit_table3_distlek_interaction), lek held at its reference level.")'
 
 # Model-based fitted relationship (response scale) directly from brms's own
 # conditional_effects(), rather than a hand-built fitted() grid -- this is
@@ -1720,13 +1774,13 @@ brmsish::extended_summary(
 
 ### Model summary
 
-- No divergent transitions and R-hat approx 1.00 expected across all parameters in the table above, consistent with every other Gamma-family model in this document; because this model has three population-level coefficients (the distlek main effect, the challenger-type main effect, and their interaction) plus the shape parameter, check ESS specifically on the interaction term -- interaction terms in an unbalanced design (n = 14 territorial-directed vs. a much larger floater-directed sample) can mix more slowly than the main effects even when the rest of the model converges cleanly.
+- Sampling diagnostics: `r diag_text(fit_table3_distlek_interaction)`. Interaction terms in an unbalanced design (`r sum(split_data$challenger_type == "Territorial")` territorial-directed vs. `r sum(split_data$challenger_type == "Floater")` floater-directed male means) can mix more slowly than the main effects, so ESS is worth checking on the interaction term in particular.
 - This model replaces the two separately fit per-type distlek models used previously: the interaction coefficient here is the formal statistical test of the asymmetry described above, rather than an informal comparison of two separate credible intervals. Because the two challenger types are so unequally sampled, the interaction's own credible interval is the number to look at before claiming the asymmetry is statistically supported, not just the direction/significance of each per-type slope considered separately.
 
 ### Interpretation
 
-- The interaction is credible (pd = 0.974): distance to lek center predicts interaction duration differently against territorial neighbors than against floaters, confirming the dear enemy spatial asymmetry as a formally tested result rather than a suggestive pattern read off two separate models.
-- Biologically, floater-directed agonistic behavior is essentially unrelated to a male's centrality (slope near zero, pd = 0.739), whereas neighbor-directed interactions tend to be shorter for more central males (floater-reference slope + interaction ~ -0.34), consistent with central males having more at stake in contests with the neighbors that border them.
+- The distance x opponent-class term is `r pd_label(distlek_interaction_table$pd[3])` (pd = `r round(distlek_interaction_table$pd[3], 3)`): it tests in a single model whether distance to lek center predicts interaction duration differently against territorial neighbors than against floaters.
+- Biologically, floater-directed agonistic behavior is essentially unrelated to a male's centrality (slope = `r round(distlek_interaction_table$Estimate[1], 2)`, pd = `r round(distlek_interaction_table$pd[1], 3)`), whereas neighbor-directed interactions tend to be shorter for more central males (floater-reference slope + interaction = `r round(median(draws_distlek_int$b_distlek_z + draws_distlek_int[["b_distlek_z:challenger_typeTerritorial"]]), 2)`), consistent with central males having more at stake in contests with the neighbors that border them.
 :::
 
 ###### Prior and posterior predictive checks
@@ -2059,10 +2113,10 @@ vp_ci <- function(o, m, comp) paste0(vp_get(o, m, comp, "Q2.5"), "--", vp_get(o,
 
 ::: {.callout-note appearance="simple"}
 - **Most of the variation occurs among interactions.** Residual variance accounts for `r vp_get("duration", "A", "Residual (among interactions)")`% of the variation in interaction duration and `r vp_get("intensity", "A", "Residual (among interactions)")`% of the variation in interaction intensity (model A): individual interactions differ greatly even for the same male and opponent class.
-- **Opponent class is the clearest structured component.** It explains `r vp_get("intensity", "A", "Opponent class")`% of the variation in intensity (95% CI `r vp_ci("intensity", "A", "Opponent class")`) and `r vp_get("duration", "A", "Opponent class")`% of the variation in duration (`r vp_ci("duration", "A", "Opponent class")`); both intervals exclude zero. Note that the proportion explained by a binary fixed effect also depends on how common each class is: interactions with neighbors are only 8% of all interactions, which caps this proportion even though the effect itself is large (@sec-dearenemy-level).
-- **Consistent individual differences are small and uncertain.** The focal-male component (a male's tendency to fight longer or more intensely regardless of opponent class) explains `r vp_get("duration", "A", "Focal male")`% of duration (`r vp_ci("duration", "A", "Focal male")`) and `r vp_get("intensity", "A", "Focal male")`% of intensity (`r vp_ci("intensity", "A", "Focal male")`); the male x opponent-class component is of similar size. Neither is clearly distinguishable from zero, and both are smaller than the opponent-class component for intensity.
-- **Among interactions with neighbors, the decomposition is imprecise.** With 71 interactions with neighbors and many pairs observed only once, the focal-male, opponent and pair components all have wide intervals. The focal-male component for intensity has the largest point estimate (`r vp_get("intensity", "B", "Focal male")`%, `r vp_ci("intensity", "B", "Focal male")`), suggesting some males may fight neighbors more intensely than others, but the data cannot separate actor, partner and relationship effects with confidence.
-- Overall, opponent class explains a small but clearly non-zero share of the variation, whereas consistent differences among focal males are not clearly detectable. This supports agonistic behavior depending on the type of opponent more than on a fixed individual tendency, but most of the variation in individual interactions remains unexplained by either.
+- **Opponent class is the clearest structured component.** It explains `r vp_get("intensity", "A", "Opponent class")`% of the variation in intensity (95% CI `r vp_ci("intensity", "A", "Opponent class")`) and `r vp_get("duration", "A", "Opponent class")`% of the variation in duration (`r vp_ci("duration", "A", "Opponent class")`); the lower limits of the intervals are `r vp_get("intensity", "A", "Opponent class", "Q2.5")`% and `r vp_get("duration", "A", "Opponent class", "Q2.5")`%. Note that the proportion explained by a binary fixed effect also depends on how common each class is: interactions with neighbors are only `r round(100 * mean(vp_bouts$neighbor))`% of all interactions, which caps this proportion even though the effect itself is large (@sec-dearenemy-level).
+- **Consistent individual differences.** The focal-male component (a male's tendency to fight longer or more intensely regardless of opponent class) explains `r vp_get("duration", "A", "Focal male")`% of duration (`r vp_ci("duration", "A", "Focal male")`) and `r vp_get("intensity", "A", "Focal male")`% of intensity (`r vp_ci("intensity", "A", "Focal male")`); the male x opponent-class component explains `r vp_get("duration", "A", "Male x opponent class")`% of duration (`r vp_ci("duration", "A", "Male x opponent class")`) and `r vp_get("intensity", "A", "Male x opponent class")`% of intensity (`r vp_ci("intensity", "A", "Male x opponent class")`). For intensity, the focal-male component is `r ifelse(vp_get("intensity", "A", "Focal male") > vp_get("intensity", "A", "Opponent class"), "larger", "smaller")` than the opponent-class component, but its interval is much wider.
+- **Among interactions with neighbors, the decomposition is imprecise.** With `r sum(vp_bouts$neighbor == 1)` interactions with neighbors and many pairs observed only once, the focal-male, opponent and pair components all have wide intervals. The focal-male component for intensity has the largest point estimate (`r vp_get("intensity", "B", "Focal male")`%, `r vp_ci("intensity", "B", "Focal male")`), suggesting some males may fight neighbors more intensely than others, but the data cannot separate actor, partner and relationship effects with confidence.
+- Overall, opponent class explains a small but clearly non-zero share of the variation, consistent differences among focal males are estimated with wide uncertainty, and most of the variation in individual interactions remains unexplained by either.
 :::
 
 ## Floater- vs. territorial-directed agonistic behavior are uncorrelated within birds
@@ -2130,7 +2184,7 @@ knitr::kable(dearenemy_table %>% select(comparison, Estimate, Q2.5, Q97.5, pd, n
              caption = "Interaction frequency: Bayesian negative-binomial regression (territorial-directed count on floater-directed count, raw scale, lek-controlled). Mean interaction duration: Bayesian Gamma regression (raw-scale outcome, lek-controlled). Both compare a bird's floater-directed and territorial-directed measures of agonistic behavior.")
 ```
 
-Both posteriors are centered near zero with pd well below 0.95 (manuscript: all \|r\| \< 0.34, all p \> 0.23, n = 14), meaning a bird's floater-directed agonistic behavior tells you essentially nothing about its territorial-neighbor- directed agonistic behavior. This is the manuscript's central quantitative evidence for context-specific modulation rather than a fixed individual aggressive disposition.
+The two slopes have pd = `r round(res_dearenemy_number_summary$pd, 3)` (interaction frequency) and pd = `r round(res_dearenemy_intensity$summary$pd, 3)` (mean interaction duration; n = `r nrow(wide_check)` males), both `r pd_label(max(res_dearenemy_number_summary$pd, res_dearenemy_intensity$summary$pd))`, meaning a bird's floater-directed agonistic behavior tells you essentially nothing about its territorial-neighbor- directed agonistic behavior. This is the manuscript's central quantitative evidence for context-specific modulation rather than a fixed individual aggressive disposition.
 
 ### Model diagnostics: dear-enemy models
 
@@ -2155,11 +2209,11 @@ brmsish::extended_summary(
 
 ### Model summary
 
-- No divergent transitions and R-hat approx 1.00 for all parameters in the table above; the negative-binomial shape parameter, often the hardest-mixing parameter in count models, shows ESS in the thousands as well, so the near-zero posterior slope (pd = 0.648) reported above is a well-estimated null result rather than an artifact of poor sampling.
+- Sampling diagnostics: `r diag_text(fit_dearenemy_number)`. The negative-binomial shape parameter is included in these values, so the posterior slope reported above (pd = `r round(res_dearenemy_number_summary$pd, 3)`) is not an artifact of poor sampling.
 
 ### Interpretation
 
-- A bird's floater-directed and territorial-directed interaction frequency are statistically unrelated (pd = 0.648, close to a coin flip on direction) -- a male's overall tendency to engage often is not a fixed personal trait that carries across challenger types.
+- A bird's floater-directed and territorial-directed interaction frequency are statistically unrelated (pd = `r round(res_dearenemy_number_summary$pd, 3)`) -- a male's overall tendency to engage often is not a fixed personal trait that carries across challenger types.
 - This is direct evidence against a simple "more aggressive individual" explanation for variation in interaction frequency, and supports the dear-enemy framing instead: how often a male engages depends on who he is engaging with, not on a stable individual disposition.
 :::
 
@@ -2195,11 +2249,11 @@ brmsish::extended_summary(
 
 ### Model summary
 
-- As with the interaction-frequency model above, no divergent transitions and R-hat approx 1.00 across the table; ESS in the thousands confirm that the equally null posterior for mean interaction duration (floater- vs. territorial-directed) is a genuine estimate. Both dear-enemy submodels converge equally cleanly, so neither result should be trusted more than the other on diagnostic grounds alone.
+- Sampling diagnostics: `r diag_text(res_dearenemy_intensity$fit)`.
 
 ### Interpretation
 
-- The same null pattern holds for interaction duration (pd = 0.711): how long a male's fights last against floaters tells you nothing about how long his fights last against territorial neighbors.
+- The same null pattern holds for interaction duration (pd = `r round(res_dearenemy_intensity$summary$pd, 3)`): how long a male's fights last against floaters tells you nothing about how long his fights last against territorial neighbors.
 - Together with the interaction-frequency result above, both dear-enemy submodels point the same direction: agonistic behavior in this system is context-specific (who the opponent is) rather than an expression of a fixed individual aggressiveness trait -- the manuscript's central quantitative argument for context-dependent modulation.
 :::
 
@@ -2223,8 +2277,8 @@ If agonistic behavior is modulated by accumulated experience, males that already
 - **Statistical hypothesis:** years of prior territorial experience (before
   2013) negatively predict current mean interaction intensity.
 - **Variables analyzed:** `years_before_2013` (continuous) and `experienced` (binary: Experienced vs. First-year) against `mean_aggression_intensity`.
-- **Statistical method:** a Bayesian rank-based partial regression (lek as a fixed effect) for the continuous predictor, plus a second Bayesian rank-based partial regression on the binary `experienced` classification itself. The binary version is the one that actually reproduces the manuscript's reported statistic (Fig. S3, r = -0.455, p = 0.051): a rank-based test on a two-level grouping variable is the direct Bayesian analog of the manuscript's Mann-Whitney U comparison (both work by jointly ranking all observations across the two groups), whereas the continuous `years_before_2013` version is a related but distinct robustness check using a finer-grained predictor, not a reproduction of the same reported number.
-- **Expected output:** both experience Bayesian regressions (continuous and binary; the binary one targets manuscript r = -0.455, p = 0.051) and Fig. S3, the boxplot comparing experienced and first-year males.
+- **Statistical method:** a Bayesian rank-based partial regression (lek as a fixed effect) for the continuous predictor, plus a second Bayesian rank-based partial regression on the binary `experienced` classification itself. A rank-based test on a two-level grouping variable is the Bayesian analog of a Mann-Whitney U comparison (both jointly rank all observations across the two groups); the continuous `years_before_2013` version is a robustness check using a finer-grained predictor.
+- **Expected output:** both experience Bayesian regressions (continuous and binary) and Fig. S3, the boxplot comparing experienced and first-year males.
 
 ```{r}
 #| label: experience-analysis
@@ -2268,7 +2322,7 @@ knitr::kable(experience_summary %>% mutate(across(c(Estimate, Q2.5, Q97.5, pd), 
              caption = "Bayesian rank-based partial regression (lek-controlled): years of prior territorial experience (continuous) vs. current mean interaction intensity.")
 
 knitr::kable(experience_binary_summary %>% mutate(across(c(Estimate, Q2.5, Q97.5, pd), ~round(.x, 3))),
-             caption = "Bayesian rank-based partial regression (lek-controlled): experienced vs. first-year (binary) vs. current mean interaction intensity -- the direct Bayesian analog of the manuscript's Mann-Whitney U test (Fig. S3; manuscript: r = -0.455, p = 0.051).")
+             caption = "Bayesian rank-based partial regression (lek-controlled): experienced vs. first-year (binary) vs. current mean interaction intensity -- the Bayesian analog of a Mann-Whitney U test (Fig. S3).")
 
 knitr::kable(intensity_by_experience %>% mutate(across(where(is.numeric), ~round(.x, 2))),
              caption = "Mean interaction intensity (mean +/- SD) by prior territorial experience.")
@@ -2297,11 +2351,11 @@ brmsish::extended_summary(
 
 ### Model summary
 
-- No divergent transitions and R-hat approx 1.00 for all parameters; minimum ESS in the table above is in the thousands, which matters here because this model underlies the pd = 0.99 result described above -- a value strong enough that it is worth double-checking it is not inflated by poor mixing, and the diagnostics confirm it is not.
+- Sampling diagnostics: `r diag_text(res_experience_binary$fit)`.
 
 ### Interpretation
 
-- Experienced territory holders show credibly lower interaction intensity than first-year holders (pd = 0.99), a moderate-to-large effect (standardized difference ~0.50) -- males become less aggressive, not more, as they accumulate time on a territory.
+- The difference in interaction intensity between experienced and first-year territory holders is `r pd_label(experience_binary_summary$pd)` (standardized effect = `r round(experience_binary_summary$Estimate, 2)`, pd = `r round(experience_binary_summary$pd, 3)`); a negative effect means experienced males fight at lower intensity.
 - Experienced territory holders fought at lower intensity than first-year holders. This extends opponent-dependent modulation beyond a single season, consistent with males economizing agonistic behavior as they accumulate territorial experience; whether this reflects familiarity with neighbors, established boundaries, contest experience or age cannot be separated with these data.
 :::
 
@@ -2320,7 +2374,7 @@ plot_prior_pc(res_experience_binary$fit, "experience_intensity_binary") +
 
 ```{r}
 #| label: fig-s3
-#| fig-cap: "Fig. S3. Mean interaction intensity in 2013 for first-year (n = 11) vs. experienced (n = 9) territorial males."
+#| fig-cap: !expr 'paste0("Fig. S3. Mean interaction intensity in 2013 for first-year (n = ", sum(agg$experienced == "First-year" & !is.na(agg$mean_aggression_intensity), na.rm = TRUE), ") vs. experienced (n = ", sum(agg$experienced == "Experienced" & !is.na(agg$mean_aggression_intensity), na.rm = TRUE), ") territorial males.")'
 
 # A lighter, narrower sub-range of the same mako scale (rather than the
 # full-range `lek_colors`) for the box fill, so it reads as visually
@@ -2345,7 +2399,7 @@ ggsave(file.path(fig_dir, "FigS3_experience_vs_intensity.tiff"), fig_S3,
        width = 5, height = 4.5, dpi = 300, compression = "lzw")
 ```
 
-**Biological interpretation.** Experienced males (those holding territory in at least one year before 2013) fight at substantially lower intensity than first-year holders, despite the lek-level control (binary comparison, matching the manuscript's reported Fig. S3 statistic: posterior `Estimate` = `r round(experience_binary_summary$Estimate, 2)`, pd = `r round(experience_binary_summary$pd, 3)`; the continuous years-based version above shows the same direction: `Estimate` = `r round(experience_summary$Estimate, 2)`, pd = `r round(experience_summary$pd, 3)`). Agonistic behavior therefore changes over a male's territorial career rather than being fixed.
+**Biological interpretation.** Experienced males (those holding territory in at least one year before 2013) fight at substantially lower intensity than first-year holders, despite the lek-level control (binary comparison: posterior `Estimate` = `r round(experience_binary_summary$Estimate, 2)`, pd = `r round(experience_binary_summary$pd, 3)`; the continuous years-based version above shows the same direction: `Estimate` = `r round(experience_summary$Estimate, 2)`, pd = `r round(experience_summary$pd, 3)`). Agonistic behavior therefore changes over a male's territorial career rather than being fixed.
 
 # Tenure Analyses: Agonistic Behavior Predicts Future Territorial Success {#sec-tenure}
 
@@ -2387,7 +2441,7 @@ knitr::kable(tenure_table %>% select(outcome_label, Estimate, Q2.5, Q97.5, pd, n
              caption = "Bayesian rank-based partial regressions (lek-controlled): 2013 measures of agonistic behavior vs. years territorial after 2013.")
 ```
 
-Interaction frequency positively predicts subsequent tenure (manuscript: r = +0.524, p = 0.021), while mean interaction duration shows the predicted negative (though only marginal) trend (manuscript: r = -0.423, p = 0.071).
+Interaction frequency and subsequent tenure: slope = `r round(res_tenure_number$summary$Estimate, 2)`, pd = `r round(res_tenure_number$summary$pd, 3)` (`r pd_label(res_tenure_number$summary$pd)`). Mean interaction duration and subsequent tenure: slope = `r round(res_tenure_duration$summary$Estimate, 2)`, pd = `r round(res_tenure_duration$summary$pd, 3)` (`r pd_label(res_tenure_duration$summary$pd)`).
 
 ### Model diagnostics: tenure models
 
@@ -2412,12 +2466,12 @@ brmsish::extended_summary(
 
 ### Model summary
 
-- No divergent transitions and R-hat approx 1.00 across the table above; ESS in the thousands support the posterior slope reported above (pd = 0.924) as a genuine, if moderate, estimate -- the diagnostics rule out poor sampling as an explanation for why this result falls just short of the pd >= 0.95 threshold used elsewhere in the manuscript.
+- Sampling diagnostics: `r diag_text(res_tenure_number$fit)`.
 
 ### Interpretation
 
-- More frequent engagement in agonistic interactions in 2013 is associated with holding the territory for more years afterward, but the evidence is moderate rather than strong (pd = 0.924, just below the pd >= 0.95 threshold used elsewhere, with the CI edging toward zero) -- suggestive of a fitness-relevant signal, not a confirmed one.
-- Biologically, this is consistent with persistent engagement (successfully repelling the frequent floater intrusions that make up 91% of all interactions) being the behavioral currency tied to territorial success, rather than escalation intensity per interaction -- but given the sub-threshold evidence, this should be framed cautiously in the manuscript rather than as an established result.
+- More frequent engagement in agonistic interactions in 2013 is associated with holding the territory for more years afterward, with evidence that is `r pd_label(res_tenure_number$summary$pd)` (pd = `r round(res_tenure_number$summary$pd, 3)`).
+- Biologically, this is consistent with persistent engagement (successfully repelling the frequent floater intrusions that make up `r round(100 * mean(focal_split$challenger_type == "Floater"))`% of all interactions) being the behavioral currency tied to territorial success, rather than escalation intensity per interaction -- but given the sub-threshold evidence, this should be framed cautiously in the manuscript rather than as an established result.
 :::
 
 ###### Prior and posterior predictive checks (interaction frequency)
@@ -2452,12 +2506,11 @@ brmsish::extended_summary(
 
 ### Model summary
 
-- Diagnostics match the interaction-frequency tenure model above: no divergent transitions, R-hat approx 1.00, and thousands of effective samples, so the negative but only marginal posterior trend for mean interaction duration vs. subsequent tenure (described above) is a stable estimate rather than a sampling artifact.
+- Sampling diagnostics: `r diag_text(res_tenure_duration$fit)`.
 
 ### Interpretation
 
-- Mean interaction duration in 2013 trends negatively with subsequent tenure (pd = 0.931, also just below threshold) -- males whose individual fights last longer do not go on to hold territories longer, and if anything the trend runs the other way.
-- Read alongside the interaction-frequency result above, this is consistent with persistence (many, not necessarily prolonged, successful defenses) rather than fight intensity being what predicts future territorial success -- though, as with interaction frequency, this trend does not clear the pd >= 0.95 threshold and should be described as suggestive rather than conclusive.
+- Mean interaction duration in 2013 is related to subsequent tenure with slope = `r round(res_tenure_duration$summary$Estimate, 2)` (pd = `r round(res_tenure_duration$summary$pd, 3)`, `r pd_label(res_tenure_duration$summary$pd)`).
 :::
 
 ###### Prior and posterior predictive checks (mean interaction duration)
@@ -2514,7 +2567,7 @@ ggsave(file.path(fig_dir, "Fig1_aggression_vs_tenure.tiff"), fig1,
        width = 6.5, height = 5, dpi = 300, compression = "lzw")
 ```
 
-**Biological interpretation.** Birds that engaged in more agonistic interactions during the 2013 study season went on to hold their territories for more subsequent years, regardless of lek or prior experience (open and filled symbols follow the same trend). Combined with the finding that `r round(100 * mean(focal_split$challenger_type == "Floater"), 1)`% of all recorded interactions involved unidentified floaters (@sec-dearenemy), this suggests that persistence in repelling floater intrusions -- rather than escalation intensity -- is the behavioral currency most closely tied to territorial success in this system.
+**Biological interpretation.** The relationship between the number of agonistic interactions in 2013 and later territory tenure is `r pd_label(res_tenure_number$summary$pd)` (open and filled symbols show experienced and first-year males). Combined with the finding that `r round(100 * mean(focal_split$challenger_type == "Floater"), 1)`% of all recorded interactions involved unidentified floaters (@sec-dearenemy), any such link would mostly reflect persistence in repelling floater intrusions rather than escalation intensity.
 
 # Supplementary Analyses: Morphological Correlation Matrix {#sec-supplementary}
 
@@ -2827,15 +2880,15 @@ overall_summary <- data.frame(
   ),
   `Biological interpretation` = c(
     "What predicts fighting time between two territory holders is their relative position in the lek: a male fights longer with opponents that are less central than himself -- lek-center occupancy is a contested, actively defended resource.",
-    "Every male with interactions with neighbors had shorter interactions with territorial neighbors than with floaters -- a dear-enemy-like asymmetry, measured within males.",
+    paste0(dearenemy_level_table$males_lower_with_neighbors[1], " of ", dearenemy_level_table$males_lower_with_neighbors[1] + dearenemy_level_table$males_higher_with_neighbors[1], " males with interactions with neighbors had shorter interactions with territorial neighbors than with floaters -- a dear-enemy-like asymmetry, measured within males."),
     "The same interactions with neighbors contained more displays and contact chases -- neighbor contests are compressed (short but intense), floater intrusions long but mostly without overt agonistic behavior.",
-    "The lek-position effect on interaction duration tends to differ between neighbor- and floater-directed interactions; the interval just reaches zero (pd just below 0.975), so this is strong but not fully credible support for a dear-enemy asymmetry linked to lek position.",
-    "A male's agonistic behavior toward floaters does not predict his agonistic behavior toward neighbors, and a moderate positive association is improbable -- no evidence of a fixed individual 'aggressiveness' across opponent types.",
-    "Likewise for interaction duration -- agonistic behavior is context-specific (who the opponent is) rather than an individual disposition.",
-    "Experienced territory holders fight at lower intensity than first-year holders -- agonistic behavior changes across a male's territorial career rather than being fixed.",
+    paste0("Evidence that the lek-position effect on interaction duration differs between neighbor- and floater-directed interactions is ", pd_label(distlek_interaction_table$pd[3]), "."),
+    paste0("Whether a male's interaction frequency toward floaters predicts his frequency toward neighbors: ", pd_label(res_dearenemy_number_summary$pd), "; probability of a moderate positive association = ", sprintf("%.2f", p_mod_number), "."),
+    paste0("Same test for mean interaction duration: ", pd_label(res_dearenemy_intensity$summary$pd), "; probability of a moderate positive association = ", sprintf("%.2f", p_mod_intensity), "."),
+    paste0("Lower interaction intensity in experienced than in first-year territory holders: ", pd_label(experience_binary_summary$pd), "."),
     "Once the other traits are held constant, no individual trait (weapon, body size, lek position, territory size) credibly predicts a male's overall agonistic behavior -- consistent with agonistic behavior being shaped by relationships rather than individual attributes.",
-    "More frequent agonistic interactions in 2013 tend to predict more years of later territory tenure (a trend) -- effort in agonistic interactions may reflect competitive ability that carries forward.",
-    "Longer interactions in 2013 tend to predict fewer years of later tenure (a trend) -- quickly resolved contests may go with holding a territory longer.",
+    paste0("Number of agonistic interactions in 2013 and later territory tenure: ", pd_label(tenure_table$pd[1]), "."),
+    paste0("Mean interaction duration in 2013 and later territory tenure: ", pd_label(tenure_table$pd[2]), "."),
     "The bill tip is a reliable measurement, whereas tarsus length is essentially measurement error -- traits with low repeatability were excluded from all analyses."
   ),
   check.names = FALSE
@@ -2863,6 +2916,55 @@ for (f in list.files(fig_dir, pattern = "\\.tiff$", full.names = TRUE)) {
   magick::image_write(img, file.path(web_dir, sub("\\.tiff$", ".png", basename(f))),
                       format = "png")
 }
+```
+
+```{r}
+#| label: export-key-results
+#| include: false
+
+# Every number quoted on the website's landing page (index.qmd) and in the
+# manuscript is read from this file, so that reported statistics always
+# come from the fitted models and the data of the latest render.
+sex_males <- !is.na(agg$number)
+key_results <- list(
+  records = observed_filter_summary,
+  n_interactions = nrow(bouts),
+  n_interactions_duration = nrow(bouts_duration),
+  n_zero_duration = n_zero_duration,
+  n_floater = sum(bouts$neighbor == 0),
+  n_neighbor = sum(bouts$neighbor == 1),
+  n_males = sum(sex_males),
+  n_males_by_lek = as.list(table(agg$Lek[sex_males])),
+  n_experienced = sum(agg$experienced[sex_males] == "Experienced", na.rm = TRUE),
+  n_first_year = sum(agg$experienced[sex_males] == "First-year", na.rm = TRUE),
+  intensity_by_experience = agg[sex_males, ] %>% group_by(experienced) %>%
+    summarise(mean = mean(mean_aggression_intensity, na.rm = TRUE),
+              sd = sd(mean_aggression_intensity, na.rm = TRUE), .groups = "drop"),
+  dyad_summary = dyad_summary,
+  dyadic = list(Estimate = table_S1$Estimate[1], Q2.5 = table_S1$Q2.5[1], Q97.5 = table_S1$Q97.5[1],
+                pd = p_direction(draws_dyad$b_distlek_diff_z), n = nrow(dyad_nz_all)),
+  pca = list(pc1_var = unname(pca_importance["Proportion of Variance", "PC1"]),
+             pc1_loadings = body_size_pca$rotation[, 1], n_ref = nrow(pca_ref)),
+  repeatability = repeatability_table,
+  independence = independence_checks,
+  table_s2 = table_2,
+  table_2 = table_2b,
+  table_3 = table_3,
+  distlek_interaction = distlek_interaction_table,
+  within_male = dearenemy_level_table,
+  behaviors = behavior_table,
+  spearman = list(rho = unname(int_dur_spearman$estimate), p = int_dur_spearman$p.value, n = nrow(bouts)),
+  consistency = dearenemy_table,
+  p_moderate = list(number = p_mod_number, duration = p_mod_intensity),
+  variance = vp_table,
+  experience_binary = experience_binary_summary,
+  experience_years = experience_summary,
+  tenure = tenure_table,
+  pct_floater = 100 * mean(bouts$neighbor == 0)
+)
+saveRDS(key_results, file.path(results_dir, "key_results.rds"))
+jsonlite::write_json(key_results, file.path(results_dir, "key_results.json"),
+                     auto_unbox = TRUE, digits = NA, pretty = TRUE)
 ```
 
 # Session Information {#sec-session}

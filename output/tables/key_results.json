@@ -1,0 +1,994 @@
+{
+  "records": {
+    "n_total": 888,
+    "n_kept": 582,
+    "n_not_seen": 286,
+    "n_other": 20,
+    "n_floater_dropped": 298
+  },
+  "n_interactions": 542,
+  "n_interactions_duration": 533,
+  "n_zero_duration": 9,
+  "n_floater": 479,
+  "n_neighbor": 63,
+  "n_males": 19,
+  "n_males_by_lek": {
+    "CCL": 7,
+    "SUR": 12
+  },
+  "n_experienced": 8,
+  "n_first_year": 11,
+  "intensity_by_experience": [
+    {
+      "experienced": "Experienced",
+      "mean": 0.150301915839553,
+      "sd": 0.163824352031373
+    },
+    {
+      "experienced": "First-year",
+      "mean": 0.593843457893848,
+      "sd": 0.680278747020729
+    }
+  ],
+  "dyad_summary": [
+    {
+      "Lek": "CCL",
+      "Total dyads": 42,
+      "Non-zero dyads": 14
+    },
+    {
+      "Lek": "SUR",
+      "Total dyads": 110,
+      "Non-zero dyads": 11
+    }
+  ],
+  "dyadic": {
+    "Estimate": -0.590254659810675,
+    "Q2.5": -0.96643359575,
+    "Q97.5": -0.1996015175,
+    "pd": 0.99775,
+    "n": 25
+  },
+  "pca": {
+    "pc1_var": 0.35497,
+    "pc1_loadings": [0.42486356861594, 0.542850361245743, 0.540038907106074, 0.482868938916111],
+    "n_ref": 213
+  },
+  "repeatability": [
+    {
+      "trait": "tip_length_mm (photo)",
+      "R": 0.874928640619222,
+      "Q2.5": 0.835437369366025,
+      "Q97.5": 0.905443775723592,
+      "bird_years": 159,
+      "birds": 149,
+      "measurements": 368
+    },
+    {
+      "trait": "Total.culmen",
+      "R": 0.80118351060875,
+      "Q2.5": 0.646366386361064,
+      "Q97.5": 0.894591966437692,
+      "bird_years": 37,
+      "birds": 35,
+      "measurements": 74
+    },
+    {
+      "trait": "External.rectriz",
+      "R": 0.775508676150731,
+      "Q2.5": 0.564014876992186,
+      "Q97.5": 0.886140664217137,
+      "bird_years": 28,
+      "birds": 25,
+      "measurements": 56
+    },
+    {
+      "trait": "Exposed.culmen",
+      "R": 0.743121949451858,
+      "Q2.5": 0.580548300207063,
+      "Q97.5": 0.847072174715946,
+      "bird_years": 46,
+      "birds": 44,
+      "measurements": 97
+    },
+    {
+      "trait": "Central.rectriz",
+      "R": 0.731269174603931,
+      "Q2.5": 0.488111907567249,
+      "Q97.5": 0.865512892692834,
+      "bird_years": 28,
+      "birds": 26,
+      "measurements": 56
+    },
+    {
+      "trait": "Bill.base.width",
+      "R": 0.674366169779266,
+      "Q2.5": 0.386812988527193,
+      "Q97.5": 0.841291216452923,
+      "bird_years": 26,
+      "birds": 24,
+      "measurements": 52
+    },
+    {
+      "trait": "Flattened.wing.length",
+      "R": 0.438244235211343,
+      "Q2.5": 0.0968575978876187,
+      "Q97.5": 0.673609959164626,
+      "bird_years": 39,
+      "birds": 36,
+      "measurements": 82
+    },
+    {
+      "trait": "Weight",
+      "R": 0.318351045882495,
+      "Q2.5": 0.182846164807644,
+      "Q97.5": 0.440964857349998,
+      "bird_years": 161,
+      "birds": 143,
+      "measurements": 363
+    },
+    {
+      "trait": "Unflattened.wing.length",
+      "R": 0.21161474294592,
+      "Q2.5": 0.00130185973502077,
+      "Q97.5": 0.512101418783682,
+      "bird_years": 38,
+      "birds": 35,
+      "measurements": 76
+    },
+    {
+      "trait": "Bill.base.height",
+      "R": 0.19342348315026,
+      "Q2.5": 0.000609999683457836,
+      "Q97.5": 0.551799918281444,
+      "bird_years": 26,
+      "birds": 24,
+      "measurements": 52
+    },
+    {
+      "trait": "Mandible.color.value",
+      "R": 0.0493864266099391,
+      "Q2.5": 9.13790766662187e-05,
+      "Q97.5": 0.4248414982582,
+      "bird_years": 13,
+      "birds": 13,
+      "measurements": 27
+    },
+    {
+      "trait": "bill_height_mm (photo)",
+      "R": 0.0287450722732155,
+      "Q2.5": 5.32222108020101e-05,
+      "Q97.5": 0.231436576834358,
+      "bird_years": 56,
+      "birds": 56,
+      "measurements": 130
+    },
+    {
+      "trait": "Mean.tarsus.length",
+      "R": 0.0247771147526685,
+      "Q2.5": 4.26719540281521e-05,
+      "Q97.5": 0.220302444374438,
+      "bird_years": 37,
+      "birds": 34,
+      "measurements": 75
+    }
+  ],
+  "independence": [
+    {
+      "Pair": "Bill tip ~ culmen",
+      "r": -0.150947999406944,
+      "CI_low": -0.556308681863027,
+      "CI_high": 0.312443250366789,
+      "p": 0.525265613573985,
+      "n": 20
+    },
+    {
+      "Pair": "Bill tip ~ body size (PC1)",
+      "r": 0.480362522437601,
+      "CI_low": 0.0173931582128901,
+      "CI_high": 0.773714135984472,
+      "p": 0.0436205331058666,
+      "n": 18
+    }
+  ],
+  "table_s2": [
+    {
+      "predictor": "tip_length_mm",
+      "outcome": "mean_aggression_intensity",
+      "Estimate": -0.312367472107837,
+      "Q2.5": -0.770404889,
+      "Q97.5": 0.158873677249999,
+      "pd": 0.912416666666667,
+      "n": 19
+    },
+    {
+      "predictor": "tip_length_mm",
+      "outcome": "Total_time_sum",
+      "Estimate": -0.429203523581587,
+      "Q2.5": -0.85467597125,
+      "Q97.5": 0.0023353547724999,
+      "pd": 0.97425,
+      "n": 19
+    },
+    {
+      "predictor": "tip_length_mm",
+      "outcome": "Total_time_mean",
+      "Estimate": -0.810828722331083,
+      "Q2.5": -1.1123616825,
+      "Q97.5": -0.5034830635,
+      "pd": 1,
+      "n": 19
+    },
+    {
+      "predictor": "tip_length_mm",
+      "outcome": "number",
+      "Estimate": -0.0205131655637392,
+      "Q2.5": -0.36739643475,
+      "Q97.5": 0.34363544375,
+      "pd": 0.554916666666667,
+      "n": 19
+    },
+    {
+      "predictor": "Weight",
+      "outcome": "mean_aggression_intensity",
+      "Estimate": 0.103212597761513,
+      "Q2.5": -0.38175145725,
+      "Q97.5": 0.5947064275,
+      "pd": 0.664,
+      "n": 19
+    },
+    {
+      "predictor": "Weight",
+      "outcome": "Total_time_sum",
+      "Estimate": 0.164872812659369,
+      "Q2.5": -0.306269425,
+      "Q97.5": 0.63167813375,
+      "pd": 0.76275,
+      "n": 19
+    },
+    {
+      "predictor": "Weight",
+      "outcome": "Total_time_mean",
+      "Estimate": 0.136010037328678,
+      "Q2.5": -0.3864899145,
+      "Q97.5": 0.64568307075,
+      "pd": 0.708333333333333,
+      "n": 19
+    },
+    {
+      "predictor": "Weight",
+      "outcome": "number",
+      "Estimate": 0.134118617818714,
+      "Q2.5": -0.188908255,
+      "Q97.5": 0.467300287,
+      "pd": 0.801833333333333,
+      "n": 19
+    },
+    {
+      "predictor": "Exposed.culmen",
+      "outcome": "mean_aggression_intensity",
+      "Estimate": -0.161659106844469,
+      "Q2.5": -0.649025208,
+      "Q97.5": 0.33335008725,
+      "pd": 0.750583333333333,
+      "n": 19
+    },
+    {
+      "predictor": "Exposed.culmen",
+      "outcome": "Total_time_sum",
+      "Estimate": 0.144289975098184,
+      "Q2.5": -0.315243041,
+      "Q97.5": 0.60519833,
+      "pd": 0.743666666666667,
+      "n": 19
+    },
+    {
+      "predictor": "Exposed.culmen",
+      "outcome": "Total_time_mean",
+      "Estimate": 0.186574966379766,
+      "Q2.5": -0.30289397125,
+      "Q97.5": 0.67814185225,
+      "pd": 0.776166666666667,
+      "n": 19
+    },
+    {
+      "predictor": "Exposed.culmen",
+      "outcome": "number",
+      "Estimate": 0.0585614348291522,
+      "Q2.5": -0.269509439,
+      "Q97.5": 0.3757794105,
+      "pd": 0.647333333333333,
+      "n": 19
+    },
+    {
+      "predictor": "body_size_pc1",
+      "outcome": "mean_aggression_intensity",
+      "Estimate": -0.155678106114063,
+      "Q2.5": -0.68915154,
+      "Q97.5": 0.36440070825,
+      "pd": 0.72275,
+      "n": 17
+    },
+    {
+      "predictor": "body_size_pc1",
+      "outcome": "Total_time_sum",
+      "Estimate": -0.203709296186236,
+      "Q2.5": -0.6911410505,
+      "Q97.5": 0.26991964525,
+      "pd": 0.80575,
+      "n": 17
+    },
+    {
+      "predictor": "body_size_pc1",
+      "outcome": "Total_time_mean",
+      "Estimate": -0.377722763485267,
+      "Q2.5": -0.89712247025,
+      "Q97.5": 0.13447976025,
+      "pd": 0.930583333333333,
+      "n": 17
+    },
+    {
+      "predictor": "body_size_pc1",
+      "outcome": "number",
+      "Estimate": 0.00878627753244972,
+      "Q2.5": -0.37605234775,
+      "Q97.5": 0.40048523525,
+      "pd": 0.514083333333333,
+      "n": 17
+    },
+    {
+      "predictor": "distlek",
+      "outcome": "mean_aggression_intensity",
+      "Estimate": -0.0774639401598062,
+      "Q2.5": -0.588995153,
+      "Q97.5": 0.434932776999999,
+      "pd": 0.622166666666667,
+      "n": 19
+    },
+    {
+      "predictor": "distlek",
+      "outcome": "Total_time_sum",
+      "Estimate": -0.171161262595292,
+      "Q2.5": -0.646344374,
+      "Q97.5": 0.3048716475,
+      "pd": 0.763916666666667,
+      "n": 19
+    },
+    {
+      "predictor": "distlek",
+      "outcome": "Total_time_mean",
+      "Estimate": -0.0522413578166974,
+      "Q2.5": -0.58523754825,
+      "Q97.5": 0.48264865175,
+      "pd": 0.58275,
+      "n": 19
+    },
+    {
+      "predictor": "distlek",
+      "outcome": "number",
+      "Estimate": -0.111309701127058,
+      "Q2.5": -0.4872671445,
+      "Q97.5": 0.233974395,
+      "pd": 0.730666666666667,
+      "n": 19
+    },
+    {
+      "predictor": "areas",
+      "outcome": "mean_aggression_intensity",
+      "Estimate": 0.361139159421674,
+      "Q2.5": -0.099943176275,
+      "Q97.5": 0.8294299155,
+      "pd": 0.939833333333333,
+      "n": 18
+    },
+    {
+      "predictor": "areas",
+      "outcome": "Total_time_sum",
+      "Estimate": -0.135566563527889,
+      "Q2.5": -0.61374323125,
+      "Q97.5": 0.334280535,
+      "pd": 0.719583333333333,
+      "n": 18
+    },
+    {
+      "predictor": "areas",
+      "outcome": "Total_time_mean",
+      "Estimate": -0.43468787609373,
+      "Q2.5": -0.922093206,
+      "Q97.5": 0.0599148585499997,
+      "pd": 0.959,
+      "n": 18
+    },
+    {
+      "predictor": "areas",
+      "outcome": "number",
+      "Estimate": 0.0566390210938153,
+      "Q2.5": -0.327434433,
+      "Q97.5": 0.44189669675,
+      "pd": 0.615833333333333,
+      "n": 18
+    },
+    {
+      "predictor": "disterr",
+      "outcome": "mean_aggression_intensity",
+      "Estimate": 0.343990779499918,
+      "Q2.5": -0.14243451,
+      "Q97.5": 0.82718726975,
+      "pd": 0.922666666666667,
+      "n": 18
+    },
+    {
+      "predictor": "disterr",
+      "outcome": "Total_time_sum",
+      "Estimate": -0.182487538219363,
+      "Q2.5": -0.666921619,
+      "Q97.5": 0.30770712125,
+      "pd": 0.774166666666667,
+      "n": 18
+    },
+    {
+      "predictor": "disterr",
+      "outcome": "Total_time_mean",
+      "Estimate": -0.426241932388011,
+      "Q2.5": -0.92307946575,
+      "Q97.5": 0.0961569975499997,
+      "pd": 0.949166666666667,
+      "n": 18
+    },
+    {
+      "predictor": "disterr",
+      "outcome": "number",
+      "Estimate": 0.00376869587083333,
+      "Q2.5": -0.36072038925,
+      "Q97.5": 0.38749202325,
+      "pd": 0.50675,
+      "n": 18
+    }
+  ],
+  "table_2": [
+    {
+      "outcome": "number",
+      "predictor": "tip_length_mm",
+      "Estimate": -0.0381065725,
+      "Q2.5": -0.44217659625,
+      "Q97.5": 0.3849793655,
+      "pd": 0.579333333333333,
+      "n": 19
+    },
+    {
+      "outcome": "number",
+      "predictor": "body_size_pc1",
+      "Estimate": 0.014637522,
+      "Q2.5": -0.435229558,
+      "Q97.5": 0.440068757,
+      "pd": 0.529833333333333,
+      "n": 19
+    },
+    {
+      "outcome": "number",
+      "predictor": "distlek",
+      "Estimate": -0.122332705,
+      "Q2.5": -0.537191161,
+      "Q97.5": 0.26141643775,
+      "pd": 0.73725,
+      "n": 19
+    },
+    {
+      "outcome": "number",
+      "predictor": "areas",
+      "Estimate": 0.093254939,
+      "Q2.5": -0.313027466,
+      "Q97.5": 0.50734916025,
+      "pd": 0.68025,
+      "n": 19
+    },
+    {
+      "outcome": "mean_aggression_intensity",
+      "predictor": "tip_length_mm",
+      "Estimate": -0.27213129,
+      "Q2.5": -0.7778086995,
+      "Q97.5": 0.17724526525,
+      "pd": 0.885583333333333,
+      "n": 19
+    },
+    {
+      "outcome": "mean_aggression_intensity",
+      "predictor": "body_size_pc1",
+      "Estimate": 0.133814055,
+      "Q2.5": -0.35430520825,
+      "Q97.5": 0.66844922325,
+      "pd": 0.70825,
+      "n": 19
+    },
+    {
+      "outcome": "mean_aggression_intensity",
+      "predictor": "distlek",
+      "Estimate": 0.0051169132,
+      "Q2.5": -0.41759980125,
+      "Q97.5": 0.47826322975,
+      "pd": 0.50825,
+      "n": 19
+    },
+    {
+      "outcome": "mean_aggression_intensity",
+      "predictor": "areas",
+      "Estimate": 0.51912636,
+      "Q2.5": -0.045438218575,
+      "Q97.5": 0.911160894,
+      "pd": 0.96625,
+      "n": 19
+    },
+    {
+      "outcome": "Total_time_sum",
+      "predictor": "tip_length_mm",
+      "Estimate": -0.357836075,
+      "Q2.5": -0.76076885925,
+      "Q97.5": 0.085518899525,
+      "pd": 0.949333333333333,
+      "n": 19
+    },
+    {
+      "outcome": "Total_time_sum",
+      "predictor": "body_size_pc1",
+      "Estimate": 0.072357627,
+      "Q2.5": -0.36554461875,
+      "Q97.5": 0.47391021675,
+      "pd": 0.641083333333333,
+      "n": 19
+    },
+    {
+      "outcome": "Total_time_sum",
+      "predictor": "distlek",
+      "Estimate": -0.091262107,
+      "Q2.5": -0.45832411125,
+      "Q97.5": 0.25203658975,
+      "pd": 0.7015,
+      "n": 19
+    },
+    {
+      "outcome": "Total_time_sum",
+      "predictor": "areas",
+      "Estimate": -0.06332552,
+      "Q2.5": -0.44284175175,
+      "Q97.5": 0.340079321,
+      "pd": 0.63,
+      "n": 19
+    },
+    {
+      "outcome": "Total_time_mean",
+      "predictor": "tip_length_mm",
+      "Estimate": -0.32818824,
+      "Q2.5": -0.550163822,
+      "Q97.5": -0.098038050075,
+      "pd": 0.995416666666667,
+      "n": 19
+    },
+    {
+      "outcome": "Total_time_mean",
+      "predictor": "body_size_pc1",
+      "Estimate": 0.076728673,
+      "Q2.5": -0.167695315,
+      "Q97.5": 0.31146581075,
+      "pd": 0.740333333333333,
+      "n": 19
+    },
+    {
+      "outcome": "Total_time_mean",
+      "predictor": "distlek",
+      "Estimate": 0.0092993156,
+      "Q2.5": -0.19779855375,
+      "Q97.5": 0.20357041575,
+      "pd": 0.5395,
+      "n": 19
+    },
+    {
+      "outcome": "Total_time_mean",
+      "predictor": "areas",
+      "Estimate": -0.177146455,
+      "Q2.5": -0.387485515,
+      "Q97.5": 0.0308472274249999,
+      "pd": 0.955916666666667,
+      "n": 19
+    }
+  ],
+  "table_3": [
+    {
+      "predictor": "tip_length_mm",
+      "outcome": "Total_time_mean",
+      "Estimate": -0.373272025824217,
+      "Q2.5": -0.57020929525,
+      "Q97.5": -0.17269933575,
+      "pd": 0.998916666666667,
+      "n": 19,
+      "type": "Floater"
+    },
+    {
+      "predictor": "body_size_pc1",
+      "outcome": "Total_time_mean",
+      "Estimate": -0.0873230054557961,
+      "Q2.5": -0.39640754975,
+      "Q97.5": 0.2177155795,
+      "pd": 0.715,
+      "n": 17,
+      "type": "Floater"
+    },
+    {
+      "predictor": "tip_length_mm",
+      "outcome": "Total_time_mean",
+      "Estimate": 0.0505264901206015,
+      "Q2.5": -0.372904262,
+      "Q97.5": 0.51834981525,
+      "pd": 0.584,
+      "n": 14,
+      "type": "Territorial"
+    },
+    {
+      "predictor": "Exposed.culmen",
+      "outcome": "Total_time_mean",
+      "Estimate": -0.38339629810898,
+      "Q2.5": -0.85424832375,
+      "Q97.5": 0.0810713021999999,
+      "pd": 0.94875,
+      "n": 14,
+      "type": "Territorial"
+    },
+    {
+      "predictor": "body_size_pc1",
+      "outcome": "Total_time_mean",
+      "Estimate": 0.145254010046575,
+      "Q2.5": -0.40722690675,
+      "Q97.5": 0.696740556499999,
+      "pd": 0.704166666666667,
+      "n": 13,
+      "type": "Territorial"
+    }
+  ],
+  "distlek_interaction": [
+    {
+      "term": "distlek_z (slope, Floater reference)",
+      "Estimate": 0.0503661254739442,
+      "Q2.5": -0.22873017925,
+      "Q97.5": 0.32441467725,
+      "pd": 0.647333333333333,
+      "n": 33
+    },
+    {
+      "term": "challenger_type: Territorial vs. Floater (intercept shift)",
+      "Estimate": -0.789226868757333,
+      "Q2.5": -1.210075555,
+      "Q97.5": -0.36291667925,
+      "pd": 0.999666666666667,
+      "n": 33
+    },
+    {
+      "term": "distlek_z x challenger_type Territorial (slope difference)",
+      "Estimate": -0.437110475515389,
+      "Q2.5": -0.89587717725,
+      "Q97.5": 0.00983386557999959,
+      "pd": 0.97225,
+      "n": 33
+    }
+  ],
+  "within_male": [
+    {
+      "outcome": "Interaction duration (s)",
+      "ratio_neighbor_vs_floater": 0.581366132027954,
+      "Q2.5": 0.378957152359981,
+      "Q97.5": 0.828218585323519,
+      "pd": 0.997833333333333,
+      "sd_among_males": 0.38498081,
+      "males_lower_with_neighbors": 14,
+      "males_higher_with_neighbors": 0,
+      "males_with_neighbor_bouts": 14,
+      "bouts": 533,
+      "neighbor_bouts": 56,
+      "divergences": 0,
+      "max_rhat": 1.00254211673583
+    },
+    {
+      "outcome": "Interaction intensity (behaviors per interaction)",
+      "ratio_neighbor_vs_floater": 4.13636838011969,
+      "Q2.5": 1.9168096243939,
+      "Q97.5": 7.00882896483687,
+      "pd": 0.998916666666667,
+      "sd_among_males": 0.5668237,
+      "males_lower_with_neighbors": 0,
+      "males_higher_with_neighbors": 14,
+      "males_with_neighbor_bouts": 14,
+      "bouts": 542,
+      "neighbor_bouts": 63,
+      "divergences": 0,
+      "max_rhat": 1.00115893157058
+    }
+  ],
+  "behaviors": [
+    {
+      "Challenger type": "Floater",
+      "Interactions": 479,
+      "Any scored behavior": 0.179540709812109,
+      "TF": 0.0981210855949896,
+      "FL": 0.0187891440501044,
+      "PE": 0.0167014613778706,
+      "SS": 0,
+      "BP": 0.0208768267223382,
+      "GP": 0,
+      "BS": 0.00208768267223382,
+      "CP": 0.00417536534446764,
+      "SA": 0,
+      "Chase": 0.0563674321503132,
+      "Mean duration (s)": 150.801670146138
+    },
+    {
+      "Challenger type": "Territorial",
+      "Interactions": 63,
+      "Any scored behavior": 0.587301587301587,
+      "TF": 0.174603174603175,
+      "FL": 0.222222222222222,
+      "PE": 0.158730158730159,
+      "SS": 0.0634920634920635,
+      "BP": 0.0476190476190476,
+      "GP": 0,
+      "BS": 0.0158730158730159,
+      "CP": 0.0158730158730159,
+      "SA": 0,
+      "Chase": 0.428571428571429,
+      "Mean duration (s)": 81.7142857142857
+    }
+  ],
+  "spearman": {
+    "rho": -0.0388073563701462,
+    "p": 0.367203623374958,
+    "n": 542
+  },
+  "consistency": [
+    {
+      "Estimate": 0.0746500004664568,
+      "Q2.5": -0.42594608275,
+      "Q97.5": 0.56944240375,
+      "pd": 0.618416666666667,
+      "n": 14,
+      "comparison": "Interaction frequency (floater vs. territorial)"
+    },
+    {
+      "Estimate": -0.147043749712254,
+      "Q2.5": -0.62477535175,
+      "Q97.5": 0.31013183375,
+      "pd": 0.738083333333333,
+      "n": 14,
+      "comparison": "Mean interaction duration (floater vs. territorial)",
+      "predictor": "intensity_f",
+      "outcome": "intensity_t"
+    }
+  ],
+  "p_moderate": {
+    "number": 0.182583333333333,
+    "duration": 0.0278333333333333
+  },
+  "variance": [
+    {
+      "outcome": "duration",
+      "model": "A: all interactions",
+      "component": "Lek",
+      "proportion": 0.00348274782538913,
+      "Q2.5": 7.38121907056265e-06,
+      "Q97.5": 0.037758418582562,
+      "n_bouts": 533
+    },
+    {
+      "outcome": "duration",
+      "model": "A: all interactions",
+      "component": "Opponent class",
+      "proportion": 0.0227395603269163,
+      "Q2.5": 0.00260010303416756,
+      "Q97.5": 0.0625757700302184,
+      "n_bouts": 533
+    },
+    {
+      "outcome": "duration",
+      "model": "A: all interactions",
+      "component": "Focal male",
+      "proportion": 0.0244579957383715,
+      "Q2.5": 4.47390978801334e-05,
+      "Q97.5": 0.155692299671153,
+      "n_bouts": 533
+    },
+    {
+      "outcome": "duration",
+      "model": "A: all interactions",
+      "component": "Male x opponent class",
+      "proportion": 0.0868034923674459,
+      "Q2.5": 0.00240194765569542,
+      "Q97.5": 0.212996032772072,
+      "n_bouts": 533
+    },
+    {
+      "outcome": "duration",
+      "model": "A: all interactions",
+      "component": "Residual (among interactions)",
+      "proportion": 0.842933262032792,
+      "Q2.5": 0.707955286168203,
+      "Q97.5": 0.924239719861021,
+      "n_bouts": 533
+    },
+    {
+      "outcome": "duration",
+      "model": "B: interactions with neighbors",
+      "component": "Lek",
+      "proportion": 0.0102312409260438,
+      "Q2.5": 2.31477164554637e-05,
+      "Q97.5": 0.108216687441372,
+      "n_bouts": 56
+    },
+    {
+      "outcome": "duration",
+      "model": "B: interactions with neighbors",
+      "component": "Focal male",
+      "proportion": 0.0420311141961013,
+      "Q2.5": 0.000120261349530361,
+      "Q97.5": 0.310928296383487,
+      "n_bouts": 56
+    },
+    {
+      "outcome": "duration",
+      "model": "B: interactions with neighbors",
+      "component": "Opponent",
+      "proportion": 0.0326684012960353,
+      "Q2.5": 0.000104419856007545,
+      "Q97.5": 0.274299413224201,
+      "n_bouts": 56
+    },
+    {
+      "outcome": "duration",
+      "model": "B: interactions with neighbors",
+      "component": "Pair",
+      "proportion": 0.017143409744528,
+      "Q2.5": 3.45584678961239e-05,
+      "Q97.5": 0.175577323808567,
+      "n_bouts": 56
+    },
+    {
+      "outcome": "duration",
+      "model": "B: interactions with neighbors",
+      "component": "Residual (among interactions)",
+      "proportion": 0.82712996161921,
+      "Q2.5": 0.534623442562179,
+      "Q97.5": 0.970637471927581,
+      "n_bouts": 56
+    },
+    {
+      "outcome": "intensity",
+      "model": "A: all interactions",
+      "component": "Lek",
+      "proportion": 0.0288190138492493,
+      "Q2.5": 9.06774446876329e-05,
+      "Q97.5": 0.138938743939625,
+      "n_bouts": 542
+    },
+    {
+      "outcome": "intensity",
+      "model": "A: all interactions",
+      "component": "Opponent class",
+      "proportion": 0.0979494971290983,
+      "Q2.5": 0.043781728030207,
+      "Q97.5": 0.160274528216736,
+      "n_bouts": 542
+    },
+    {
+      "outcome": "intensity",
+      "model": "A: all interactions",
+      "component": "Focal male",
+      "proportion": 0.146545155612348,
+      "Q2.5": 0.00276427888412678,
+      "Q97.5": 0.433184440194628,
+      "n_bouts": 542
+    },
+    {
+      "outcome": "intensity",
+      "model": "A: all interactions",
+      "component": "Male x opponent class",
+      "proportion": 0.0279568572497761,
+      "Q2.5": 4.88797413470058e-05,
+      "Q97.5": 0.253456331114325,
+      "n_bouts": 542
+    },
+    {
+      "outcome": "intensity",
+      "model": "A: all interactions",
+      "component": "Residual (among interactions)",
+      "proportion": 0.65614806418531,
+      "Q2.5": 0.412822098201448,
+      "Q97.5": 0.794719920018203,
+      "n_bouts": 542
+    },
+    {
+      "outcome": "intensity",
+      "model": "B: interactions with neighbors",
+      "component": "Lek",
+      "proportion": 0.03044900764541,
+      "Q2.5": 6.42327898800858e-05,
+      "Q97.5": 0.239902761033211,
+      "n_bouts": 63
+    },
+    {
+      "outcome": "intensity",
+      "model": "B: interactions with neighbors",
+      "component": "Focal male",
+      "proportion": 0.467400916619803,
+      "Q2.5": 0.040918521940803,
+      "Q97.5": 0.842556406908025,
+      "n_bouts": 63
+    },
+    {
+      "outcome": "intensity",
+      "model": "B: interactions with neighbors",
+      "component": "Opponent",
+      "proportion": 0.0295512680528613,
+      "Q2.5": 6.00696337740902e-05,
+      "Q97.5": 0.331134672885143,
+      "n_bouts": 63
+    },
+    {
+      "outcome": "intensity",
+      "model": "B: interactions with neighbors",
+      "component": "Pair",
+      "proportion": 0.0301941746385747,
+      "Q2.5": 6.21887556465185e-05,
+      "Q97.5": 0.4305155483764,
+      "n_bouts": 63
+    },
+    {
+      "outcome": "intensity",
+      "model": "B: interactions with neighbors",
+      "component": "Residual (among interactions)",
+      "proportion": 0.32694549470598,
+      "Q2.5": 0.0842670217643152,
+      "Q97.5": 0.662467286109579,
+      "n_bouts": 63
+    }
+  ],
+  "experience_binary": [
+    {
+      "predictor": "experienced_bin",
+      "outcome": "mean_aggression_intensity",
+      "Estimate": -0.472020422464858,
+      "Q2.5": -0.89748852125,
+      "Q97.5": -0.036276953475,
+      "pd": 0.982833333333333,
+      "n": 19
+    }
+  ],
+  "experience_years": [
+    {
+      "predictor": "years_before_2013",
+      "outcome": "mean_aggression_intensity",
+      "Estimate": -0.423132013568312,
+      "Q2.5": -0.8748947195,
+      "Q97.5": 0.0311771628999999,
+      "pd": 0.9665,
+      "n": 19
+    }
+  ],
+  "tenure": [
+    {
+      "predictor": "number",
+      "outcome": "years_after_2013",
+      "Estimate": 0.284623754117456,
+      "Q2.5": -0.20690473,
+      "Q97.5": 0.76280785475,
+      "pd": 0.883666666666667,
+      "n": 19,
+      "outcome_label": "Number of interactions -> years_after_2013"
+    },
+    {
+      "predictor": "Total_time_mean",
+      "outcome": "years_after_2013",
+      "Estimate": -0.0167368343435205,
+      "Q2.5": -0.50715543225,
+      "Q97.5": 0.492782595,
+      "pd": 0.537916666666667,
+      "n": 19,
+      "outcome_label": "Mean interaction duration -> years_after_2013"
+    }
+  ],
+  "pct_floater": 88.3763837638376
+}
