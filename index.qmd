@@ -1,5 +1,5 @@
 ---
-title: "Opponent status and relative lek position, rather than fixed individual traits, shape agonistic behavior in a lekking hummingbird"
+title: "Context dependence and individual differences shape agonistic behavior in lekking Long-billed Hermit hummingbirds"
 subtitle: "Data and code repository"
 toc: false
 ---
@@ -11,7 +11,7 @@ This site holds the statistical analysis and data behind the manuscript on agoni
 ::: {.alert .alert-warning}
 **Please cite the paper as:**
 
-Gonzalez, P., Araya-Salas, M., *et al.* (in preparation). Opponent status and relative lek position, rather than fixed individual traits, shape agonistic behavior in a lekking hummingbird (working title). *Behavioral Ecology*. DOI: TBD
+Gonzalez, P., Araya-Salas, M., *et al.* (in preparation). Context dependence and individual differences shape agonistic behavior in lekking Long-billed Hermit hummingbirds (working title). *Behavioral Ecology*. DOI: TBD
 :::
 
 The study asks whether agonistic behavior in lekking males depends on fixed attributes of the individual (bill-tip weapon length, body size, territory position and size) or is modulated according to the opponent: territorial neighbors versus non-territorial floaters, the relative lek position of the two contestants, and the male's accumulated territorial experience. It also asks whether current agonistic behavior predicts future territorial tenure.
