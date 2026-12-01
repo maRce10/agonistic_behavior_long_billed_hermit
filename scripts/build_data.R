@@ -190,8 +190,12 @@ v <- x %>% mutate(focal_id = as.numeric(m[, 2]), Lek = toupper(sub("SURA", "SUR"
                   date = as.Date(sprintf("%s-%s-%s", m[, 4], m[, 5], m[, 6])),
                   vstart = (as.numeric(m[, 7]) * 3600 + as.numeric(m[, 8]) * 60) / 86400,
                   off0 = num(`Start time`), off1 = num(`End time`), tot = num(`Total time`),
-                  dur = case_when(!is.na(off0) & !is.na(off1) & off1 >= off0 ~ (off1 - off0) * 86400,
-                                  !is.na(tot) ~ tot * 86400, TRUE ~ NA_real_),
+                  # Two coding formats: older rows give the duration in "Total time" (their "End time" is the cut's position in the video);
+                  # newer rows give start and end within the video. Some end times were typed as hh:mm instead of mm:ss
+                  # (e.g. "25:09:00" for 00:25:09): when end - start exceeds 1 h, the end is divided by 60.
+                  off1_fix = ifelse(!is.na(off0) & !is.na(off1) & (off1 - off0) > 1 / 24 & off1 / 60 > off0, off1 / 60, off1),
+                  dur = case_when(!is.na(tot) ~ tot * 86400,
+                                  !is.na(off0) & !is.na(off1_fix) & off1_fix >= off0 ~ (off1_fix - off0) * 86400, TRUE ~ NA_real_),
                   abs_start = vstart + ifelse(is.na(off0), off1 - ifelse(is.na(tot), 0, tot), off0),
                   intr_col = trimws(`Color code intruder male`), intr_id = num(`ID intruder male`),
                   type = toupper(gsub("[ \"]", "", `Behavioral type`)), chase = trimws(Chase), cut = `Cut?`,

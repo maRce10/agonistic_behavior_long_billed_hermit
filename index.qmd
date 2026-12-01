@@ -41,7 +41,7 @@ The analysis uses `r kr$n_interactions` agonistic interactions (`r kr$n_live` fr
 **Body size and experience**
 
 - **Larger males display less.** Larger residents displayed less (`r fr(g(A, "size_z", "Display"))`), and in interactions between neighbors the resident displayed less the larger he was relative to the intruder (`r fr(g(B, "d_size", "Display"))`). [Details](scripts/stats_v03_brms.qmd#sec-modelB)
-- **Experience.** First-year residents tended to have shorter interactions (`r fr(g(A, "first_year", "Duration"))`), and interactions in which a first-year resident faced an experienced neighbor tended to escalate less often (`r fr(g(B, "d_exp", "Chase ending"))`).
+- **Experience.** Interactions in which a first-year resident faced an experienced neighbor tended to escalate less often (`r fr(g(B, "d_exp", "Chase ending"))`); first-year status alone was not credibly related to any outcome.
 - **Bill tip.** Bill-tip length was not credibly related to any outcome (display: `r fr(g(A, "tip_z", "Display"))`); without one influential male with the shortest bill tip and the most interactions, longer tips were associated with more display (`r fr(no176_tip)`).
 
 ![(a) Probability of a chase ending against display; (b) mean display of each resident against body size.](output/figures/web/Fig2_display_chase_size.png)
@@ -49,6 +49,7 @@ The analysis uses `r kr$n_interactions` agonistic interactions (`r kr$n_live` fr
 **Lek position, territory and tenure**
 
 - Distance to lek center, either the resident's own or relative to a neighboring opponent, territory area and the rate of interactions showed no credible relationships with agonistic behavior. [Details](scripts/stats_v03_brms.qmd#sec-lek)
+- In live sessions, neighbors intruded `r sprintf("%.1f", kr$rate_by_class$ratio[1])` times as often as floaters (`r fr(kr$rate_by_class[1, ])`), so residents met neighbors more often but treated both classes alike once an interaction began. Residents started about three quarters of the chases.
 - Agonistic behavior in 2013 did not predict later territorial tenure. [Details](scripts/stats_v03_brms.qmd#sec-tenure)
 
 **Individual consistency**
@@ -57,7 +58,7 @@ The analysis uses `r kr$n_interactions` agonistic interactions (`r kr$n_live` fr
 
 ![Repeatability within floater and within neighbor interactions.](output/figures/web/Fig4_repeatability.png){width=70%}
 
-**In short:** residents treated neighbors and floaters alike; whether an encounter escalated depended on how much the males displayed, and display depended on the resident's body size (absolute and relative to his opponent) and, more weakly, on experience.
+**In short:** residents treated neighbors and floaters alike; whether an encounter escalated depended on how much the males displayed, and display depended on the resident's body size, absolute and relative to his opponent.
 
 ## Statistical analysis
 
