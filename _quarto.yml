@@ -3,7 +3,7 @@ project:
   output-dir: _site
   render:
     - index.qmd
-    - scripts/stats_v02_brms.qmd
+    - scripts/stats_v03_brms.qmd
 
 website:
   title: "LBH agonistic behavior"
@@ -15,7 +15,7 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: scripts/stats_v02_brms.qmd
+      - href: scripts/stats_v03_brms.qmd
         text: "Statistical analysis"
     right:
       - icon: github

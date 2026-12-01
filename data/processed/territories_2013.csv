@@ -1,0 +1,31 @@
+"Lek","col","n_perches","distlek","distlek_source","areas"
+"CCL","BRP",10,17.7446173078797,"perch coordinates",118.4986059
+"CCL","PGP",7,5.94460963581211,"perch coordinates",44.09703882
+"CCL","PGW",3,19.5379399598241,"perch coordinates",24.86248604
+"CCL","WBG",8,33.2041035875428,"perch coordinates",186.8000988
+"CCL","WRP",8,11.6237858590274,"perch coordinates",65.08270953
+"CCL","WRW",10,8.71281717535452,"perch coordinates",28.55912798
+"CCL","YGY",6,11.6620614908042,"perch coordinates",42.89505944
+"LOC","BWB",12,28.1304124401097,"perch coordinates",NA
+"LOC","GBG",11,27.7588144131892,"perch coordinates",NA
+"LOC","GRG",4,8.67287428527206,"perch coordinates",NA
+"LOC","PGP",13,46.1360118760687,"perch coordinates",NA
+"LOC","RBR",14,28.9152996288168,"perch coordinates",NA
+"LOC","RYR",4,18.0693550049036,"perch coordinates",NA
+"LOC","WRW",2,17.6921621259203,"perch coordinates",NA
+"LOC","WYW",10,26.8546150201678,"perch coordinates",NA
+"SUR","BPB",5,3.70729595882661,"perch coordinates",46.36815787
+"SUR","BRB",6,26.5757794449262,"perch coordinates",NA
+"SUR","BYB",8,22.4113206931755,"perch coordinates",47.11178097
+"SUR","GRG",7,74.6418834599952,"perch coordinates",67.7426584
+"SUR","GWR",6,32.1319352098429,"perch coordinates",53.79089964
+"SUR","PBW",9,25.9568122687617,"perch coordinates",74.32697922
+"SUR","PRG",4,0.516409429641996,"perch coordinates",NA
+"SUR","PYP",3,33.7935656647217,"perch coordinates",28.80401924
+"SUR","RYR",9,14.7355626199164,"perch coordinates",42.92637674
+"SUR","WGR",11,26.0690100253174,"perch coordinates",56.67448751
+"SUR","WPW",9,32.0575037217898,"perch coordinates",51.66376619
+"SUR","WRW",4,17.0579099994574,"perch coordinates",14.95096238
+"SUR","WYW",3,7.61334734254146,"perch coordinates",49.2103585
+"SUR","YGY",6,36.7751916563186,"perch coordinates",37.1359724
+"SUR","GPY",0,41,"stored value (no perch coordinates)",NA

@@ -1,0 +1,779 @@
+---
+title: "Display, body size and experience shape escalation in the agonistic encounters of a lekking hummingbird"
+subtitle: "Statistical analysis"
+author: "Marcelo Araya-Salas"
+date: last-modified
+execute:
+  echo: true
+  warning: false
+  message: false
+editor: visual
+---
+
+# Overview {#sec-overview}
+
+This document reproduces every analysis, table and figure of the manuscript on agonistic encounters of territorial Long-billed Hermit (*Phaethornis longirostris*) males at three leks (CCL, LOC and SUR) at La Selva Biological Station, Costa Rica, in 2013.
+
+**Data.** The data are rebuilt from the raw field files by `scripts/build_data.R`, which writes the processed tables to `data/processed/` (@sec-data). Interactions come from live focal observations and from video recordings of the same males. Only bouts coded in the field as agonistic interactions (behavioral types ID, IN, SI or QI) are analyzed.
+
+**Questions.**
+
+1. Do residents treat territorial neighbors and non-territorial floaters differently (dear enemy effect)?
+2. Does display predict whether an interaction escalates to a chase?
+3. Do the resident's body size, bill-tip (weapon) length and territorial experience, and the same traits relative to a neighboring opponent, predict display, duration and escalation?
+4. Do lek position and territory area predict agonistic behavior?
+5. Do males differ consistently (repeatability), and do they differ in how they respond to the two opponent classes (plasticity)?
+6. Does agonistic behavior in 2013 predict subsequent territorial tenure?
+
+**Approach.** Two pre-specified models answer questions 1--3:
+
+- **Model A** (all interactions): display count, interaction duration and chase ending are fitted jointly (multivariate model). Predictors: neighbor vs. floater, resident body size, bill-tip length and first-year status; display additionally predicts the chase ending.
+- **Model B** (interactions with an identified neighbor): the same three outcomes as functions of the resident-minus-intruder differences in body size, bill-tip length and experience.
+
+Interactions are nested in males, days and intruders, so every model includes random intercepts for the resident male, the intruder and the male-day. In Model B a bird can be resident in one interaction and intruder in another, so the resident and intruder share one multiple-membership random effect, and the pair of males gets its own random intercept. All predictors are hypothesis-driven, so all slopes get weakly informative `normal(0, 1)` priors.
+
+**Unidentified intruders.** Intruders that could not be identified are not an opponent class. They are kept in Model A, so they contribute to the trait, experience and display-chase estimates, through an indicator (`unid`) that is not interpreted; the only opponent-class comparison is neighbor vs. floater. Banded non-territorial intruders are floaters.
+
+**Reporting.** Effects are posterior medians with 95% credible intervals (CI) and the probability of direction (pd). Display and duration effects are ratios (exponentiated log-scale slopes) and chase effects are odds ratios. pd > 0.975 is treated as credible evidence and 0.90--0.975 as a trend.
+
+# Setup {#sec-setup}
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(readxl)
+library(knitr)
+library(brms)
+library(posterior)
+library(viridis)
+library(bayesplot)
+library(patchwork)
+library(corrplot)
+
+set.seed(2013)
+backend_choice <- if (requireNamespace("cmdstanr", quietly = TRUE)) "cmdstanr" else "rstan"
+options(knitr.kable.NA = "", mc.cores = 4, brms.backend = backend_choice, brms.file_refit = "on_change")
+
+find_project_root <- function(start = getwd(), marker = "data", max_up = 5) {
+  d <- normalizePath(start, mustWork = TRUE)
+  for (i in seq_len(max_up + 1)) {
+    if (dir.exists(file.path(d, marker))) return(d)
+    parent <- dirname(d); if (identical(parent, d)) break; d <- parent
+  }
+  stop("Could not find a '", marker, "' folder above ", start)
+}
+proj_root   <- find_project_root()
+data_dir    <- file.path(proj_root, "data", "raw")
+proc_dir    <- file.path(proj_root, "data", "processed")
+fig_dir     <- file.path(proj_root, "output", "figures")
+model_dir   <- file.path(proj_root, "output", "models")
+results_dir <- file.path(proj_root, "output", "tables")
+for (d in c(fig_dir, file.path(fig_dir, "web"), model_dir, results_dir)) dir.create(d, showWarnings = FALSE, recursive = TRUE)
+
+mako_pal <- function(n, begin = 0.15, end = 0.85) viridis::mako(n, begin = begin, end = end)
+class_cols <- setNames(mako_pal(2, 0.25, 0.7), c("Floater", "Neighbor"))
+bayesplot::color_scheme_set(substr(mako_pal(6, begin = 0.1, end = 0.9), 1, 7))
+save_fig <- function(p, name, w, h) {
+  ggsave(file.path(fig_dir, paste0(name, ".tiff")), p, width = w, height = h, dpi = 300, compression = "lzw")
+  ggsave(file.path(fig_dir, "web", paste0(name, ".png")), p, width = w, height = h, dpi = 150)
+}
+```
+
+```{r}
+#| label: helpers
+
+pd_fun <- function(x) max(mean(x > 0), mean(x < 0))
+pd_label <- function(pd) ifelse(pd > 0.975, "credible", ifelse(pd >= 0.90, "trend", "not supported"))
+# posterior summary of a log-scale draw vector, reported as a ratio
+rsum <- function(x, term = NA) data.frame(term = term, ratio = exp(median(x)), Q2.5 = exp(quantile(x, .025)[[1]]),
+                                          Q97.5 = exp(quantile(x, .975)[[1]]), pd = pd_fun(x))
+qsum <- function(x, quantity = NA) data.frame(quantity = quantity, median = median(x), Q2.5 = quantile(x, .025)[[1]], Q97.5 = quantile(x, .975)[[1]])
+fmt_r <- function(r) sprintf("%.2f [%.2f, %.2f], pd = %.3f", r$ratio, r$Q2.5, r$Q97.5, r$pd)
+fmt_q <- function(r) sprintf("%.2f [%.2f, %.2f]", r$median, r$Q2.5, r$Q97.5)
+diag_text <- function(fit) {
+  np <- brms::nuts_params(fit)
+  sprintf("%d divergent transitions, largest R-hat = %.3f, smallest effective-sample-size ratio = %.2f",
+          sum(np$Value[np$Parameter == "divergent__"]), max(brms::rhat(fit), na.rm = TRUE), min(brms::neff_ratio(fit), na.rm = TRUE))
+}
+needs_recompile <- function(template) {
+  if (!identical(template$backend, "cmdstanr")) return(FALSE)
+  exe <- tryCatch(attr(template$fit, "CmdStanModel")$exe_file(), error = function(e) NA_character_)
+  is.null(exe) || is.na(exe) || !file.exists(exe)
+}
+
+# ----- multivariate models (display, duration, chase ending) -----
+resp <- c(displayn = "Display", dur = "Duration", chase = "Chase ending")
+pri_mv <- c(do.call(c, lapply(names(resp), function(r) c(set_prior("normal(0, 1)", class = "b", resp = r),
+              set_prior("exponential(1)", class = "sd", resp = r)))),
+            set_prior("normal(0, 1.5)", class = "Intercept", resp = "chase"),
+            set_prior("gamma(2, 1)", class = "shape", resp = "displayn"),
+            set_prior("gamma(2, 1)", class = "shape", resp = "dur"), set_prior("lkj(2)", class = "cor"))
+# display count: negative binomial; duration (> 0 s): Gamma, log link; chase ending: Bernoulli; display also predicts the chase
+mk_mv <- function(rhs) bf(as.formula(paste("display_n", rhs)), family = negbinomial()) +
+  bf(as.formula(paste("dur | subset(dur_ok)", rhs)), family = Gamma("log")) +
+  bf(as.formula(paste("chase", sub("~", "~ display_z +", rhs))), family = bernoulli()) + set_rescor(FALSE)
+ctl <- list(adapt_delta = 0.99, max_treedepth = 12)
+fit_mv <- function(rhs, data, name) brm(mk_mv(rhs), data = data, prior = pri_mv, chains = 4, iter = 4000, warmup = 1000,
+  seed = 2013, control = ctl, file = file.path(model_dir, name), silent = 2, refresh = 0, init = 0)
+fit_uni <- function(f, data, fam, name, extra = NULL) brm(f, data = data, family = fam,
+  prior = c(prior(normal(0, 1), class = "b"), prior(exponential(1), class = "sd"), extra),
+  chains = 4, iter = 4000, warmup = 1000, seed = 2013, control = ctl, file = file.path(model_dir, name), silent = 2, refresh = 0, init = 0)
+# fixed-effect table of a multivariate model (ratios), dropping intercepts, lek, source and the unidentified indicator
+mv_table <- function(fit, labels) {
+  dr <- as_draws_df(fit)
+  bind_rows(lapply(names(resp), function(r) {
+    ps <- grep(paste0("^b_", r, "_"), names(dr), value = TRUE)
+    ps <- ps[!grepl("Intercept|Lek|source|unid", ps)]
+    bind_rows(lapply(ps, function(p) rsum(dr[[p]], sub(paste0("b_", r, "_"), "", p)))) %>% mutate(outcome = resp[[r]])
+  })) %>% mutate(label = recode(term, !!!labels), .before = 1)
+}
+kable_mv <- function(tab, caption) tab %>%
+  transmute(Predictor = label, Outcome = outcome, Ratio = round(ratio, 2), `95% CI` = sprintf("[%.2f, %.2f]", Q2.5, Q97.5),
+            pd = round(pd, 3), Evidence = pd_label(pd)) %>% kable(caption = caption)
+labs_A <- c(neighbor = "Neighbor vs. floater", size_z = "Body size (PC1)", tip_z = "Bill-tip length", first_year = "First-year resident",
+            display_z = "Display (per SD)", distlek_z = "Distance to lek center", area_z = "Territory area")
+labs_B <- c(d_size = "Body size difference", d_tip = "Bill-tip difference", d_exp = "Experience difference (first-year resident vs. experienced intruder)",
+            d_dist = "Distance-to-center difference", display_z = "Display (per SD)")
+```
+
+# Data {#sec-data}
+
+## Building the data from the raw files
+
+`scripts/build_data.R` reads the raw field files and writes the processed tables used below. Its log is in `data/processed/build_data_log.txt`.
+
+| Raw file (`data/raw/`) | Content |
+|---|---|
+| `Behav. obs. data 2013.xlsx` | Live focal observations: one row per bout, with times, intruder identity, behavioral type, display elements and chases; session sheet with observation windows |
+| `LBHVideoLog-2013-2014.xlsx` | Interactions coded from video recordings of the focal males (sheet `Cuts`) |
+| `LBH coords data.xlsx` | Perch coordinates of the territorial males, used to identify territorial neighbors and to compute distance to lek center |
+| `Territorial_Characteristics_SUR_CCL_LOC.csv` | Territory area (CCL and SUR) and the stored distance to lek center of male SUR 176 |
+| `LBH bird ID account.xlsx` | Territoriality of each bird in each year (2010--2021) |
+| `LBH_todo.csv` | Capture database with morphological measurements (2010--2021) |
+| `Bill_tip_length_data_2013.xlsx` | Bill-tip length from calibrated photographs |
+
+The main steps are:
+
+1. **Time-entry corrections.** Bouts whose end time precedes their start time were corrected with the reading that fits the neighboring bouts (an hour typo, swapped start and end, or a minute typo); a few further typos were found in over-long sessions. All corrections are listed in `data/processed/time_corrections.csv`.
+2. **Agonistic interactions.** A live bout is an agonistic interaction when its behavioral type includes ID, IN, SI or QI (coded interactions). Bouts that were not coded as interactions but named an intruder are kept in the processed table (`coded = 0`) but are not analyzed.
+3. **Intruder class.**
+   - *Floater*: an unbanded intruder ("U", "Unmarked", "Unknown") or a banded bird that held no territory at the lek in 2013.
+   - *Neighbor*: a bird holding a territory at the same lek in 2013, identified by its color code or band number. Male SUR 176 (color GPY) is territorial but has no perch coordinates and is added to the list of territorial males by hand.
+   - *Unidentified*: no identity recorded ("x", "N", "Marked, unknown"), or alternative or multiple identities ("PGP or RBR", "GRG, WPW").
+4. **Video interactions.** Coded interactions from the 2013 video cuts, with duplicates (the same interaction cut twice, starting within 60 s) removed. No video interaction matched a live interaction of the same male within 3 min. One video record of SUR 179 that duplicates a live record is removed.
+5. **Distance to lek center.** Each male's position is the mean of his 2013 perch coordinates and the lek center is the mean of the males' positions. Male SUR 176 has no perch coordinates; his stored distance (41 m) is used and a sensitivity analysis replaces it (@sec-lek).
+6. **Morphology.** Per-bird means over all captures; body size is the first principal component of four repeatable traits (@sec-morphology).
+
+```{r}
+#| label: data-import
+
+d_all <- read.csv(file.path(proc_dir, "interactions_2013.csv"))
+terr  <- read.csv(file.path(proc_dir, "territories_2013.csv"))
+mo    <- read.csv(file.path(proc_dir, "morphology_by_bird.csv"))
+live  <- read.csv(file.path(proc_dir, "interactions_live_2013.csv"))
+ses_raw <- read.csv(file.path(proc_dir, "sessions_2013.csv"))
+tcor  <- read.csv(file.path(proc_dir, "time_corrections.csv"))
+
+d <- d_all %>% filter(coded == 1) %>%
+  mutate(neighbor = as.integer(class == "Neighbor"), unid = as.integer(class == "Unidentified"),
+         dur_ok = !is.na(dur) & dur > 0, dur = ifelse(dur_ok, dur, 1),
+         display_z = as.numeric(scale(log1p(display_n))))
+n_named_only <- sum(d_all$coded == 0)
+```
+
+```{r}
+#| label: data-summary
+
+d %>% count(Opponent = recode(intruder, Banded = "Floater (banded, non-territorial)"), Source = source) %>%
+  pivot_wider(names_from = Source, values_from = n, values_fill = 0) %>% mutate(Total = live + video) %>%
+  kable(caption = "Coded agonistic interactions by intruder class and source.")
+```
+
+The analyzed data hold `r nrow(d)` coded agonistic interactions (`r sum(d$source == "live")` live, `r sum(d$source == "video")` video) involving `r n_distinct(d$male)` resident males at three leks, on `r n_distinct(d$day)` male-days. Opponents were territorial neighbors in `r sum(d$neighbor)` interactions, floaters in `r sum(d$class == "Floater")` (including `r sum(d$intruder == "Banded")` banded non-territorial birds) and unidentified in `r sum(d$unid)`. `r nrow(tcor)` time entries were corrected. `r n_named_only` further live bouts named an intruder but were not coded as interactions and are not analyzed.
+
+```{r}
+#| label: data-by-class
+
+d %>% filter(unid == 0) %>% group_by(Opponent = class) %>%
+  summarise(Interactions = n(), Males = n_distinct(male), `Median duration (s)` = median(dur[dur_ok]),
+            `Mean display elements` = mean(display_n), `With display (%)` = 100 * mean(display_n > 0),
+            `Ended in a chase (%)` = 100 * mean(chase), `Chase started by resident (%)` = 100 * mean(chase_focal[chase == 1] & !chase_intruder[chase == 1])) %>%
+  mutate(across(where(is.double), ~ round(.x, 1))) %>%
+  kable(caption = "Interactions with identified opponents: raw summaries by opponent class.")
+```
+
+## Morphology {#sec-morphology}
+
+Only traits that are repeatable within individuals are used as predictors (@sec-repeatability). Body size is the first principal component (correlation matrix) of body mass, flattened wing length, bill base width and external rectrix length, fitted on the first-capture measurements of all males in the capture database and projected onto each bird's mean measurements. Male CCL 187 lacks external rectrix length; it is predicted from his other three traits by a linear regression fitted on the reference males. Bill-tip length is the mean maxillary tip length from calibrated photographs. All traits are z-scored among the residents.
+
+```{r}
+#| label: morphology
+
+caps <- read.csv(file.path(data_dir, "LBH_todo.csv"), fileEncoding = "latin1", stringsAsFactors = FALSE)
+names(caps) <- trimws(names(caps))
+morph_traits <- c("Weight", "Exposed.culmen", "Total.culmen", "Bill.base.width", "Bill.base.height", "Mean.tarsus.length",
+                  "Unflattened.wing.length", "Flattened.wing.length", "Central.rectriz", "External.rectriz", "Mandible.color.value")
+for (x in morph_traits) caps[[x]] <- suppressWarnings(as.numeric(caps[[x]]))
+life <- read_excel(file.path(data_dir, "LBH bird ID account.xlsx"), sheet = "ID.account") %>% filter(`Bird ID` > 0)
+caps <- caps %>% left_join(life %>% select(`Bird ID`, `DNA sex`, `DFA Sex`), by = c("Bird.ID" = "Bird ID")) %>%
+  mutate(date = as.Date(lubridate::parse_date_time(Day, orders = "d-b-y", locale = "C")), year = format(date, "%Y"),
+         dfa_capture = trimws(tolower(`Predicted.sex..DFA.`)),
+         sex = case_when(`DNA sex` %in% c("M", "F") ~ tolower(`DNA sex`), `DFA Sex` %in% c("M", "F") ~ tolower(`DFA Sex`),
+                         dfa_capture %in% c("m", "f") ~ dfa_capture, TRUE ~ "unknown"),
+         capture_status = trimws(`Status..cap.recap.`)) %>% filter(!is.na(Bird.ID), !is.na(date))
+
+pca_vars <- c("Weight", "Flattened.wing.length", "Bill.base.width", "External.rectriz")
+pca_ref <- caps %>% filter(capture_status == "NC", sex == "m") %>% select(all_of(pca_vars)) %>% drop_na()
+body_size_pca <- prcomp(pca_ref, center = TRUE, scale. = TRUE)
+body_size_pca$rotation[, 1] <- body_size_pca$rotation[, 1] * sign(cor(body_size_pca$x[, 1], pca_ref$Weight))
+k <- which(is.na(mo$External.rectriz) & complete.cases(mo[, pca_vars[1:3]]))
+mo$External.rectriz[k] <- predict(lm(External.rectriz ~ Weight + Flattened.wing.length + Bill.base.width, pca_ref), mo[k, ])
+ok <- complete.cases(mo[, pca_vars]); mo$body_size_pc1 <- NA; mo$body_size_pc1[ok] <- predict(body_size_pca, mo[ok, pca_vars])[, 1]
+
+res_ids <- unique(d$focal_id)
+zres <- function(v) { m <- mean(mo[[v]][mo$id %in% res_ids], na.rm = TRUE); s <- sd(mo[[v]][mo$id %in% res_ids], na.rm = TRUE); (mo[[v]] - m) / s }
+mz <- mo %>% transmute(id, size = zres("body_size_pc1"), tip = zres("tip_length_mm"))
+d <- d %>% left_join(mz %>% rename(size_z = size, tip_z = tip), by = c("focal_id" = "id"))
+
+pca_imp <- summary(body_size_pca)$importance
+rbind(as.data.frame(round(body_size_pca$rotation, 3)), `Proportion of variance` = round(pca_imp["Proportion of Variance", ], 3)) %>%
+  kable(caption = paste0("Body-size PCA loadings (n = ", nrow(pca_ref), " first-capture males)."))
+```
+
+All four traits load on PC1 with the same sign; PC1 explains `r round(100 * pca_imp["Proportion of Variance", "PC1"], 1)`% of the variance (25% expected if the traits were unrelated). `r sum(!is.na(mz$size[mz$id %in% res_ids]))` of the `r length(res_ids)` residents have a body-size score and `r sum(!is.na(mz$tip[mz$id %in% res_ids]))` a bill-tip length.
+
+```{r}
+#| label: fig-corr
+#| fig-cap: "Fig. S1. Pearson correlations among the morphological traits of the resident males."
+#| fig-width: 5
+#| fig-height: 5
+
+cm <- mo %>% filter(id %in% res_ids) %>% transmute(`Bill tip` = tip_length_mm, `Exposed culmen` = Exposed.culmen,
+                                                   `Body mass` = Weight, `Body size (PC1)` = body_size_pc1)
+cor_mat <- cor(cm, use = "pairwise.complete.obs")
+r_tip_size <- cor.test(cm$`Bill tip`, cm$`Body size (PC1)`)
+corrplot(cor_mat, method = "color", type = "upper", addCoef.col = "black", tl.col = "black", col = viridis::mako(200, begin = 0.1, end = 0.95), diag = FALSE)
+tiff(file.path(fig_dir, "FigS1_morphology_correlations.tiff"), width = 5, height = 5, units = "in", res = 300, compression = "lzw")
+corrplot(cor_mat, method = "color", type = "upper", addCoef.col = "black", tl.col = "black", col = viridis::mako(200, begin = 0.1, end = 0.95), diag = FALSE)
+invisible(dev.off())
+png(file.path(fig_dir, "web", "FigS1_morphology_correlations.png"), width = 5, height = 5, units = "in", res = 150)
+corrplot(cor_mat, method = "color", type = "upper", addCoef.col = "black", tl.col = "black", col = viridis::mako(200, begin = 0.1, end = 0.95), diag = FALSE)
+invisible(dev.off())
+```
+
+Bill-tip length and body size are weakly correlated among residents (r = `r sprintf("%.2f", r_tip_size$estimate)`, 95% CI `r sprintf("%.2f to %.2f", r_tip_size$conf.int[1], r_tip_size$conf.int[2])`, n = `r r_tip_size$parameter + 2`), so both can enter the same model.
+
+## Experience, territory and tenure
+
+```{r}
+#| label: life-history
+
+tc_cols <- grep("^Territoriality", names(life), value = TRUE); yrs <- as.numeric(gsub("Territoriality ", "", tc_cols))
+tmat <- sapply(tc_cols, function(v) ifelse(trimws(as.character(life[[v]])) == "Territorial", 1, ifelse(is.na(life[[v]]), NA, 0)))
+lh <- data.frame(focal_id = life$`Bird ID`, years_before = rowSums(tmat[, yrs < 2013, drop = FALSE], na.rm = TRUE),
+                 years_after = rowSums(tmat[, yrs > 2013, drop = FALSE], na.rm = TRUE))
+
+zl <- function(x) as.numeric(scale(log(x)))
+males <- d %>% distinct(male, Lek, focal_id, col, first_year) %>%
+  left_join(terr %>% select(Lek, col, distlek, distlek_source, areas), by = c("Lek", "col")) %>%
+  left_join(lh %>% select(focal_id, years_after), by = "focal_id") %>%
+  left_join(mz, by = c("focal_id" = "id")) %>%
+  mutate(distlek_z = zl(distlek), area_z = ifelse(is.na(areas), NA, (log(areas) - mean(log(areas), na.rm = TRUE)) / sd(log(areas), na.rm = TRUE)))
+d <- d %>% select(-any_of(c("distlek", "distlek_z"))) %>% left_join(males %>% select(male, distlek, distlek_z, area_z), by = "male")
+
+tab1 <- d %>% group_by(male) %>% summarise(Neighbor = sum(class == "Neighbor"), Floater = sum(class == "Floater"),
+                                           Unidentified = sum(unid), Total = n(), .groups = "drop") %>%
+  left_join(males, by = "male") %>%
+  transmute(Lek, Male = focal_id, Color = col, Experience = ifelse(first_year == 1, "First-year", "Experienced"),
+            `Years after 2013` = years_after, Neighbor, Floater, Unidentified, Total,
+            `Dist. to lek center (m)` = round(distlek, 1), `Body size (z)` = round(size, 2), `Bill tip (z)` = round(tip, 2)) %>%
+  arrange(Lek, Male)
+write.csv(tab1, file.path(results_dir, "Table1_males.csv"), row.names = FALSE)
+kable(tab1, caption = "Table 1. Resident males: experience, later tenure, interactions by opponent class, lek position and morphology. The distance of SUR 176 is the stored value (no perch coordinates).")
+```
+
+`r sum(males$first_year == 1)` of the `r nrow(males)` residents were holding a territory for the first time in 2013 and `r sum(males$first_year == 0)` had held one before. Distance to lek center is available for all males (SUR 176: stored value) and territory area for `r sum(!is.na(males$areas))` males at CCL and SUR.
+
+# Model A: opponent class, traits, experience and escalation {#sec-modelA}
+
+- **Question:** do display, duration and escalation differ between neighbor and floater intruders, and do the resident's body size, bill-tip length and experience predict them? Does display predict the chase ending?
+- **Model:** `outcome ~ neighbor + unid + size + tip + first_year + source + Lek + (1 | p | male) + (1 | q | intruder) + (1 | r | male:day)`, fitted jointly for display count (negative binomial), duration (Gamma, log link; interactions with a duration > 0 s) and chase ending (Bernoulli, with display as an additional predictor). The `|p|`, `|q|` and `|r|` labels estimate the correlations among outcomes at each level. Each unidentified or floater intruder gets its own intruder level (no repeat visits assumed).
+
+```{r}
+#| label: modelA
+#| results: hide
+
+A <- d %>% filter(!is.na(size_z), !is.na(tip_z), !is.na(first_year))
+rA <- "~ neighbor + unid + size_z + tip_z + first_year + source + Lek + (1 | p | male) + (1 | q | intr) + (1 | r | day)"
+fit_A <- fit_mv(rA, A, "v3_modelA")
+tab_A <- mv_table(fit_A, labs_A)
+```
+
+Model A uses `r nrow(A)` interactions of `r n_distinct(A$male)` males. Sampling: `r diag_text(fit_A)`.
+
+```{r}
+#| label: modelA-table
+
+write.csv(tab_A, file.path(results_dir, "Table2_modelA.csv"), row.names = FALSE)
+kable_mv(tab_A, "Table 2. Model A: display, duration and chase ending of all coded interactions (ratios; odds ratios for the chase ending). Size, tip and display are per SD.")
+```
+
+```{r}
+#| label: modelA-extras
+
+drA <- as_draws_df(fit_A)
+gA <- function(r, t) tab_A[tab_A$term == t & tab_A$outcome == resp[[r]], ]
+cors_A <- bind_rows(lapply(grep("^cor_", names(drA), value = TRUE), function(p) qsum(drA[[p]], p)))
+# latent-scale repeatability: male / (male + intruder + day + distribution-specific variance)
+dvar <- function(r, dr, eta, v) switch(r, displayn = log(1 + 1 / exp(eta + v / 2) + 1 / dr$shape_displayn),
+                                       dur = trigamma(dr$shape_dur), chase = pi^2 / 3)
+rep_A <- bind_rows(lapply(names(resp), function(r) {
+  v <- function(g) drA[[paste0("sd_", g, "__", r, "_Intercept")]]^2
+  e <- dvar(r, drA, drA[[paste0("b_", r, "_Intercept")]], v("male") + v("intr") + v("day"))
+  tot <- v("male") + v("intr") + v("day") + e
+  bind_rows(qsum(v("male") / tot, "Repeatability (male)"), qsum((v("male") + v("day")) / tot, "Repeatability (male + day)"),
+            qsum(v("intr") / tot, "Share of variance: intruder"), qsum(v("day") / tot, "Share of variance: male-day")) %>% mutate(outcome = resp[[r]])
+}))
+rep_A %>% transmute(Outcome = outcome, Quantity = quantity, Estimate = fmt_q(rep_A)) %>%
+  kable(caption = "Model A: repeatability of the resident and variance shares (latent scale).")
+cors_A %>% transmute(Correlation = quantity, Estimate = fmt_q(cors_A)) %>% kable(caption = "Model A: correlations among outcomes at the male, intruder and male-day levels.")
+```
+
+```{r}
+#| label: modelA-ppc
+#| fig-width: 10
+#| fig-height: 3.5
+
+(pp_check(fit_A, resp = "displayn", ndraws = 100) + coord_cartesian(xlim = c(0, 25)) + ggtitle("Display")) +
+  (pp_check(fit_A, resp = "dur", ndraws = 100) + coord_cartesian(xlim = c(0, 1500)) + ggtitle("Duration")) +
+  (pp_check(fit_A, resp = "chase", type = "bars", ndraws = 100) + ggtitle("Chase ending"))
+```
+
+::: {.callout-note appearance="simple"}
+- **Opponent class:** neighbors and floaters did not differ in display (`r fmt_r(gA("displayn", "neighbor"))`), duration (`r fmt_r(gA("dur", "neighbor"))`) or chase ending (`r fmt_r(gA("chase", "neighbor"))`).
+- **Escalation:** display strongly predicted a chase ending (odds ratio per SD `r fmt_r(gA("chase", "display_z"))`).
+- **Body size:** larger residents displayed less (`r fmt_r(gA("displayn", "size_z"))`); body size did not predict duration or chase ending.
+- **Bill tip:** residents with longer bill tips tended to display more (`r fmt_r(gA("displayn", "tip_z"))`).
+- **Experience:** first-year residents tended to have shorter interactions (`r fmt_r(gA("dur", "first_year"))`).
+:::
+
+```{r}
+#| label: fig1
+#| fig-cap: "Fig. 1. Model A: effects on display, interaction duration and chase ending (posterior medians, 50% and 95% credible intervals; ratio scale)."
+#| fig-width: 9
+#| fig-height: 3.8
+
+forest <- function(fit, labels, keep) {
+  dr <- as_draws_df(fit)
+  bind_rows(lapply(names(resp), function(r) {
+    ps <- paste0("b_", r, "_", keep); ps <- ps[ps %in% names(dr)]
+    bind_rows(lapply(ps, function(p) { x <- dr[[p]]; t <- sub(paste0("b_", r, "_"), "", p)
+      data.frame(outcome = resp[[r]], term = labels[[t]], m = exp(median(x)), l95 = exp(quantile(x, .025)[[1]]), u95 = exp(quantile(x, .975)[[1]]),
+                 l50 = exp(quantile(x, .25)[[1]]), u50 = exp(quantile(x, .75)[[1]]), pd = pd_fun(x)) }))
+  })) %>% mutate(outcome = factor(outcome, resp), term = factor(term, rev(unique(labels[keep]))), cred = pd > 0.975)
+}
+fA <- forest(fit_A, labs_A, c("neighbor", "size_z", "tip_z", "first_year", "display_z"))
+plot_forest <- function(f) ggplot(f, aes(m, term)) + geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
+  geom_linerange(aes(xmin = l95, xmax = u95), colour = mako_pal(1, 0.4, 0.4), linewidth = 0.6) +
+  geom_linerange(aes(xmin = l50, xmax = u50), colour = mako_pal(1, 0.4, 0.4), linewidth = 1.6) +
+  geom_point(aes(fill = cred), shape = 21, size = 2.6, colour = mako_pal(1, 0.25, 0.25)) +
+  scale_fill_manual(values = c(`TRUE` = mako_pal(1, 0.25, 0.25), `FALSE` = "white"), guide = "none") +
+  scale_x_log10() + facet_wrap(~ outcome, scales = "free_x") + labs(x = "Effect (ratio; log scale)", y = NULL) + theme_bw(base_size = 12) +
+  theme(panel.grid.minor = element_blank())
+fig1 <- plot_forest(fA); fig1; save_fig(fig1, "Fig1_modelA_effects", 9, 3.8)
+```
+
+```{r}
+#| label: fig2
+#| fig-cap: "Fig. 2. (a) Probability that an interaction ends in a chase as a function of the number of display elements (Model A, population-level fit with 95% CI; points: observed proportion per display count, size proportional to the number of interactions). (b) Mean display elements per interaction of each resident against his body size (point size: number of interactions); line: Model A fit for a floater interaction."
+#| fig-width: 9
+#| fig-height: 4
+
+lp_mu <- mean(log1p(d$display_n)); lp_sd <- sd(log1p(d$display_n))
+nd <- data.frame(display_n = 0:12) %>% mutate(display_z = (log1p(display_n) - lp_mu) / lp_sd, neighbor = 0, unid = 0, size_z = 0, tip_z = 0,
+                                             first_year = 0, source = "video", Lek = "SUR", dur_ok = TRUE, dur = 1)
+pc <- fitted(fit_A, newdata = nd, resp = "chase", re_formula = NA)
+nd$p <- pc[, "Estimate"]; nd$lo <- pc[, "Q2.5"]; nd$hi <- pc[, "Q97.5"]
+obs <- d %>% mutate(dc = pmin(display_n, 12)) %>% group_by(dc) %>% summarise(p = mean(chase), n = n())
+fig2a <- ggplot(nd, aes(display_n, p)) + geom_ribbon(aes(ymin = lo, ymax = hi), fill = mako_pal(1, 0.6, 0.6), alpha = 0.4) +
+  scale_x_continuous(breaks = seq(0, 12, 3)) + geom_line(colour = mako_pal(1, 0.3, 0.3), linewidth = 1) + geom_point(data = obs, aes(dc, p, size = n), colour = mako_pal(1, 0.3, 0.3), alpha = 0.7) +
+  scale_size_area(max_size = 7) + labs(x = "Display elements (12 = 12 or more)", y = "Probability of a chase ending", size = "Interactions", tag = "a") +
+  theme_bw(base_size = 12)
+pm <- A %>% group_by(male, focal_id) %>% summarise(display = mean(display_n), n = n(), size_z = first(size_z), .groups = "drop")
+nd2 <- data.frame(size_z = seq(min(pm$size_z), max(pm$size_z), length.out = 50), neighbor = 0, unid = 0, tip_z = 0, first_year = 0,
+                  source = "video", Lek = "SUR", display_z = 0, dur_ok = TRUE, dur = 1)
+pf <- fitted(fit_A, newdata = nd2, resp = "displayn", re_formula = NA); nd2$y <- pf[, "Estimate"]; nd2$lo <- pf[, "Q2.5"]; nd2$hi <- pf[, "Q97.5"]
+fig2b <- ggplot(pm, aes(size_z, display)) + geom_ribbon(data = nd2, aes(y = y, ymin = lo, ymax = hi), fill = mako_pal(1, 0.6, 0.6), alpha = 0.4) +
+  geom_line(data = nd2, aes(y = y), colour = mako_pal(1, 0.3, 0.3), linewidth = 1) +
+  geom_point(aes(size = n), shape = 21, fill = mako_pal(1, 0.45, 0.45), colour = "black", alpha = 0.8) +
+  scale_size_area(max_size = 7) + labs(x = "Body size (PC1, z)", y = "Display elements per interaction", size = "Interactions", tag = "b") + theme_bw(base_size = 12)
+fig2 <- fig2a + fig2b; fig2; save_fig(fig2, "Fig2_display_chase_size", 9, 4)
+```
+
+## Sensitivity analyses {#sec-sensitivity}
+
+Model A was refitted (1) without unidentified intruders and (2) without male SUR 176. SUR 176 is a first-year male with the shortest bill tip among the residents, the highest mean display among well-sampled males and the most interactions (`r sum(d$male == "SUR 176")`); he has no data problem and is kept in all main analyses.
+
+```{r}
+#| label: sensitivity
+#| results: hide
+
+fit_A_ident <- fit_mv(sub("unid \\+ ", "", rA), filter(A, unid == 0), "v3_modelA_identified")
+fit_A_no176 <- fit_mv(rA, filter(A, male != "SUR 176"), "v3_modelA_no176")
+sens <- bind_rows(tab_A %>% mutate(model = "Main"), mv_table(fit_A_ident, labs_A) %>% mutate(model = "Identified intruders only"),
+                  mv_table(fit_A_no176, labs_A) %>% mutate(model = "Without SUR 176"))
+```
+
+```{r}
+#| label: sensitivity-table
+
+sens %>% mutate(est = sprintf("%.2f [%.2f, %.2f]; %.3f", ratio, Q2.5, Q97.5, pd)) %>%
+  select(Predictor = label, Outcome = outcome, model, est) %>% pivot_wider(names_from = model, values_from = est) %>%
+  kable(caption = "Table S4. Model A sensitivity analyses: ratio [95% CI]; pd.")
+pm_tip <- A %>% group_by(male) %>% summarise(display = mean(display_n), n = n(), tip_z = first(tip_z), .groups = "drop")
+```
+
+```{r}
+#| label: figS3
+#| fig-cap: "Fig. S2. Mean display elements per interaction of each resident against his bill-tip length (point size: number of interactions). SUR 176 is labelled."
+#| fig-width: 5
+#| fig-height: 4
+
+figS3 <- ggplot(pm_tip, aes(tip_z, display)) + geom_point(aes(size = n), shape = 21, fill = mako_pal(1, 0.45, 0.45), alpha = 0.8) +
+  geom_text(data = filter(pm_tip, male == "SUR 176"), aes(label = male), nudge_y = 0.35, size = 3.5) +
+  scale_size_area(max_size = 7) + labs(x = "Bill-tip length (z)", y = "Display elements per interaction", size = "Interactions") + theme_bw(base_size = 12)
+figS3; save_fig(figS3, "FigS2_tip_display", 5, 4)
+```
+
+# Model B: relative traits of neighboring contestants {#sec-modelB}
+
+- **Question:** in interactions between two territory holders, do differences between resident and intruder in body size, bill-tip length and experience predict display, duration and escalation?
+- **Model:** `outcome ~ d_size + d_tip + d_exp + source + Lek + (1 | p | mm(resident, intruder)) + (1 | q | pair) + (1 | r | male:day)`. `d_` = resident minus intruder; `d_exp` = +1 when a first-year resident faces an experienced intruder, −1 in the reverse case.
+
+```{r}
+#| label: modelB
+#| results: hide
+
+lifey <- d %>% distinct(focal_id, first_year)
+nb_base <- d %>% filter(intruder == "Neighbor", !grepl("^N_", intr)) %>% mutate(intr_focal = as.numeric(sub(".* ", "", intr))) %>%
+  left_join(mz %>% rename(size_i = size, tip_i = tip), by = c("intr_focal" = "id")) %>%
+  left_join(lifey %>% transmute(intr_focal = focal_id, first_year_i = first_year), by = "intr_focal") %>%
+  left_join(terr %>% transmute(Lek, intr_col = col, distlek_i = distlek), by = c("Lek", "intr_col")) %>%
+  mutate(dyad = paste(Lek, pmin(focal_id, intr_focal), pmax(focal_id, intr_focal)),
+         d_size = size_z - size_i, d_tip = tip_z - tip_i, d_exp = first_year - first_year_i)
+B <- nb_base %>% filter(!is.na(d_size), !is.na(d_tip), !is.na(d_exp))
+rB <- "~ d_size + d_tip + d_exp + source + Lek + (1 | p | mm(male, intr)) + (1 | q | dyad) + (1 | r | day)"
+fit_B <- fit_mv(rB, B, "v3_modelB")
+tab_B <- mv_table(fit_B, labs_B)
+```
+
+Model B uses `r nrow(B)` interactions between `r n_distinct(c(B$male, B$intr))` territorial males in `r n_distinct(B$dyad)` pairs. Sampling: `r diag_text(fit_B)`.
+
+```{r}
+#| label: modelB-table
+
+write.csv(tab_B, file.path(results_dir, "Table3_modelB.csv"), row.names = FALSE)
+kable_mv(tab_B, "Table 3. Model B: interactions between territorial neighbors as functions of resident-minus-intruder differences (ratios; odds ratios for the chase ending).")
+gB <- function(r, t) tab_B[tab_B$term == t & tab_B$outcome == resp[[r]], ]
+```
+
+```{r}
+#| label: fig3
+#| fig-cap: "Fig. 3. Model B: effects of resident-minus-intruder differences on display, duration and chase ending in interactions between territorial neighbors (posterior medians, 50% and 95% credible intervals)."
+#| fig-width: 9
+#| fig-height: 3.4
+
+labs_B_short <- c(d_size = "Body size difference", d_tip = "Bill-tip difference", d_exp = "First-year resident vs.\nexperienced intruder", display_z = "Display (per SD)")
+fig3 <- plot_forest(forest(fit_B, labs_B_short, c("d_size", "d_tip", "d_exp", "display_z"))); fig3; save_fig(fig3, "Fig3_modelB_effects", 9, 3.4)
+```
+
+::: {.callout-note appearance="simple"}
+- **Relative size:** the larger the resident relative to the intruder, the less display (`r fmt_r(gB("displayn", "d_size"))`).
+- **Relative experience:** a first-year resident facing an experienced neighbor was less likely to end in a chase (`r fmt_r(gB("chase", "d_exp"))`).
+- **Relative bill tip:** no credible effect on any outcome.
+- **Escalation:** display again strongly predicted a chase ending (`r fmt_r(gB("chase", "display_z"))`).
+:::
+
+# Lek position and territory {#sec-lek}
+
+- **Question:** do distance to lek center (own, and relative to a neighboring opponent), territory area and the rate of interactions relate to agonistic behavior?
+- **Models:** Model A plus distance to lek center (log, z-scored; positive = farther from the center); Model A plus distance and territory area (CCL and SUR males with an area); Model B plus the resident-minus-intruder difference in log distance; and the number of coded interactions per live session (negative binomial, offset log session hours, random intercept per male).
+- **SUR 176:** has no perch coordinates. The main models use his stored distance (41 m). As a sensitivity analysis, his log distance is replaced by five random draws from the distribution of the other SUR males (multiple imputation, posterior draws pooled across imputations).
+
+```{r}
+#| label: lekpos
+#| results: hide
+
+rC <- sub("first_year \\+", "first_year + distlek_z +", rA)
+fit_C1 <- fit_mv(rC, A, "v3_lekpos_A")
+C2 <- A %>% filter(!is.na(area_z))
+fit_C2 <- fit_mv(sub("distlek_z", "distlek_z + area_z", rC), C2, "v3_area_A")
+sdl <- sd(log(males$distlek))
+B2 <- nb_base %>% filter(!is.na(d_size), !is.na(d_tip), !is.na(d_exp), !is.na(distlek_i)) %>% mutate(d_dist = (log(distlek) - log(distlek_i)) / sdl)
+rB2 <- sub("d_exp \\+", "d_exp + d_dist +", rB)
+fit_B2 <- fit_mv(rB2, B2, "v3_relpos_B")
+
+# multiple imputation of the distance of SUR 176
+sur_obs <- log(terr$distlek[terr$Lek == "SUR" & terr$n_perches > 0])
+set.seed(2013); imp <- rnorm(5, mean(sur_obs), sd(sur_obs))
+mk_imp <- function(v) {
+  dl <- terr %>% mutate(distlek = ifelse(col == "GPY" & Lek == "SUR", exp(v), distlek))
+  mm <- males %>% select(-distlek, -distlek_z) %>% left_join(dl %>% select(Lek, col, distlek), by = c("Lek", "col")) %>% mutate(distlek_z = zl(distlek))
+  a <- A %>% select(-distlek, -distlek_z) %>% left_join(mm %>% select(male, distlek, distlek_z), by = "male")
+  b <- nb_base %>% select(-distlek, -distlek_i) %>% left_join(mm %>% select(male, distlek), by = "male") %>%
+    left_join(dl %>% transmute(Lek, intr_col = col, distlek_i = distlek), by = c("Lek", "intr_col")) %>%
+    filter(!is.na(d_size), !is.na(d_tip), !is.na(d_exp), !is.na(distlek_i)) %>% mutate(d_dist = (log(distlek) - log(distlek_i)) / sd(log(mm$distlek)))
+  list(A = a, B = b) }
+imps <- lapply(imp, mk_imp)
+fit_C1_mi <- brm_multiple(mk_mv(rC), data = lapply(imps, `[[`, "A"), prior = pri_mv, chains = 2, iter = 3000, warmup = 1000, seed = 2013,
+                          control = ctl, file = file.path(model_dir, "v3_lekpos_A_mi"), file_refit = "never", silent = 2, refresh = 0, init = 0)
+fit_B2_mi <- brm_multiple(mk_mv(rB2), data = lapply(imps, `[[`, "B"), prior = pri_mv, chains = 2, iter = 3000, warmup = 1000, seed = 2013,
+                          control = ctl, file = file.path(model_dir, "v3_relpos_B_mi"), file_refit = "never", silent = 2, refresh = 0, init = 0)
+
+# interaction rate (live sessions)
+cnt <- live %>% filter(coded_interaction) %>% count(session, name = "n_int")
+ses <- ses_raw %>% transmute(session, Lek, col = focal, hours) %>% left_join(cnt, by = "session") %>% mutate(n_int = coalesce(n_int, 0L)) %>%
+  inner_join(males %>% select(Lek, col, male, size_z = size, tip_z = tip, first_year, distlek_z, area_z), by = c("Lek", "col")) %>%
+  filter(hours > 0, !is.na(size_z), !is.na(tip_z), !is.na(first_year))
+fit_rate <- fit_uni(n_int ~ size_z + tip_z + first_year + distlek_z + Lek + offset(log(hours)) + (1 | male), ses, negbinomial(), "v3_rate",
+                    prior(gamma(2, 1), class = "shape"))
+fit_rate_area <- fit_uni(n_int ~ size_z + tip_z + first_year + distlek_z + area_z + Lek + offset(log(hours)) + (1 | male), filter(ses, !is.na(area_z)),
+                         negbinomial(), "v3_rate_area", prior(gamma(2, 1), class = "shape"))
+uni_table <- function(fit, keep) { dr <- as_draws_df(fit); bind_rows(lapply(keep, function(t) rsum(dr[[paste0("b_", t)]], t))) }
+```
+
+```{r}
+#| label: lekpos-tables
+
+lt <- bind_rows(
+  mv_table(fit_C1, labs_A) %>% filter(term == "distlek_z") %>% mutate(model = "Model A + distance (SUR 176 at 41 m)"),
+  mv_table(fit_C1_mi, labs_A) %>% filter(term == "distlek_z") %>% mutate(model = "Model A + distance (SUR 176 imputed)"),
+  mv_table(fit_C2, labs_A) %>% filter(term %in% c("distlek_z", "area_z")) %>% mutate(model = paste0("Model A + distance + area (", n_distinct(C2$male), " males)")),
+  mv_table(fit_B2, labs_B) %>% filter(term == "d_dist") %>% mutate(model = "Model B + relative distance (SUR 176 at 41 m)"),
+  mv_table(fit_B2_mi, labs_B) %>% filter(term == "d_dist") %>% mutate(model = "Model B + relative distance (SUR 176 imputed)"),
+  uni_table(fit_rate, c("distlek_z", "size_z", "tip_z", "first_year")) %>% mutate(label = recode(term, !!!labs_A), outcome = "Interactions per hour (live)", model = "Interaction rate"),
+  uni_table(fit_rate_area, c("area_z")) %>% mutate(label = recode(term, !!!labs_A), outcome = "Interactions per hour (live)", model = paste0("Interaction rate + area (", n_distinct(ses$male[!is.na(ses$area_z)]), " males)")))
+write.csv(lt, file.path(results_dir, "TableS1_lek_territory.csv"), row.names = FALSE)
+lt %>% transmute(Model = model, Predictor = label, Outcome = outcome, Ratio = round(ratio, 2), `95% CI` = sprintf("[%.2f, %.2f]", Q2.5, Q97.5), pd = round(pd, 3)) %>%
+  kable(caption = "Table S1. Lek position, territory area and interaction rate (ratios; odds ratios for the chase ending).")
+gL <- function(m, r, t) lt[lt$model == m & lt$term == t & lt$outcome == r, ]
+```
+
+Sampling: `r diag_text(fit_C1)` (Model A + distance); `r diag_text(fit_B2)` (Model B + relative distance); `r diag_text(fit_rate)` (interaction rate). The rate models use `r nrow(ses)` live sessions (`r round(sum(ses$hours), 1)` h) of `r n_distinct(ses$male)` males. For the imputation models, pooled R-hat is inflated by design because the imputed datasets differ.
+
+::: {.callout-note appearance="simple"}
+- Distance to lek center was not credibly related to display, duration or chase ending, either as the resident's own distance or as the difference between resident and neighbor, whatever distance was assumed for SUR 176.
+- Territory area and the rate of interactions showed no credible relationships with any predictor.
+:::
+
+# Individual consistency and plasticity {#sec-reaction-norms}
+
+Following the behavioral reaction norm framework (Dingemanse et al. 2010), males can differ in their average behavior, in how they change it between contexts (here, opponent class) and in their predictability. Only interactions with identified opponents are used.
+
+- **Character-state models:** `y ~ class + source + Lek + (0 + class | male) + (1 | intruder) + (1 | male:day)`, one per outcome. Repeatability within each class is the among-male variance divided by the sum of the male, intruder, day and distribution-specific variances (latent scale; Nakagawa et al. 2017). The cross-context correlation between a male's floater and neighbor values measures plasticity (a correlation below 1 means males differ in how they respond to the opponent class).
+- **Predictability:** location-scale models adding `shape ~ (1 | male)`, correlated with the male effects, compared with the character-state models by approximate leave-one-out cross-validation (difference in expected log predictive density, ELPD).
+- **Social-relations partition** (identified neighbors): `y ~ source + Lek + (1 | resident) + (1 | intruder) + (1 | pair) + (1 | male:day)`.
+
+```{r}
+#| label: reaction-norms
+#| results: hide
+
+I <- d %>% filter(unid == 0) %>% mutate(class = factor(as.character(class), c("Floater", "Neighbor")))
+yv <- c(display = "display_n", dur = "dur", chase = "chase")
+fams <- list(display = negbinomial(), dur = Gamma("log"), chase = bernoulli())
+exf <- function(o) if (o == "chase") prior(normal(0, 1.5), class = "Intercept") else prior(gamma(2, 1), class = "shape")
+dsub <- function(o, x) if (o == "dur") filter(x, dur_ok) else x
+dv1 <- function(o, dr, eta, v) switch(o, display = log(1 + 1 / exp(eta + v / 2) + 1 / dr$shape), dur = trigamma(dr$shape), chase = pi^2 / 3)
+lab_o <- c(display = "Display", dur = "Duration", chase = "Chase ending")
+cs_fits <- list(); rn <- list()
+for (o in names(yv)) {
+  cs_fits[[o]] <- fit_uni(as.formula(paste(yv[o], "~ class + source + Lek + (0 + class | male) + (1 | intr) + (1 | day)")),
+                          dsub(o, I), fams[[o]], paste0("v3_charstate_", o), c(exf(o), prior(lkj(2), class = "cor")))
+  dr <- as_draws_df(cs_fits[[o]]); vF <- dr$sd_male__classFloater^2; vN <- dr$sd_male__classNeighbor^2
+  vo <- dr$sd_intr__Intercept^2 + dr$sd_day__Intercept^2; eF <- dr$b_Intercept; eN <- eF + dr$b_classNeighbor
+  r <- dr$cor_male__classFloater__classNeighbor
+  rn[[o]] <- bind_rows(qsum(vF / (vF + vo + dv1(o, dr, eF, vF)), "Repeatability, floater interactions"),
+                       qsum(vN / (vN + vo + dv1(o, dr, eN, vN)), "Repeatability, neighbor interactions"),
+                       qsum(r, "Cross-context correlation")) %>% mutate(outcome = lab_o[[o]], p_positive = c(NA, NA, mean(r > 0)))
+}
+rn <- bind_rows(rn)
+dh <- list()
+for (o in c("display", "dur")) {
+  f <- bf(as.formula(paste(yv[o], "~ class + source + Lek + (0 + class | p | male) + (1 | intr) + (1 | day)")), shape ~ (1 | p | male))
+  m <- fit_uni(f, dsub(o, I), fams[[o]], paste0("v3_dhglm_", o),
+               c(prior(lkj(2), class = "cor"), prior(normal(0, 1.5), class = "Intercept", dpar = "shape"), prior(exponential(1), class = "sd", dpar = "shape")))
+  lc <- loo_compare(list(location_scale = loo(m), character_state = loo(cs_fits[[o]])))
+  best <- if ("model" %in% colnames(lc)) as.character(lc[1, "model"]) else rownames(lc)[1]
+  diff <- if (best == "location_scale") -lc[2, "elpd_diff"] else lc[2, "elpd_diff"]
+  se <- lc[2, "se_diff"]
+  dh[[o]] <- data.frame(outcome = lab_o[[o]], sd_shape = fmt_q(qsum(as_draws_df(m)$sd_male__shape_Intercept)), elpd_diff = diff, se = se,
+                        high_k = sum(loo(m)$diagnostics$pareto_k > 0.7))
+}
+dh <- bind_rows(dh)
+N <- d %>% filter(intruder == "Neighbor", !grepl("^N_", intr)) %>% mutate(intr_focal = as.numeric(sub(".* ", "", intr)),
+       dyad = paste(Lek, pmin(focal_id, intr_focal), pmax(focal_id, intr_focal)))
+srm <- list()
+for (o in names(yv)) {
+  m <- fit_uni(as.formula(paste(yv[o], "~ source + Lek + (1 | male) + (1 | intr) + (1 | dyad) + (1 | day)")), dsub(o, N), fams[[o]], paste0("v3_srm_", o), exf(o))
+  dr <- as_draws_df(m); v <- sapply(c("male", "intr", "dyad", "day"), function(g) dr[[paste0("sd_", g, "__Intercept")]]^2)
+  e <- dv1(o, dr, dr$b_Intercept, rowSums(v)); tot <- rowSums(v) + e
+  srm[[o]] <- bind_rows(qsum(v[, 1] / tot, "Resident"), qsum(v[, 2] / tot, "Intruder"), qsum(v[, 3] / tot, "Pair"),
+                        qsum(v[, 4] / tot, "Male-day"), qsum(e / tot, "Residual")) %>% mutate(outcome = lab_o[[o]])
+}
+srm <- bind_rows(srm)
+```
+
+```{r}
+#| label: reaction-norm-tables
+
+rn %>% transmute(Outcome = outcome, Quantity = quantity, Estimate = fmt_q(rn), `P(r > 0)` = round(p_positive, 2)) %>%
+  kable(caption = "Table S2. Character-state models: repeatability within each opponent class and cross-context correlation (latent scale).")
+dh %>% transmute(Outcome = outcome, `Among-male SD of log shape` = sd_shape, `ELPD difference (location-scale minus character-state)` = round(elpd_diff, 1),
+                 SE = round(se, 1), `Observations with Pareto k > 0.7` = high_k) %>% kable(caption = "Predictability: location-scale models.")
+srm %>% transmute(Outcome = outcome, Component = quantity, Share = fmt_q(srm)) %>%
+  pivot_wider(names_from = Component, values_from = Share) %>% kable(caption = "Table S3. Interactions between identified neighbors: share of the latent variance by component.")
+write.csv(bind_rows(rn, srm), file.path(results_dir, "TableS2_S3_reaction_norms.csv"), row.names = FALSE)
+```
+
+```{r}
+#| label: fig4
+#| fig-cap: "Fig. 4. Repeatability of display, interaction duration and chase ending within floater and within neighbor interactions (character-state models; posterior medians and 95% credible intervals, latent scale)."
+#| fig-width: 7
+#| fig-height: 3.5
+
+fr <- rn %>% filter(grepl("Repeatability", quantity)) %>% mutate(class = ifelse(grepl("floater", quantity), "Floater", "Neighbor"),
+                                                                 outcome = factor(outcome, lab_o))
+fig4 <- ggplot(fr, aes(outcome, median, colour = class)) + geom_pointrange(aes(ymin = Q2.5, ymax = Q97.5), position = position_dodge(0.4), size = 0.5) +
+  scale_colour_manual(values = class_cols) + coord_cartesian(ylim = c(0, 1)) + labs(x = NULL, y = "Repeatability", colour = "Opponent") + theme_bw(base_size = 12)
+fig4; save_fig(fig4, "Fig4_repeatability", 7, 3.5)
+```
+
+::: {.callout-note appearance="simple"}
+- Display was repeatable within interactions with neighbors (`r fmt_q(rn[rn$outcome == "Display" & grepl("neighbor", rn$quantity), ])`) but not within interactions with floaters (`r fmt_q(rn[rn$outcome == "Display" & grepl("floater", rn$quantity), ])`). In interactions between identified neighbors, the resident accounted for `r fmt_q(srm[srm$outcome == "Display" & srm$quantity == "Resident", ])` of the variance in display, and the intruder and the pair for very little.
+- Duration was not repeatable; its among-interaction variation was partly shared within male-days.
+- Cross-context correlations were close to zero with very wide intervals, so whether males differ in how they respond to the opponent class cannot be resolved.
+:::
+
+# Tenure {#sec-tenure}
+
+- **Question:** does agonistic behavior in 2013 predict the number of years a male held a territory after 2013?
+- **Model:** `years_after ~ predictor + Lek` (negative binomial), for the 2013 interaction rate (live sessions; log, z-scored) and mean interaction duration (log, z-scored), each also adjusted for first-year status.
+
+```{r}
+#| label: tenure
+#| results: hide
+
+T1 <- d %>% group_by(male) %>% summarise(mean_dur = mean(dur[dur_ok]), .groups = "drop") %>%
+  left_join(ses %>% group_by(male) %>% summarise(rate = sum(n_int) / sum(hours)), by = "male") %>%
+  left_join(males %>% select(male, Lek, first_year, years_after), by = "male") %>% filter(!is.na(rate)) %>%
+  mutate(rate_z = as.numeric(scale(log1p(rate))), dur_z = as.numeric(scale(log(mean_dur))))
+fitT <- function(f, name) brm(f, data = T1, family = negbinomial(), prior = c(prior(normal(0, 1), class = "b"), prior(gamma(2, 1), class = "shape")),
+                              chains = 4, iter = 4000, warmup = 1000, seed = 2013, control = list(adapt_delta = 0.99),
+                              file = file.path(model_dir, name), silent = 2, refresh = 0)
+ten <- bind_rows(lapply(c("rate_z", "dur_z"), function(v) bind_rows(
+  uni_table(fitT(as.formula(paste("years_after ~", v, "+ Lek")), paste0("v3_tenure_", v)), v) %>% mutate(model = "Lek only"),
+  uni_table(fitT(as.formula(paste("years_after ~", v, "+ first_year + Lek")), paste0("v3_tenure_", v, "_exp")), v) %>% mutate(model = "Adjusted for first-year status"))))
+```
+
+```{r}
+#| label: tenure-table
+
+ten %>% transmute(Predictor = recode(term, rate_z = "Interaction rate 2013", dur_z = "Mean interaction duration 2013"), Model = model,
+                  Ratio = round(ratio, 2), `95% CI` = sprintf("[%.2f, %.2f]", Q2.5, Q97.5), pd = round(pd, 3)) %>%
+  kable(caption = paste0("Table S5. Years territorial after 2013 (negative binomial, n = ", nrow(T1), " males with live effort)."))
+```
+
+Years territorial after 2013 ranged from `r min(T1$years_after)` to `r max(T1$years_after)` (median `r median(T1$years_after)`), so this test has little power. Neither predictor was credibly related to later tenure.
+
+# Trait repeatability {#sec-repeatability}
+
+A morphological measurement is only useful as a predictor if it reflects a stable property of the bird. For each trait, a Bayesian linear mixed model on the standardized trait, `trait_z ~ sex + (1 | bird_year)`, was fitted to all birds measured on two or more days in the same year (one capture per bird per day). Repeatability is `var(bird_year) / (var(bird_year) + var(residual))`. Priors: `normal(0, 1)` on the intercept and sex effects, `exponential(1)` on both standard deviations. Photographic traits use repeated photographs within a year.
+
+```{r}
+#| label: repeatability-models
+#| results: hide
+
+tip_raw <- read_excel(file.path(data_dir, "Bill_tip_length_data_2013.xlsx"), sheet = "Hoja1")
+chord_raw <- read_excel(file.path(data_dir, "Bill_morphology_from_pics_2013.xlsx"), sheet = "Bill chord")
+rpt_caps <- caps %>% mutate(bird_year = paste(Bird.ID, year, sep = "_")) %>% arrange(Bird.ID, date, Time) %>%
+  group_by(Bird.ID, date) %>% slice(1) %>% ungroup()
+priors_rpt <- c(prior(normal(0, 1), class = "Intercept"), prior(normal(0, 1), class = "b"),
+                prior(exponential(1), class = "sd"), prior(exponential(1), class = "sigma"))
+template_rpt <- NULL; repeatability_list <- list()
+for (trait in morph_traits) {
+  dd <- rpt_caps %>% filter(!is.na(.data[[trait]])) %>% group_by(bird_year) %>% filter(n_distinct(date) >= 2) %>% ungroup()
+  dd$y <- as.numeric(scale(dd[[trait]])); dd$sex_female <- as.numeric(dd$sex == "f"); dd$sex_unknown <- as.numeric(dd$sex == "unknown")
+  fit <- if (is.null(template_rpt)) {
+    brm(y ~ sex_female + sex_unknown + (1 | bird_year), data = dd, prior = priors_rpt, chains = 4, iter = 4000, warmup = 1000, seed = 2013,
+        control = list(adapt_delta = 0.99), file = file.path(model_dir, paste0("repeatability_", trait)))
+  } else update(template_rpt, newdata = dd, recompile = needs_recompile(template_rpt), chains = 4, iter = 4000, warmup = 1000, seed = 2013,
+                control = list(adapt_delta = 0.99), file = file.path(model_dir, paste0("repeatability_", trait)))
+  if (is.null(template_rpt)) template_rpt <- fit
+  dr <- as_draws_df(fit); R <- dr$sd_bird_year__Intercept^2 / (dr$sd_bird_year__Intercept^2 + dr$sigma^2)
+  repeatability_list[[trait]] <- data.frame(trait = trait, R = median(R), Q2.5 = quantile(R, .025)[[1]], Q97.5 = quantile(R, .975)[[1]],
+                                            bird_years = n_distinct(dd$bird_year), birds = n_distinct(dd$Bird.ID), measurements = nrow(dd))
+}
+photo_reps <- list(
+  tip_length_mm = tip_raw %>% filter(Measurement == "maxila tip", `length (mm)` < 100) %>% transmute(Bird.ID = `Bird ID`, year = Year, value = `length (mm)`),
+  bill_height_mm = chord_raw %>% filter(Measurement == "height") %>% transmute(Bird.ID = ID, year = Year, value = `Length (mm)`))
+for (trait in names(photo_reps)) {
+  dd <- photo_reps[[trait]] %>% filter(!is.na(Bird.ID), !is.na(value)) %>% mutate(bird_year = paste(Bird.ID, year, sep = "_")) %>%
+    group_by(bird_year) %>% filter(n() >= 2) %>% ungroup()
+  dd$y <- as.numeric(scale(dd$value)); dd$sex_female <- 0; dd$sex_unknown <- 0
+  fit <- update(template_rpt, newdata = dd, recompile = needs_recompile(template_rpt), chains = 4, iter = 4000, warmup = 1000, seed = 2013,
+                control = list(adapt_delta = 0.99), file = file.path(model_dir, paste0("repeatability_", trait)))
+  dr <- as_draws_df(fit); R <- dr$sd_bird_year__Intercept^2 / (dr$sd_bird_year__Intercept^2 + dr$sigma^2)
+  repeatability_list[[paste(trait, "photo")]] <- data.frame(trait = paste0(trait, " (photo)"), R = median(R), Q2.5 = quantile(R, .025)[[1]],
+    Q97.5 = quantile(R, .975)[[1]], bird_years = n_distinct(dd$bird_year), birds = n_distinct(dd$Bird.ID), measurements = nrow(dd))
+}
+repeatability_table <- bind_rows(repeatability_list) %>% arrange(desc(R))
+```
+
+```{r}
+#| label: repeatability-print
+
+kable(repeatability_table %>% mutate(across(c(R, Q2.5, Q97.5), ~ round(.x, 2))),
+      caption = "Table S6. Within-year repeatability of morphological traits (posterior median and 95% CI).")
+```
+
+Traits whose repeatability credible interval reaches zero (tarsus length, unflattened wing length, caliper and photographic bill height, mandible color) are not used. Bill-tip length is the most repeatable trait (R = `r sprintf("%.2f", repeatability_table$R[repeatability_table$trait == "tip_length_mm (photo)"])`).
+
+# Summary of key results {#sec-summary}
+
+```{r}
+#| label: key-results
+
+key_results <- list(
+  n_interactions = nrow(d), n_live = sum(d$source == "live"), n_video = sum(d$source == "video"), n_males = n_distinct(d$male),
+  n_male_days = n_distinct(d$day), n_neighbor = sum(d$neighbor), n_floater = sum(d$class == "Floater"), n_unidentified = sum(d$unid),
+  n_banded = sum(d$intruder == "Banded"), n_time_corrections = nrow(tcor), n_named_only = n_named_only,
+  n_first_year = sum(males$first_year == 1), n_experienced = sum(males$first_year == 0),
+  modelA = tab_A, modelB = tab_B, modelA_repeatability = rep_A, modelA_correlations = cors_A, sensitivity = sens,
+  lek_territory = lt, reaction_norm = rn, predictability = dh, social_relations = srm, tenure = ten,
+  repeatability_morph = repeatability_table, nB = nrow(B), nB_pairs = n_distinct(B$dyad), nB_birds = n_distinct(c(B$male, B$intr)),
+  r_tip_size = unname(r_tip_size$estimate), pca_var_pc1 = unname(pca_imp["Proportion of Variance", "PC1"]), n_pca_ref = nrow(pca_ref),
+  n_sessions = nrow(ses), hours = sum(ses$hours), tenure_range = range(T1$years_after),
+  diagnostics = list(A = diag_text(fit_A), B = diag_text(fit_B)))
+saveRDS(key_results, file.path(results_dir, "key_results.rds"))
+jsonlite::write_json(key_results, file.path(results_dir, "key_results.json"), digits = 6, auto_unbox = TRUE, pretty = TRUE)
+```
+
+| Question | Result |
+|---|---|
+| Neighbor vs. floater | No difference in display, duration or chase ending (Model A) |
+| Display and escalation | Display strongly predicted a chase ending (Models A and B) |
+| Body size | Larger residents, and residents larger than their neighbor opponent, displayed less |
+| Experience | First-year residents facing experienced neighbors rarely escalated to a chase; first-year residents tended to have shorter interactions |
+| Bill tip | Trend toward more display with longer tips, credible only without SUR 176 |
+| Lek position, territory area, interaction rate | No credible relationships |
+| Consistency | Display repeatable within neighbor interactions, driven by the resident; chase ending repeatable; duration not repeatable; plasticity unresolved |
+| Tenure | No credible relationship (low power) |
+
+# Session information
+
+```{r}
+#| label: session-info
+sessionInfo()
+```
