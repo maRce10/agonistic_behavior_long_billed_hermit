@@ -527,13 +527,13 @@ gB <- function(r, t) tab_B[tab_B$term == t & tab_B$outcome == resp[[r]], ]
 ```
 
 ```{r}
-#| label: fig3
-#| fig-cap: "Fig. 3. Model B: effects of resident-minus-intruder differences on display, duration and chase ending in interactions between territorial neighbors (posterior medians, 50% and 95% credible intervals)."
+#| label: modelB-forest
+#| fig-cap: "Model B: effects of resident-minus-intruder differences on display, duration and chase ending in interactions between territorial neighbors (posterior medians, 50% and 95% credible intervals)."
 #| fig-width: 9
 #| fig-height: 3.4
 
 labs_B_short <- c(d_size = "Body size difference", d_tip = "Bill-tip difference", d_exp = "First-year resident vs.\nexperienced intruder", display_z = "Display (per SD)")
-fig3 <- plot_forest(forest(fit_B, labs_B_short, c("d_size", "d_tip", "d_exp", "display_z"))); fig3; save_fig(fig3, "Fig3_modelB_effects", 9, 3.4)
+plot_forest(forest(fit_B, labs_B_short, c("d_size", "d_tip", "d_exp", "display_z")))
 ```
 
 ::: {.callout-note appearance="simple"}
@@ -613,7 +613,31 @@ opp %>% transmute(Outcome = outcome, `P(opposite signs)` = round(p_opposite, 2),
   kable(caption = "Body size: probability that resident and intruder effects have opposite signs (mutual assessment), and their sum (zero under pure mutual assessment of the size difference).")
 ```
 
-Sampling: `r diag_text(fit_Bs)`.
+Sampling: `r diag_text(fit_Bs)` (sizes and bill tips separate); `r diag_text(fit_Bs2)` (experience also separate).
+
+```{r}
+#| label: fig3
+#| fig-cap: "Fig. 3. Self- or mutual assessment in interactions between territorial neighbors: effects of the resident's and the intruder's body size, bill-tip length and first-year status on display, interaction duration and chase ending (posterior medians with 50% and 95% credible intervals; ratio scale). Filled symbols: pd > 0.975. Mutual assessment predicts opposite effects of the two males' traits; self-assessment predicts effects of the resident's traits only."
+#| fig-width: 9
+#| fig-height: 3.6
+
+drs2 <- as_draws_df(fit_Bs2)
+trait_of <- c(size_r = "Body size", size_i = "Body size", tip_r = "Bill-tip length", tip_i = "Bill-tip length", first_year = "First-year", first_year_i = "First-year")
+f3 <- bind_rows(lapply(names(resp), function(r) bind_rows(lapply(names(trait_of), function(t) { x <- drs2[[paste0("b_", r, "_", t)]]
+  data.frame(outcome = resp[[r]], trait = trait_of[[t]], male = ifelse(grepl("_i$", t), "Intruder", "Resident"),
+             m = exp(median(x)), l95 = exp(quantile(x, .025)[[1]]), u95 = exp(quantile(x, .975)[[1]]),
+             l50 = exp(quantile(x, .25)[[1]]), u50 = exp(quantile(x, .75)[[1]]), cred = pd_fun(x) > 0.975) })))) %>%
+  mutate(outcome = factor(outcome, resp), trait = factor(trait, rev(c("Body size", "Bill-tip length", "First-year"))), male = factor(male, c("Resident", "Intruder")))
+male_cols <- setNames(mako_pal(2, 0.25, 0.7), c("Resident", "Intruder"))
+pdg <- position_dodge(width = 0.55)
+fig3 <- ggplot(f3, aes(m, trait, colour = male, group = male)) + geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
+  geom_linerange(aes(xmin = l95, xmax = u95), linewidth = 0.6, position = pdg) + geom_linerange(aes(xmin = l50, xmax = u50), linewidth = 1.6, position = pdg) +
+  geom_point(aes(fill = ifelse(cred, as.character(male), "none")), shape = 21, size = 2.6, position = pdg) +
+  scale_colour_manual(values = male_cols) + scale_fill_manual(values = c(male_cols, none = "white"), guide = "none") +
+  scale_x_log10() + facet_wrap(~ outcome, scales = "free_x") + labs(x = "Effect (ratio; log scale)", y = NULL, colour = NULL) +
+  theme_bw(base_size = 12) + theme(panel.grid.minor = element_blank(), legend.position = "top")
+fig3; save_fig(fig3, "Fig3_assessment", 9, 3.6)
+```
 
 ```{r}
 #| label: modelB-checks
