@@ -40,7 +40,7 @@ The analysis uses `r kr$n_interactions` agonistic interactions (`r kr$n_live` fr
 
 **Body size and experience**
 
-- **Larger males display less.** Larger residents displayed less (`r fr(g(A, "size_z", "Display"))`), and in interactions between neighbors the resident displayed less the larger he was relative to the intruder (`r fr(g(B, "d_size", "Display"))`). [Details](scripts/stats_v03_brms.qmd#sec-modelB)
+- **Larger males display less.** In interactions between neighbors the resident displayed less the larger he was relative to the intruder (`r fr(g(B, "d_size", "Display"))`); larger residents also displayed less overall (`r fr(g(A, "size_z", "Display"))`), although this effect weakened to a trend when observer identity was accounted for. [Details](scripts/stats_v03_brms.qmd#sec-modelB)
 - **Experience.** Interactions in which a first-year resident faced an experienced neighbor escalated less often (`r fr(g(B, "d_exp", "Chase ending"))`); first-year status alone was not credibly related to any outcome. Familiarity between neighbors (distance between their territories, earlier encounters) had no effect.
 - **Bill tip.** Bill-tip length was not credibly related to any outcome (display: `r fr(g(A, "tip_z", "Display"))`); without one influential male with the shortest bill tip and the most interactions, longer tips were associated with more display (`r fr(no176_tip)`).
 
