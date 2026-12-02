@@ -356,6 +356,36 @@ rope %>% transmute(Outcome = outcome, `Neighbor vs. floater` = sprintf("%.2f [%.
 ```
 
 ```{r}
+#| label: fig5
+#| fig-cap: "Fig. 5. Neighbors and floaters were treated alike. (a) Display elements, interaction duration and proportion of interactions ending in a chase for interactions with floaters and neighbors (points: interactions; boxes: quartiles; bars: proportion with 95% interval). (b) Posterior distribution of the neighbor vs. floater ratio from Model A (odds ratio for the chase ending); dark band: 0.80-1.25, light band: 0.67-1.50."
+#| fig-width: 10
+#| fig-height: 6.5
+
+I5 <- d %>% filter(unid == 0) %>% mutate(class = factor(as.character(class), c("Floater", "Neighbor")))
+p5a1 <- ggplot(I5, aes(class, display_n, fill = class)) + geom_boxplot(outlier.shape = NA, alpha = 0.5, width = 0.5) +
+  geom_jitter(width = 0.15, height = 0.15, alpha = 0.35, size = 1) + scale_y_continuous(trans = "sqrt") +
+  scale_fill_manual(values = class_cols, guide = "none") + labs(x = NULL, y = "Display elements (sqrt scale)", tag = "a") + theme_bw(base_size = 12)
+p5a2 <- ggplot(I5, aes(class, dur, fill = class)) + geom_boxplot(outlier.shape = NA, alpha = 0.5, width = 0.5) +
+  geom_jitter(width = 0.15, alpha = 0.35, size = 1) + scale_y_log10() +
+  scale_fill_manual(values = class_cols, guide = "none") + labs(x = NULL, y = "Duration (s, log scale)") + theme_bw(base_size = 12)
+ch5 <- I5 %>% group_by(class) %>% summarise(k = sum(chase), n = n()) %>%
+  mutate(p = k / n, lo = qbeta(0.025, k + 0.5, n - k + 0.5), hi = qbeta(0.975, k + 0.5, n - k + 0.5))
+p5a3 <- ggplot(ch5, aes(class, p, fill = class)) + geom_col(alpha = 0.7, width = 0.5) + geom_errorbar(aes(ymin = lo, ymax = hi), width = 0.15) +
+  geom_text(aes(y = 0.04, label = paste0("n = ", n)), size = 3.2) + coord_cartesian(ylim = c(0, 1)) +
+  scale_fill_manual(values = class_cols, guide = "none") + labs(x = NULL, y = "Ended in a chase") + theme_bw(base_size = 12)
+post5 <- bind_rows(lapply(names(resp), function(r) data.frame(outcome = resp[[r]], ratio = exp(drA[[paste0("b_", r, "_neighbor")]])))) %>%
+  mutate(outcome = factor(outcome, resp))
+p5b <- ggplot(post5, aes(ratio)) +
+  annotate("rect", xmin = 0.67, xmax = 1.5, ymin = -Inf, ymax = Inf, fill = mako_pal(1, 0.8, 0.8), alpha = 0.35) +
+  annotate("rect", xmin = 0.8, xmax = 1.25, ymin = -Inf, ymax = Inf, fill = mako_pal(1, 0.6, 0.6), alpha = 0.45) +
+  geom_density(fill = mako_pal(1, 0.35, 0.35), alpha = 0.6, colour = mako_pal(1, 0.25, 0.25)) + geom_vline(xintercept = 1, linetype = "dashed") +
+  scale_x_log10(breaks = c(0.25, 0.5, 1, 2, 4)) + coord_cartesian(xlim = c(0.2, 6)) + facet_wrap(~ outcome, scales = "free_y") +
+  labs(x = "Neighbor vs. floater (ratio; log scale)", y = "Posterior density", tag = "b") + theme_bw(base_size = 12) +
+  theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
+fig5 <- (p5a1 | p5a2 | p5a3) / p5b; fig5; save_fig(fig5, "Fig5_neighbor_floater", 10, 6.5)
+```
+
+```{r}
 #| label: modelA-ppc
 #| fig-width: 10
 #| fig-height: 3.5
@@ -640,6 +670,24 @@ fig3; save_fig(fig3, "Fig3_assessment", 9, 3.6)
 ```
 
 ```{r}
+#| label: figS7
+#| fig-cap: "Fig. S7. Probability that an interaction between territorial neighbors ended in a chase for each combination of resident and intruder experience (model with separate resident and intruder traits; population-level predictions at average size, bill tip and display; posterior medians and 95% credible intervals)."
+#| fig-width: 5.5
+#| fig-height: 4
+
+nd7 <- tidyr::crossing(first_year = 0:1, first_year_i = 0:1) %>%
+  mutate(size_r = 0, size_i = 0, tip_r = 0, tip_i = 0, display_z = 0, source = "video", Lek = "SUR", dur_ok = TRUE, dur = 1, male = "x", intr = "y", dyad = "z", day = "w")
+f7 <- fitted(fit_Bs2, newdata = nd7, resp = "chase", re_formula = NA)
+nd7 <- nd7 %>% mutate(p = f7[, "Estimate"], lo = f7[, "Q2.5"], hi = f7[, "Q97.5"],
+                      Resident = ifelse(first_year == 1, "First-year resident", "Experienced resident"),
+                      Intruder = ifelse(first_year_i == 1, "First-year", "Experienced"))
+figS7 <- ggplot(nd7, aes(Intruder, p, colour = Resident, group = Resident)) + geom_pointrange(aes(ymin = lo, ymax = hi), position = position_dodge(0.3)) +
+  geom_line(position = position_dodge(0.3)) + scale_colour_manual(values = setNames(mako_pal(2, 0.25, 0.7), c("Experienced resident", "First-year resident"))) +
+  coord_cartesian(ylim = c(0, 1)) + labs(x = "Intruder", y = "Probability of a chase ending", colour = NULL) + theme_bw(base_size = 12) + theme(legend.position = "top")
+figS7; save_fig(figS7, "FigS7_experience_chase", 5.5, 4)
+```
+
+```{r}
 #| label: modelB-checks
 #| fig-width: 10
 #| fig-height: 3.5
@@ -810,6 +858,19 @@ figS3 <- ggplot(fx, aes(distlek, y, colour = class, fill = class)) +
 figS3; save_fig(figS3, "FigS3_distance_by_class", 10, 3.6)
 ```
 
+```{r}
+#| label: figS6
+#| fig-cap: "Fig. S6. Intrusions per hour by neighbors and floaters in live sessions for each resident (lines join the same male; point size: hours observed). Neighbor intrusions were more frequent than floater intrusions (Table S1)."
+#| fig-width: 5
+#| fig-height: 4
+
+r6 <- ses_c %>% group_by(male, class) %>% summarise(rate = sum(n) / sum(hours), hours = sum(hours), .groups = "drop")
+figS6 <- ggplot(r6, aes(class, rate, group = male)) + geom_line(colour = "grey60") + geom_point(aes(colour = class, size = hours), alpha = 0.8) +
+  scale_colour_manual(values = class_cols, guide = "none") + scale_size_area(max_size = 5) +
+  labs(x = NULL, y = "Intrusions per hour (live sessions)", size = "Hours") + theme_bw(base_size = 12)
+figS6; save_fig(figS6, "FigS6_intrusion_rates", 5, 4)
+```
+
 Distance x opponent class: `r paste(sprintf("%s %s", cx_tab$outcome[cx_tab$term == "Distance x opponent class"], fmt_r(cx_tab[cx_tab$term == "Distance x opponent class", ])), collapse = "; ")`. Sampling: `r diag_text(fit_Cx)`. In the live sessions, neighbor intrusions were `r sprintf("%.2f", rc_tab$ratio[1])` times as frequent as floater intrusions (`r fmt_r(rc_tab[1, ])`); distance slope for neighbor intrusions `r fmt_r(rc_tab[3, ])`, for floater intrusions `r fmt_r(rc_tab[2, ])`.
 
 # Individual consistency and plasticity {#sec-reaction-norms}
@@ -923,6 +984,20 @@ fr <- rn %>% filter(grepl("Repeatability", quantity)) %>% mutate(class = ifelse(
 fig4 <- ggplot(fr, aes(outcome, median, colour = class)) + geom_pointrange(aes(ymin = Q2.5, ymax = Q97.5), position = position_dodge(0.4), size = 0.5) +
   scale_colour_manual(values = class_cols) + coord_cartesian(ylim = c(0, 1)) + labs(x = NULL, y = "Repeatability", colour = "Opponent") + theme_bw(base_size = 12)
 fig4; save_fig(fig4, "Fig4_repeatability", 7, 3.5)
+```
+
+```{r}
+#| label: fig6
+#| fig-cap: "Fig. 6. Interactions between identified neighbors: share of the latent variance in display, interaction duration and chase ending attributable to the resident, the intruder, the pair of males, the male-day and the residual (posterior medians and 95% credible intervals)."
+#| fig-width: 8
+#| fig-height: 3.6
+
+fig6 <- srm %>% mutate(outcome = factor(outcome, lab_o), quantity = factor(quantity, c("Resident", "Intruder", "Pair", "Male-day", "Residual"))) %>%
+  ggplot(aes(quantity, median, colour = quantity)) + geom_pointrange(aes(ymin = Q2.5, ymax = Q97.5)) +
+  scale_colour_manual(values = setNames(mako_pal(5, 0.15, 0.8), c("Resident", "Intruder", "Pair", "Male-day", "Residual")), guide = "none") +
+  facet_wrap(~ outcome) + coord_cartesian(ylim = c(0, 1)) + labs(x = NULL, y = "Share of variance") + theme_bw(base_size = 12) +
+  theme(axis.text.x = element_text(angle = 35, hjust = 1))
+fig6; save_fig(fig6, "Fig6_variance_partition", 8, 3.6)
 ```
 
 ```{r}
