@@ -357,7 +357,7 @@ rope %>% transmute(Outcome = outcome, `Neighbor vs. floater` = sprintf("%.2f [%.
 
 ```{r}
 #| label: fig5
-#| fig-cap: "Fig. 5. Neighbors and floaters were treated alike. (a) Display elements, interaction duration and proportion of interactions ending in a chase for interactions with floaters and neighbors (display and duration: points are interactions; chase ending: points are residents, sized by number of interactions; boxes: quartiles). (b) Posterior distribution of the neighbor vs. floater ratio from Model A (odds ratio for the chase ending); dark band: 0.80-1.25, light band: 0.67-1.50."
+#| fig-cap: "Fig. 5. Neighbors and floaters were treated alike. (a) Display elements, interaction duration and proportion of interactions ending in a chase for interactions with floaters and neighbors (points: interactions; boxes: quartiles; bars: proportion with 95% interval). (b) Posterior distribution of the neighbor vs. floater ratio from Model A (odds ratio for the chase ending); dark band: 0.80-1.25, light band: 0.67-1.50."
 #| fig-width: 10
 #| fig-height: 6.5
 
@@ -368,13 +368,11 @@ p5a1 <- ggplot(I5, aes(class, display_n, fill = class)) + geom_boxplot(outlier.s
 p5a2 <- ggplot(I5, aes(class, dur, fill = class)) + geom_boxplot(outlier.shape = NA, alpha = 0.5, width = 0.5) +
   geom_jitter(width = 0.15, alpha = 0.35, size = 1) + scale_y_log10() +
   scale_fill_manual(values = class_cols, guide = "none") + labs(x = NULL, y = "Duration (s, log scale)") + theme_bw(base_size = 12)
-ch5 <- I5 %>% group_by(male, class) %>% summarise(k = sum(chase), n = n(), .groups = "drop") %>% mutate(p = k / n)
-p5a3 <- ggplot(ch5, aes(class, p, fill = class)) + geom_boxplot(outlier.shape = NA, alpha = 0.5, width = 0.5) +
-  geom_jitter(aes(size = n), width = 0.15, height = 0, alpha = 0.35) + scale_size_area(max_size = 4, breaks = c(1, 5, 15), name = "Interactions") +
-  coord_cartesian(ylim = c(0, 1)) + scale_fill_manual(values = class_cols, guide = "none") +
-  labs(x = NULL, y = "Proportion ending in a chase\n(per resident)") + theme_bw(base_size = 12) +
-  theme(legend.position = "bottom", legend.margin = margin(0, 0, 0, 0), legend.box.margin = margin(-8, 0, 0, 0),
-        legend.title = element_text(size = 8), legend.text = element_text(size = 8))
+ch5 <- I5 %>% group_by(class) %>% summarise(k = sum(chase), n = n()) %>%
+  mutate(p = k / n, lo = qbeta(0.025, k + 0.5, n - k + 0.5), hi = qbeta(0.975, k + 0.5, n - k + 0.5))
+p5a3 <- ggplot(ch5, aes(class, p, fill = class)) + geom_col(alpha = 0.7, width = 0.5) + geom_errorbar(aes(ymin = lo, ymax = hi), width = 0.15) +
+  geom_text(aes(y = 0.04, label = paste0("n = ", n)), size = 3.2) + coord_cartesian(ylim = c(0, 1)) +
+  scale_fill_manual(values = class_cols, guide = "none") + labs(x = NULL, y = "Ended in a chase") + theme_bw(base_size = 12)
 post5 <- bind_rows(lapply(names(resp), function(r) data.frame(outcome = resp[[r]], ratio = exp(drA[[paste0("b_", r, "_neighbor")]])))) %>%
   mutate(outcome = factor(outcome, resp))
 p5b <- ggplot(post5, aes(ratio)) +
