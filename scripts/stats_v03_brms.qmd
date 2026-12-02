@@ -134,8 +134,8 @@ kable_mv <- function(tab, caption) tab %>%
             pd = round(pd, 3), Evidence = pd_label(pd)) %>% kable(caption = caption)
 labs_A <- c(neighbor = "Neighbor vs. floater", size_z = "Body size (PC1)", tip_z = "Bill-tip length", first_year = "First-year resident",
             display_z = "Display (per SD)", distlek_z = "Distance to lek center", area_z = "Territory area",
-            yb_z = "Previous territorial years (per SD)")
-labs_B <- c(d_size = "Body size difference", d_tip = "Bill-tip difference", d_exp = "Experience difference (first-year resident vs. experienced intruder)",
+            yb_z = "Previous territorial years (per SD)", date_z = "Date (per SD)")
+labs_B <- c(pdist_z = "Distance between the two territories (per SD)", prior_z = "Earlier encounters of the pair (per SD)", d_size = "Body size difference", d_tip = "Bill-tip difference", d_exp = "Experience difference (first-year resident vs. experienced intruder)",
             d_dist = "Distance-to-center difference", display_z = "Display (per SD)")
 ```
 
@@ -342,6 +342,19 @@ rep_A %>% transmute(Outcome = outcome, Quantity = quantity, Estimate = fmt_q(rep
 cors_A %>% transmute(Correlation = quantity, Estimate = fmt_q(cors_A)) %>% kable(caption = "Model A: correlations among outcomes at the male, intruder and male-day levels.")
 ```
 
+**Equivalence of neighbor and floater interactions.** The absence of a credible difference is not by itself evidence that the two classes are treated alike, so the posterior of the neighbor vs. floater effect is compared with regions of practical equivalence: ratios within 0.80--1.25 (a difference of less than 25% in either direction) and within 0.67--1.5.
+
+```{r}
+#| label: equivalence
+
+rope <- bind_rows(lapply(names(resp), function(r) { x <- drA[[paste0("b_", r, "_neighbor")]]
+  data.frame(outcome = resp[[r]], ratio = exp(median(x)), Q2.5 = exp(quantile(x, .025)[[1]]), Q97.5 = exp(quantile(x, .975)[[1]]),
+             p_080_125 = mean(abs(x) < log(1.25)), p_067_150 = mean(abs(x) < log(1.5)), p_beyond_2 = mean(abs(x) > log(2))) }))
+rope %>% transmute(Outcome = outcome, `Neighbor vs. floater` = sprintf("%.2f [%.2f, %.2f]", ratio, Q2.5, Q97.5),
+                   `P(0.80-1.25)` = round(p_080_125, 2), `P(0.67-1.50)` = round(p_067_150, 2), `P(< 0.5 or > 2)` = round(p_beyond_2, 2)) %>%
+  kable(caption = "Model A: posterior probability that the neighbor vs. floater ratio lies within regions of practical equivalence, and that it exceeds a two-fold difference.")
+```
+
 ```{r}
 #| label: modelA-ppc
 #| fig-width: 10
@@ -438,7 +451,7 @@ fig2 <- fig2a + fig2b; fig2; save_fig(fig2, "Fig2_display_chase_size", 9, 4)
 
 ## Sensitivity analyses {#sec-sensitivity}
 
-Model A was refitted (1) without unidentified intruders, (2) without male SUR 176 and (3) with experience as the number of previous territorial years (0--3, z-scored) instead of first-year status. SUR 176 is a first-year male with the shortest bill tip among the residents, the highest mean display among well-sampled males and the most interactions (`r sum(d$male == "SUR 176")`); he has no data problem and is kept in all main analyses.
+Model A was refitted (1) without unidentified intruders, (2) without male SUR 176 and (3) with experience as the number of previous territorial years (0--3, z-scored) instead of first-year status, and (4) with a random intercept for the observer (live observer or video coder; `r n_distinct(d$observer)` levels) and date in the season (z-scored) as a covariate. SUR 176 is a first-year male with the shortest bill tip among the residents, the highest mean display among well-sampled males and the most interactions (`r sum(d$male == "SUR 176")`); he has no data problem and is kept in all main analyses.
 
 ```{r}
 #| label: sensitivity
@@ -449,9 +462,14 @@ fit_A_no176 <- fit_mv(rA, filter(A, male != "SUR 176"), "v3_modelA_no176")
 # experience as the number of previous territorial years (z-scored) instead of first-year status
 A <- A %>% mutate(yb_z = as.numeric(scale(years_before)))
 fit_A_years <- fit_mv(sub("first_year", "yb_z", rA), A, "v3_modelA_years")
+# observer (live observer or video coder) as a random effect and date in the season as a covariate
+A <- A %>% mutate(date_z = as.numeric(scale(as.numeric(as.Date(date)))))
+fit_A_obs <- fit_mv(paste(sub("source \\+ Lek", "source + Lek + date_z", rA), "+ (1 | observer)"), A, "v3_modelA_observer_date")
 sens <- bind_rows(tab_A %>% mutate(model = "Main"), mv_table(fit_A_ident, labs_A) %>% mutate(model = "Identified intruders only"),
                   mv_table(fit_A_no176, labs_A) %>% mutate(model = "Without SUR 176"),
-                  mv_table(fit_A_years, labs_A) %>% mutate(model = "Previous territorial years"))
+                  mv_table(fit_A_years, labs_A) %>% mutate(model = "Previous territorial years"),
+                  mv_table(fit_A_obs, labs_A) %>% mutate(model = "Observer and date"))
+obs_sd <- bind_rows(lapply(names(resp), function(r) qsum(as_draws_df(fit_A_obs)[[paste0("sd_observer__", r, "_Intercept")]], resp[[r]])))
 ```
 
 ```{r}
@@ -460,6 +478,7 @@ sens <- bind_rows(tab_A %>% mutate(model = "Main"), mv_table(fit_A_ident, labs_A
 sens %>% mutate(est = sprintf("%.2f [%.2f, %.2f]; %.3f", ratio, Q2.5, Q97.5, pd)) %>%
   select(Predictor = label, Outcome = outcome, model, est) %>% pivot_wider(names_from = model, values_from = est) %>%
   kable(caption = "Table S4. Model A sensitivity analyses: ratio [95% CI]; pd.")
+obs_sd %>% transmute(Outcome = quantity, `Among-observer SD (log scale)` = fmt_q(obs_sd)) %>% kable(caption = "Model A with observer and date: among-observer standard deviation.")
 pm_tip <- A %>% group_by(male) %>% summarise(display = mean(display_n), n = n(), tip_z = first(tip_z), .groups = "drop")
 ```
 
@@ -523,6 +542,37 @@ fig3 <- plot_forest(forest(fit_B, labs_B_short, c("d_size", "d_tip", "d_exp", "d
 - **Relative bill tip:** no credible effect on any outcome.
 - **Escalation:** display again strongly predicted a chase ending (`r fmt_r(gB("chase", "display_z"))`).
 :::
+
+## Familiarity between neighbors {#sec-familiarity}
+
+Shared territorial history cannot be used as a familiarity measure here: the number of earlier years two males held territories at the same time equals the experience of the less experienced male in every pair, so it is confounded with experience. Two measures that are not tied to experience are added to Model B: the distance between the two males' territories (log, z-scored), which reflects how often they are likely to meet, and the number of the pair's interactions on earlier days in 2013 (log(1 + n), z-scored). Pairs involving SUR 176 (no perch coordinates) are excluded.
+
+```{r}
+#| label: familiarity
+#| results: hide
+
+posid <- terr %>% filter(n_perches > 0) %>% distinct(Lek, id, X, Y)
+Bf <- B %>% left_join(posid %>% rename(focal_id = id, X1 = X, Y1 = Y), by = c("Lek", "focal_id")) %>%
+  left_join(posid %>% rename(intr_focal = id, X2 = X, Y2 = Y), by = c("Lek", "intr_focal")) %>%
+  mutate(pair_dist = sqrt((X1 - X2)^2 + (Y1 - Y2)^2)) %>% arrange(dyad, date) %>% group_by(dyad) %>%
+  mutate(prior_enc = sapply(date, function(dt) sum(date < dt))) %>% ungroup() %>% filter(!is.na(pair_dist)) %>%
+  mutate(pdist_z = as.numeric(scale(log(pair_dist))), prior_z = as.numeric(scale(log1p(prior_enc))))
+fit_Bf <- fit_mv(sub("d_exp \\+", "d_exp + pdist_z +", rB), Bf, "v3_familiarity_B")
+fit_Bf2 <- fit_mv(sub("d_exp \\+", "d_exp + pdist_z + prior_z +", rB), Bf, "v3_familiarity_B2")
+fam <- bind_rows(mv_table(fit_Bf, labs_B) %>% filter(term == "pdist_z") %>% mutate(model = "Model B + territory distance"),
+                 mv_table(fit_Bf2, labs_B) %>% filter(term %in% c("pdist_z", "prior_z")) %>% mutate(model = "Model B + territory distance + earlier encounters"))
+fam_cor <- Bf %>% distinct(dyad, focal_id, pair_dist, d_exp) %>% summarise(r_dist_absdexp = cor(log(pair_dist), abs(d_exp)))
+```
+
+```{r}
+#| label: familiarity-table
+
+fam %>% transmute(Model = model, Predictor = label, Outcome = outcome, Ratio = round(ratio, 2), `95% CI` = sprintf("[%.2f, %.2f]", Q2.5, Q97.5), pd = round(pd, 3)) %>%
+  kable(caption = paste0("Table S8. Familiarity between neighbors (", nrow(Bf), " interactions, ", n_distinct(Bf$dyad), " pairs; territory distance median ",
+                         round(median(Bf$pair_dist)), " m, range ", round(min(Bf$pair_dist)), "-", round(max(Bf$pair_dist)), " m)."))
+```
+
+Sampling: `r diag_text(fit_Bf2)`. Territory distance and experience mismatch were nearly uncorrelated across pairs (r = `r sprintf("%.2f", fam_cor$r_dist_absdexp)`).
 
 ```{r}
 #| label: modelB-checks
@@ -589,7 +639,7 @@ rB2 <- sub("d_exp \\+", "d_exp + d_dist +", rB)
 fit_B2 <- fit_mv(rB2, B2, "v3_relpos_B")
 
 # multiple imputation of the distance of SUR 176
-sur_obs <- log(terr$distlek[terr$Lek == "SUR" & terr$n_perches > 0])
+sur_obs <- log(terr %>% filter(Lek == "SUR", n_perches > 0) %>% distinct(id, distlek) %>% pull(distlek))
 set.seed(2013); imp <- rnorm(5, mean(sur_obs), sd(sur_obs))
 mk_imp <- function(v) {
   dl <- terr %>% mutate(distlek = ifelse(col == "GPY" & Lek == "SUR", exp(v), distlek))
@@ -948,7 +998,8 @@ key_results <- list(
   modelA = tab_A, modelB = tab_B, modelA_repeatability = rep_A, modelA_correlations = cors_A, sensitivity = sens,
   lek_territory = lt, distance_by_class = cx_tab, rate_by_class = rc_tab, singing_presence = sp_tab, chase_initiation = ch_tab,
   n_chase_initiator = nrow(CH), p_resident_raw = mean(CH$res_start), random_slope_shares = rs_shares, per_male_counts = pm_counts,
-  reaction_norm = rn, predictability = dh, social_relations = srm, tenure = ten,
+  equivalence = rope, familiarity = fam, n_familiarity = nrow(Bf), n_familiarity_pairs = n_distinct(Bf$dyad), observer_sd = obs_sd,
+  n_observers = n_distinct(d$observer), reaction_norm = rn, predictability = dh, social_relations = srm, tenure = ten,
   repeatability_morph = repeatability_table, nB = nrow(B), nB_pairs = n_distinct(B$dyad), nB_birds = n_distinct(c(B$male, B$intr)),
   r_tip_size = unname(r_tip_size$estimate), pca_var_pc1 = unname(pca_imp["Proportion of Variance", "PC1"]), n_pca_ref = nrow(pca_ref),
   n_sessions = nrow(ses), hours = sum(ses$hours), tenure_range = range(T1$years_after),
@@ -959,10 +1010,12 @@ jsonlite::write_json(key_results, file.path(results_dir, "key_results.json"), di
 
 | Question | Result |
 |---|---|
-| Neighbor vs. floater | No difference in display, duration or chase ending (Model A) |
+| Neighbor vs. floater | No difference in display, duration or chase ending (Model A); differences larger than 1.5-fold unlikely for display and duration |
 | Display and escalation | Display strongly predicted a chase ending (Models A and B) |
 | Body size | Larger residents, and residents larger than their neighbor opponent, displayed less |
-| Experience | Interactions in which a first-year resident faced an experienced neighbor tended to escalate less often; first-year status alone had no credible effect |
+| Experience | Interactions in which a first-year resident faced an experienced neighbor escalated less often; first-year status alone had no credible effect |
+| Familiarity | Territory distance and earlier encounters between neighbors had no effect |
+| Observer and date | Chase endings became less frequent later in the season; the body-size effect on display weakened to a trend |
 | Bill tip | Trend toward more display with longer tips, credible only without SUR 176 |
 | Lek position, territory area, interaction rate | No credible relationships; neighbors intruded more often than floaters in live sessions |
 | Consistency | Display repeatable within neighbor interactions, driven by the resident; chase ending repeatable; duration not repeatable; plasticity unresolved |

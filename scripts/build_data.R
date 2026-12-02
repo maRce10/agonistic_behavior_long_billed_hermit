@@ -13,19 +13,30 @@ COORDS <- file.path(RAWD, "LBH coords data.xlsx")
 sink(file.path(OUT, "build_data_log.txt"), split = TRUE)
 
 # ================= 2. territory: distance to lek center =================
-# Each male's position is the mean of his 2013 perch coordinates; the lek center is the mean of all males' positions in the lek.
+# Each male's position is the mean of his 2013 perch coordinates (by bird ID); the lek center is the mean of all males' positions in the lek.
 # Points labelled GRID or JUAN (grid markers, unresolved identity) are excluded.
 co_all <- suppressMessages(read_excel(COORDS))
-terr_tab <- co_all %>% filter(format(as.Date(Date), "%Y") == "2013", Lek %in% c("CCL", "LOC", "SUR")) %>%
-  transmute(Lek, col = toupper(trimws(`Color code`)), X, Y) %>% filter(!is.na(X), !is.na(col), !col %in% c("GRID", "JUAN")) %>%
-  group_by(Lek, col) %>% summarise(n_perches = n(), X = mean(X), Y = mean(Y), .groups = "drop") %>%
+co13 <- co_all %>% filter(format(as.Date(Date), "%Y") == "2013", Lek %in% c("CCL", "LOC", "SUR")) %>%
+  transmute(Lek, id = suppressWarnings(as.numeric(`Bird ID`)), col = toupper(trimws(`Color code`)), X, Y) %>%
+  filter(!is.na(X), !col %in% c("GRID", "JUAN")) %>%
+  # three CCL points entered with ID 187 but color YGY lie among the perches of male 144 (YGY), 43 m from those of 187
+  mutate(id = ifelse(Lek == "CCL" & id %in% 187 & col %in% "YGY", 144, id))
+# points without a valid ID take the ID most often recorded with their color in the same lek
+col2id <- co13 %>% filter(!is.na(id), id > 0, !is.na(col)) %>% count(Lek, col, id) %>% group_by(Lek, col) %>%
+  slice_max(n, n = 1, with_ties = FALSE) %>% ungroup() %>% select(Lek, col, id_col = id)
+co13 <- co13 %>% left_join(col2id, by = c("Lek", "col")) %>% mutate(id = ifelse(is.na(id) | id <= 0, id_col, id)) %>% filter(!is.na(id))
+# Males re-banded during the season (SUR 54: PRG then WYW; SUR 179: BRB then GWR) keep one position and both colors.
+pos <- co13 %>% group_by(Lek, id) %>% summarise(n_perches = n(), X = mean(X), Y = mean(Y), colors = paste(sort(unique(na.omit(col))), collapse = "/"), .groups = "drop") %>%
   group_by(Lek) %>% mutate(distlek = sqrt((X - mean(X))^2 + (Y - mean(Y))^2)) %>% ungroup() %>% mutate(distlek_source = "perch coordinates")
 # Male SUR 176 (GPY) has no perch coordinates; his stored distance (41 m, Territorial_Characteristics_SUR_CCL_LOC.csv) is added and flagged.
-terr_tab <- bind_rows(terr_tab, data.frame(Lek = "SUR", col = "GPY", n_perches = 0, distlek = 41, distlek_source = "stored value (no perch coordinates)"))
+pos <- bind_rows(pos, data.frame(Lek = "SUR", id = 176, n_perches = 0, colors = "GPY", distlek = 41, distlek_source = "stored value (no perch coordinates)"))
+# one row per color (a re-banded male has two), each carrying the male's position and distance
+terr_tab <- co13 %>% filter(!is.na(col)) %>% distinct(Lek, id, col) %>% bind_rows(data.frame(Lek = "SUR", id = 176, col = "GPY")) %>%
+  left_join(pos, by = c("Lek", "id"))
 ta <- read.csv(file.path(RAWD, "Territorial_Characteristics_SUR_CCL_LOC.csv")) %>% transmute(Lek, col = Color.code, areas)
 terr_tab <- terr_tab %>% left_join(ta, by = c("Lek", "col"))
-write.csv(terr_tab %>% select(Lek, col, n_perches, distlek, distlek_source, areas), file.path(OUT, "territories_2013.csv"), row.names = FALSE)
-cat("Territories:", nrow(terr_tab), "| with area:", sum(!is.na(terr_tab$areas)), "\n")
+write.csv(terr_tab %>% select(Lek, id, col, colors, n_perches, X, Y, distlek, distlek_source, areas), file.path(OUT, "territories_2013.csv"), row.names = FALSE)
+cat("Territorial males:", n_distinct(paste(terr_tab$Lek, terr_tab$id)), "| colors:", nrow(terr_tab), "| with area:", sum(!is.na(terr_tab$areas)), "\n")
 
 # ================= 1. live focal observations =================
 b <- read_excel(RAW, sheet = "behavior data", col_types = "text")
@@ -279,12 +290,13 @@ id2col <- co %>% filter(format(as.Date(Date), "%Y") == "2013") %>% transmute(Lek
 live <- inter
 live$date <- as.Date(num(b$Date[live$row]), origin = "1899-12-30")
 live <- live %>% filter(coded_interaction | (possible_interaction & intruder != "Unidentified")) %>% left_join(idmap, by = c("Lek", "focal")) %>%
-  transmute(source = "live", coded = as.integer(coded_interaction), Lek, focal_id, date, intr_col = toupper(intr_col), intr_id = num(intr_id),
+  transmute(source = "live", coded = as.integer(coded_interaction), session, Lek, focal_id, date, intr_col = toupper(intr_col), intr_id = num(intr_id),
             intruder = recode(intruder, "Neighbor (territorial)" = "Neighbor", "Floater (unmarked)" = "Floater", "Banded non-territorial" = "Banded"),
-            dur, across(all_of(paste0("n_", disp))), chase_any, chase_focal, chase_intruder)
+            dur, across(all_of(paste0("n_", disp))), chase_any, chase_focal, chase_intruder) %>%
+  left_join(sess %>% select(session, observer), by = "session")
 vid <- vi %>%
   filter(year == 2013, !(male == "SUR 179" & date == "2013-03-21" & round(abs_start * 86400) == round((8 * 3600 + 9 * 60 + 56)))) %>%
-  transmute(source = "video", coded = 1L, Lek, focal_id, date = as.Date(date), intr_col = toupper(intr_col), intr_id = num(intr_id), intruder, dur,
+  transmute(source = "video", coded = 1L, observer = paste("video:", Observer), Lek, focal_id, date = as.Date(date), intr_col = toupper(intr_col), intr_id = num(intr_id), intruder, dur,
             across(all_of(paste0("n_", disp))), chase_any, chase_focal, chase_intruder)
 dl <- terr_tab %>% select(Lek, col, distlek)
 life <- read_excel(file.path(RAWD, "LBH bird ID account.xlsx"), sheet = "ID.account") %>% filter(`Bird ID` > 0)
@@ -300,6 +312,9 @@ d <- bind_rows(live, vid) %>% mutate(k = row_number()) %>%
   mutate(male = paste(Lek, focal_id), display_n = rowSums(across(all_of(paste0("n_", disp)))),
          first_year = as.integer(years_before == 0), chase = as.integer(chase_any),
          intr_id = ifelse(intruder %in% c("Neighbor", "Banded"), coalesce(intr_id, id_from_col), NA),
+         # an intruder resolved to the resident himself is an entry error: unidentified
+         self_pair = intruder == "Neighbor" & !is.na(intr_id) & intr_id == focal_id,
+         intruder = ifelse(self_pair, "Unidentified", intruder), intr_id = ifelse(self_pair, NA, intr_id),
          # intruder level: known bird when identified; otherwise one level per interaction (no repeat visits assumed)
          intr = case_when(!is.na(intr_id) ~ paste(Lek, intr_id), intruder == "Banded" & !is.na(intr_col) ~ paste(Lek, intr_col),
                           TRUE ~ paste0(substr(intruder, 1, 1), "_", k)),

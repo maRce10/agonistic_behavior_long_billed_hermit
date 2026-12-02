@@ -33,7 +33,7 @@ The analysis uses `r kr$n_interactions` agonistic interactions (`r kr$n_live` fr
 
 **Escalation depends on display, not on the opponent's class**
 
-- **No dear enemy effect.** Interactions with neighbors and with floaters did not differ in display (`r fr(g(A, "neighbor", "Display"))`), duration (`r fr(g(A, "neighbor", "Duration"))`) or chase ending (`r fr(g(A, "neighbor", "Chase ending"))`). [Details](scripts/stats_v03_brms.qmd#sec-modelA)
+- **No dear enemy effect.** Interactions with neighbors and with floaters did not differ in display (`r fr(g(A, "neighbor", "Display"))`), duration (`r fr(g(A, "neighbor", "Duration"))`) or chase ending (`r fr(g(A, "neighbor", "Chase ending"))`); differences larger than two-fold in display or duration are very unlikely (posterior probability `r sprintf("%.3f", kr$equivalence$p_beyond_2[1])` and `r sprintf("%.3f", kr$equivalence$p_beyond_2[2])`). [Details](scripts/stats_v03_brms.qmd#sec-modelA)
 - **Display predicts escalation.** The odds that an interaction ended in a chase increased `r sprintf("%.1f", g(A, "display_z", "Chase ending")$ratio)`-fold per SD of display (`r fr(g(A, "display_z", "Chase ending"))`).
 
 ![Model A: effects on display, interaction duration and chase ending.](output/figures/web/Fig1_modelA_effects.png)
@@ -41,7 +41,7 @@ The analysis uses `r kr$n_interactions` agonistic interactions (`r kr$n_live` fr
 **Body size and experience**
 
 - **Larger males display less.** Larger residents displayed less (`r fr(g(A, "size_z", "Display"))`), and in interactions between neighbors the resident displayed less the larger he was relative to the intruder (`r fr(g(B, "d_size", "Display"))`). [Details](scripts/stats_v03_brms.qmd#sec-modelB)
-- **Experience.** Interactions in which a first-year resident faced an experienced neighbor tended to escalate less often (`r fr(g(B, "d_exp", "Chase ending"))`); first-year status alone was not credibly related to any outcome.
+- **Experience.** Interactions in which a first-year resident faced an experienced neighbor escalated less often (`r fr(g(B, "d_exp", "Chase ending"))`); first-year status alone was not credibly related to any outcome. Familiarity between neighbors (distance between their territories, earlier encounters) had no effect.
 - **Bill tip.** Bill-tip length was not credibly related to any outcome (display: `r fr(g(A, "tip_z", "Display"))`); without one influential male with the shortest bill tip and the most interactions, longer tips were associated with more display (`r fr(no176_tip)`).
 
 ![(a) Probability of a chase ending against display; (b) mean display of each resident against body size.](output/figures/web/Fig2_display_chase_size.png)
