@@ -1733,6 +1733,574 @@
       "equal": 0
     }
   ],
+  "assessment": [
+    {
+      "label": "Resident body size",
+      "term": "size_r",
+      "ratio": 0.495731,
+      "Q2.5": 0.319197,
+      "Q97.5": 0.765153,
+      "pd": 0.998667,
+      "outcome": "Display",
+      "model": "Separate size and bill tip"
+    },
+    {
+      "label": "Intruder body size",
+      "term": "size_i",
+      "ratio": 1.052223,
+      "Q2.5": 0.71194,
+      "Q97.5": 1.623785,
+      "pd": 0.595167,
+      "outcome": "Display",
+      "model": "Separate size and bill tip"
+    },
+    {
+      "label": "Resident bill-tip length",
+      "term": "tip_r",
+      "ratio": 0.85662,
+      "Q2.5": 0.620623,
+      "Q97.5": 1.163684,
+      "pd": 0.846333,
+      "outcome": "Display",
+      "model": "Separate size and bill tip"
+    },
+    {
+      "label": "Intruder bill-tip length",
+      "term": "tip_i",
+      "ratio": 1.097892,
+      "Q2.5": 0.709434,
+      "Q97.5": 1.618175,
+      "pd": 0.676167,
+      "outcome": "Display",
+      "model": "Separate size and bill tip"
+    },
+    {
+      "label": "Experience difference",
+      "term": "d_exp",
+      "ratio": 1.342305,
+      "Q2.5": 0.862016,
+      "Q97.5": 2.024544,
+      "pd": 0.9085,
+      "outcome": "Display",
+      "model": "Separate size and bill tip"
+    },
+    {
+      "label": "Resident body size",
+      "term": "size_r",
+      "ratio": 1.080748,
+      "Q2.5": 0.724732,
+      "Q97.5": 1.571875,
+      "pd": 0.653167,
+      "outcome": "Duration",
+      "model": "Separate size and bill tip"
+    },
+    {
+      "label": "Intruder body size",
+      "term": "size_i",
+      "ratio": 1.148678,
+      "Q2.5": 0.814266,
+      "Q97.5": 1.611882,
+      "pd": 0.7875,
+      "outcome": "Duration",
+      "model": "Separate size and bill tip"
+    },
+    {
+      "label": "Resident bill-tip length",
+      "term": "tip_r",
+      "ratio": 0.908176,
+      "Q2.5": 0.693896,
+      "Q97.5": 1.16832,
+      "pd": 0.785833,
+      "outcome": "Duration",
+      "model": "Separate size and bill tip"
+    },
+    {
+      "label": "Intruder bill-tip length",
+      "term": "tip_i",
+      "ratio": 1.056892,
+      "Q2.5": 0.75659,
+      "Q97.5": 1.486275,
+      "pd": 0.63,
+      "outcome": "Duration",
+      "model": "Separate size and bill tip"
+    },
+    {
+      "label": "Experience difference",
+      "term": "d_exp",
+      "ratio": 1.052148,
+      "Q2.5": 0.741032,
+      "Q97.5": 1.479821,
+      "pd": 0.61375,
+      "outcome": "Duration",
+      "model": "Separate size and bill tip"
+    },
+    {
+      "label": "Display (per SD)",
+      "term": "display_z",
+      "ratio": 6.369558,
+      "Q2.5": 3.583568,
+      "Q97.5": 12.591892,
+      "pd": 1,
+      "outcome": "Chase ending",
+      "model": "Separate size and bill tip"
+    },
+    {
+      "label": "Resident body size",
+      "term": "size_r",
+      "ratio": 0.614375,
+      "Q2.5": 0.265481,
+      "Q97.5": 1.380934,
+      "pd": 0.8825,
+      "outcome": "Chase ending",
+      "model": "Separate size and bill tip"
+    },
+    {
+      "label": "Intruder body size",
+      "term": "size_i",
+      "ratio": 1.367271,
+      "Q2.5": 0.673057,
+      "Q97.5": 2.798997,
+      "pd": 0.809,
+      "outcome": "Chase ending",
+      "model": "Separate size and bill tip"
+    },
+    {
+      "label": "Resident bill-tip length",
+      "term": "tip_r",
+      "ratio": 1.021339,
+      "Q2.5": 0.532338,
+      "Q97.5": 1.857889,
+      "pd": 0.526833,
+      "outcome": "Chase ending",
+      "model": "Separate size and bill tip"
+    },
+    {
+      "label": "Intruder bill-tip length",
+      "term": "tip_i",
+      "ratio": 0.603172,
+      "Q2.5": 0.281847,
+      "Q97.5": 1.303337,
+      "pd": 0.904167,
+      "outcome": "Chase ending",
+      "model": "Separate size and bill tip"
+    },
+    {
+      "label": "Experience difference",
+      "term": "d_exp",
+      "ratio": 0.419025,
+      "Q2.5": 0.184718,
+      "Q97.5": 0.933017,
+      "pd": 0.98325,
+      "outcome": "Chase ending",
+      "model": "Separate size and bill tip"
+    },
+    {
+      "label": "Resident body size",
+      "term": "size_r",
+      "ratio": 0.475391,
+      "Q2.5": 0.316793,
+      "Q97.5": 0.7221,
+      "pd": 0.999667,
+      "outcome": "Display",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "Intruder body size",
+      "term": "size_i",
+      "ratio": 0.996363,
+      "Q2.5": 0.692075,
+      "Q97.5": 1.499673,
+      "pd": 0.507833,
+      "outcome": "Display",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "Resident bill-tip length",
+      "term": "tip_r",
+      "ratio": 0.848498,
+      "Q2.5": 0.631724,
+      "Q97.5": 1.113616,
+      "pd": 0.889167,
+      "outcome": "Display",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "Intruder bill-tip length",
+      "term": "tip_i",
+      "ratio": 1.045775,
+      "Q2.5": 0.705298,
+      "Q97.5": 1.531308,
+      "pd": 0.595333,
+      "outcome": "Display",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "First-year resident",
+      "term": "first_year",
+      "ratio": 2.114981,
+      "Q2.5": 0.995851,
+      "Q97.5": 4.108276,
+      "pd": 0.9745,
+      "outcome": "Display",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "First-year intruder",
+      "term": "first_year_i",
+      "ratio": 1.038848,
+      "Q2.5": 0.588036,
+      "Q97.5": 1.811109,
+      "pd": 0.55475,
+      "outcome": "Display",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "Resident body size",
+      "term": "size_r",
+      "ratio": 1.07044,
+      "Q2.5": 0.713207,
+      "Q97.5": 1.569175,
+      "pd": 0.628417,
+      "outcome": "Duration",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "Intruder body size",
+      "term": "size_i",
+      "ratio": 1.18356,
+      "Q2.5": 0.837032,
+      "Q97.5": 1.671334,
+      "pd": 0.836083,
+      "outcome": "Duration",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "Resident bill-tip length",
+      "term": "tip_r",
+      "ratio": 0.902378,
+      "Q2.5": 0.688666,
+      "Q97.5": 1.154317,
+      "pd": 0.797417,
+      "outcome": "Duration",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "Intruder bill-tip length",
+      "term": "tip_i",
+      "ratio": 1.10238,
+      "Q2.5": 0.78431,
+      "Q97.5": 1.554271,
+      "pd": 0.721,
+      "outcome": "Duration",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "First-year resident",
+      "term": "first_year",
+      "ratio": 0.794086,
+      "Q2.5": 0.425667,
+      "Q97.5": 1.397264,
+      "pd": 0.782167,
+      "outcome": "Duration",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "First-year intruder",
+      "term": "first_year_i",
+      "ratio": 0.762149,
+      "Q2.5": 0.451114,
+      "Q97.5": 1.268816,
+      "pd": 0.858167,
+      "outcome": "Duration",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "Display (per SD)",
+      "term": "display_z",
+      "ratio": 6.30898,
+      "Q2.5": 3.600176,
+      "Q97.5": 12.405038,
+      "pd": 1,
+      "outcome": "Chase ending",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "Resident body size",
+      "term": "size_r",
+      "ratio": 0.620848,
+      "Q2.5": 0.266325,
+      "Q97.5": 1.403734,
+      "pd": 0.877,
+      "outcome": "Chase ending",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "Intruder body size",
+      "term": "size_i",
+      "ratio": 1.313863,
+      "Q2.5": 0.642307,
+      "Q97.5": 2.812271,
+      "pd": 0.772333,
+      "outcome": "Chase ending",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "Resident bill-tip length",
+      "term": "tip_r",
+      "ratio": 0.99544,
+      "Q2.5": 0.513675,
+      "Q97.5": 1.83325,
+      "pd": 0.506333,
+      "outcome": "Chase ending",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "Intruder bill-tip length",
+      "term": "tip_i",
+      "ratio": 0.600922,
+      "Q2.5": 0.281436,
+      "Q97.5": 1.312772,
+      "pd": 0.894917,
+      "outcome": "Chase ending",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "First-year resident",
+      "term": "first_year",
+      "ratio": 0.59403,
+      "Q2.5": 0.180074,
+      "Q97.5": 2.044902,
+      "pd": 0.799667,
+      "outcome": "Chase ending",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "First-year intruder",
+      "term": "first_year_i",
+      "ratio": 2.585882,
+      "Q2.5": 0.851724,
+      "Q97.5": 7.787705,
+      "pd": 0.95275,
+      "outcome": "Chase ending",
+      "model": "Separate size, bill tip and experience"
+    },
+    {
+      "label": "Resident body size",
+      "term": "size_r",
+      "ratio": 0.501074,
+      "Q2.5": 0.328396,
+      "Q97.5": 0.782831,
+      "pd": 0.998417,
+      "outcome": "Display",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "Intruder body size",
+      "term": "size_i",
+      "ratio": 0.987325,
+      "Q2.5": 0.681542,
+      "Q97.5": 1.516933,
+      "pd": 0.526333,
+      "outcome": "Display",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "Resident bill-tip length",
+      "term": "tip_r",
+      "ratio": 0.86235,
+      "Q2.5": 0.613877,
+      "Q97.5": 1.160829,
+      "pd": 0.843083,
+      "outcome": "Display",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "Intruder bill-tip length",
+      "term": "tip_i",
+      "ratio": 1.042542,
+      "Q2.5": 0.697787,
+      "Q97.5": 1.524012,
+      "pd": 0.58725,
+      "outcome": "Display",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "First-year resident",
+      "term": "first_year",
+      "ratio": 1.894651,
+      "Q2.5": 0.858843,
+      "Q97.5": 3.816704,
+      "pd": 0.947083,
+      "outcome": "Display",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "First-year intruder",
+      "term": "first_year_i",
+      "ratio": 1.103154,
+      "Q2.5": 0.604689,
+      "Q97.5": 2.015584,
+      "pd": 0.632,
+      "outcome": "Display",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "Resident body size",
+      "term": "size_r",
+      "ratio": 1.063586,
+      "Q2.5": 0.698371,
+      "Q97.5": 1.577796,
+      "pd": 0.617333,
+      "outcome": "Duration",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "Intruder body size",
+      "term": "size_i",
+      "ratio": 1.167769,
+      "Q2.5": 0.824562,
+      "Q97.5": 1.659825,
+      "pd": 0.810083,
+      "outcome": "Duration",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "Resident bill-tip length",
+      "term": "tip_r",
+      "ratio": 0.882111,
+      "Q2.5": 0.665942,
+      "Q97.5": 1.161173,
+      "pd": 0.821583,
+      "outcome": "Duration",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "Intruder bill-tip length",
+      "term": "tip_i",
+      "ratio": 1.100772,
+      "Q2.5": 0.786125,
+      "Q97.5": 1.570599,
+      "pd": 0.712917,
+      "outcome": "Duration",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "First-year resident",
+      "term": "first_year",
+      "ratio": 0.800835,
+      "Q2.5": 0.41943,
+      "Q97.5": 1.450408,
+      "pd": 0.768167,
+      "outcome": "Duration",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "First-year intruder",
+      "term": "first_year_i",
+      "ratio": 0.760306,
+      "Q2.5": 0.445364,
+      "Q97.5": 1.278427,
+      "pd": 0.8555,
+      "outcome": "Duration",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "Display (per SD)",
+      "term": "display_z",
+      "ratio": 6.434229,
+      "Q2.5": 3.557023,
+      "Q97.5": 12.760229,
+      "pd": 1,
+      "outcome": "Chase ending",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "Resident body size",
+      "term": "size_r",
+      "ratio": 0.615846,
+      "Q2.5": 0.266701,
+      "Q97.5": 1.403167,
+      "pd": 0.8725,
+      "outcome": "Chase ending",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "Intruder body size",
+      "term": "size_i",
+      "ratio": 1.313686,
+      "Q2.5": 0.629886,
+      "Q97.5": 2.783619,
+      "pd": 0.768917,
+      "outcome": "Chase ending",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "Resident bill-tip length",
+      "term": "tip_r",
+      "ratio": 0.994999,
+      "Q2.5": 0.490781,
+      "Q97.5": 1.912335,
+      "pd": 0.505417,
+      "outcome": "Chase ending",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "Intruder bill-tip length",
+      "term": "tip_i",
+      "ratio": 0.602193,
+      "Q2.5": 0.270109,
+      "Q97.5": 1.319019,
+      "pd": 0.900667,
+      "outcome": "Chase ending",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "First-year resident",
+      "term": "first_year",
+      "ratio": 0.601293,
+      "Q2.5": 0.18534,
+      "Q97.5": 2.022561,
+      "pd": 0.797833,
+      "outcome": "Chase ending",
+      "model": "Separate traits + observer"
+    },
+    {
+      "label": "First-year intruder",
+      "term": "first_year_i",
+      "ratio": 2.584903,
+      "Q2.5": 0.850616,
+      "Q97.5": 7.904351,
+      "pd": 0.952333,
+      "outcome": "Chase ending",
+      "model": "Separate traits + observer"
+    }
+  ],
+  "assessment_opposite": [
+    {
+      "outcome": "Display",
+      "p_opposite": 0.594,
+      "p_res_neg_int_pos": 0.593917,
+      "sum_ratio": 0.520886,
+      "sum_Q2.5": 0.273627,
+      "sum_Q97.5": 1.025331
+    },
+    {
+      "outcome": "Duration",
+      "p_opposite": 0.352,
+      "p_res_neg_int_pos": 0.243167,
+      "sum_ratio": 1.244775,
+      "sum_Q2.5": 0.689947,
+      "sum_Q97.5": 2.168364
+    },
+    {
+      "outcome": "Chase ending",
+      "p_opposite": 0.733833,
+      "p_res_neg_int_pos": 0.712667,
+      "sum_ratio": 0.841716,
+      "sum_Q2.5": 0.262455,
+      "sum_Q97.5": 2.517503
+    }
+  ],
   "equivalence": [
     {
       "outcome": "Display",

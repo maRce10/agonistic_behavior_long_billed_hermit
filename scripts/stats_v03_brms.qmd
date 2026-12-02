@@ -574,6 +574,47 @@ fam %>% transmute(Model = model, Predictor = label, Outcome = outcome, Ratio = r
 
 Sampling: `r diag_text(fit_Bf2)`. Territory distance and experience mismatch were nearly uncorrelated across pairs (r = `r sprintf("%.2f", fam_cor$r_dist_absdexp)`).
 
+## Self- or mutual assessment {#sec-assessment}
+
+A resident-minus-intruder difference cannot separate self-assessment (only the resident's own ability matters) from mutual assessment (his ability relative to the opponent's; Taylor & Elwood 2003). Model B is therefore refitted with the resident's and the intruder's body size and bill-tip length as separate predictors, then also with first-year status of each male instead of the experience difference, and with a random intercept for the observer. Mutual assessment predicts effects of opposite sign for the two males; self-assessment predicts an effect of the resident's trait only.
+
+```{r}
+#| label: assessment
+#| results: hide
+
+Bs <- B %>% mutate(size_r = size_z, tip_r = tip_z)
+rBs <- sub("d_size \\+ d_tip \\+", "size_r + size_i + tip_r + tip_i +", rB)
+fit_Bs <- fit_mv(rBs, Bs, "v3_assessment_B")
+# experience split into resident and intruder first-year status, and the same model with an observer random effect
+rBs2 <- sub("d_exp \\+", "first_year + first_year_i +", rBs)
+fit_Bs2 <- fit_mv(rBs2, Bs, "v3_assessment_B_exp")
+fit_Bs3 <- fit_mv(paste(rBs2, "+ (1 | observer)"), Bs, "v3_assessment_B_exp_observer")
+labs_S <- c(size_r = "Resident body size", size_i = "Intruder body size", tip_r = "Resident bill-tip length", tip_i = "Intruder bill-tip length",
+            d_exp = "Experience difference", first_year = "First-year resident", first_year_i = "First-year intruder", display_z = "Display (per SD)")
+tab_S <- bind_rows(mv_table(fit_Bs, labs_S) %>% mutate(model = "Separate size and bill tip"),
+                   mv_table(fit_Bs2, labs_S) %>% mutate(model = "Separate size, bill tip and experience"),
+                   mv_table(fit_Bs3, labs_S) %>% mutate(model = "Separate traits + observer"))
+drs <- as_draws_df(fit_Bs)
+opp <- bind_rows(lapply(names(resp), function(r) {
+  br <- drs[[paste0("b_", r, "_size_r")]]; bi <- drs[[paste0("b_", r, "_size_i")]]
+  data.frame(outcome = resp[[r]], p_opposite = mean(sign(br) != sign(bi)), p_res_neg_int_pos = mean(br < 0 & bi > 0),
+             sum_ratio = exp(median(br + bi)), sum_Q2.5 = exp(quantile(br + bi, .025)[[1]]), sum_Q97.5 = exp(quantile(br + bi, .975)[[1]]))
+}))
+```
+
+```{r}
+#| label: assessment-table
+
+tab_S %>% filter(!term %in% c("display_z")) %>%
+  transmute(Model = model, Predictor = label, Outcome = outcome, Ratio = round(ratio, 2), `95% CI` = sprintf("[%.2f, %.2f]", Q2.5, Q97.5), pd = round(pd, 3)) %>%
+  kable(caption = paste0("Table S9. Model B with resident and intruder traits as separate predictors (", nrow(Bs), " interactions)."))
+opp %>% transmute(Outcome = outcome, `P(opposite signs)` = round(p_opposite, 2), `P(resident < 0 and intruder > 0)` = round(p_res_neg_int_pos, 2),
+                  `Resident + intruder effect (ratio)` = sprintf("%.2f [%.2f, %.2f]", sum_ratio, sum_Q2.5, sum_Q97.5)) %>%
+  kable(caption = "Body size: probability that resident and intruder effects have opposite signs (mutual assessment), and their sum (zero under pure mutual assessment of the size difference).")
+```
+
+Sampling: `r diag_text(fit_Bs)`.
+
 ```{r}
 #| label: modelB-checks
 #| fig-width: 10
@@ -998,6 +1039,7 @@ key_results <- list(
   modelA = tab_A, modelB = tab_B, modelA_repeatability = rep_A, modelA_correlations = cors_A, sensitivity = sens,
   lek_territory = lt, distance_by_class = cx_tab, rate_by_class = rc_tab, singing_presence = sp_tab, chase_initiation = ch_tab,
   n_chase_initiator = nrow(CH), p_resident_raw = mean(CH$res_start), random_slope_shares = rs_shares, per_male_counts = pm_counts,
+  assessment = tab_S, assessment_opposite = opp,
   equivalence = rope, familiarity = fam, n_familiarity = nrow(Bf), n_familiarity_pairs = n_distinct(Bf$dyad), observer_sd = obs_sd,
   n_observers = n_distinct(d$observer), reaction_norm = rn, predictability = dh, social_relations = srm, tenure = ten,
   repeatability_morph = repeatability_table, nB = nrow(B), nB_pairs = n_distinct(B$dyad), nB_birds = n_distinct(c(B$male, B$intr)),
@@ -1012,7 +1054,7 @@ jsonlite::write_json(key_results, file.path(results_dir, "key_results.json"), di
 |---|---|
 | Neighbor vs. floater | No difference in display, duration or chase ending (Model A); differences larger than 1.5-fold unlikely for display and duration |
 | Display and escalation | Display strongly predicted a chase ending (Models A and B) |
-| Body size | Larger residents, and residents larger than their neighbor opponent, displayed less |
+| Body size | Larger residents displayed less; in neighbor contests only the resident's own size mattered, not the intruder's (self-assessment) |
 | Experience | Interactions in which a first-year resident faced an experienced neighbor escalated less often; first-year status alone had no credible effect |
 | Familiarity | Territory distance and earlier encounters between neighbors had no effect |
 | Observer and date | Chase endings became less frequent later in the season; the body-size effect on display weakened to a trend |

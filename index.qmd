@@ -40,7 +40,7 @@ The analysis uses `r kr$n_interactions` agonistic interactions (`r kr$n_live` fr
 
 **Body size and experience**
 
-- **Larger males display less.** In interactions between neighbors the resident displayed less the larger he was relative to the intruder (`r fr(g(B, "d_size", "Display"))`); larger residents also displayed less overall (`r fr(g(A, "size_z", "Display"))`), although this effect weakened to a trend when observer identity was accounted for. [Details](scripts/stats_v03_brms.qmd#sec-modelB)
+- **Residents display according to their own size.** Larger residents displayed less (`r fr(g(A, "size_z", "Display"))`). In interactions between neighbors, entering both males' sizes separately showed that only the resident's own size mattered (resident `r fr(kr$assessment[kr$assessment$model == "Separate size, bill tip and experience" & kr$assessment$term == "size_r" & kr$assessment$outcome == "Display", ])`; intruder `r fr(kr$assessment[kr$assessment$model == "Separate size, bill tip and experience" & kr$assessment$term == "size_i" & kr$assessment$outcome == "Display", ])`), as expected under self-assessment rather than mutual assessment. [Details](scripts/stats_v03_brms.qmd#sec-assessment)
 - **Experience.** Interactions in which a first-year resident faced an experienced neighbor escalated less often (`r fr(g(B, "d_exp", "Chase ending"))`); first-year status alone was not credibly related to any outcome. Familiarity between neighbors (distance between their territories, earlier encounters) had no effect.
 - **Bill tip.** Bill-tip length was not credibly related to any outcome (display: `r fr(g(A, "tip_z", "Display"))`); without one influential male with the shortest bill tip and the most interactions, longer tips were associated with more display (`r fr(no176_tip)`).
 
@@ -58,7 +58,7 @@ The analysis uses `r kr$n_interactions` agonistic interactions (`r kr$n_live` fr
 
 ![Repeatability within floater and within neighbor interactions.](output/figures/web/Fig4_repeatability.png){width=70%}
 
-**In short:** residents treated neighbors and floaters alike; whether an encounter escalated depended on how much the males displayed, and display depended on the resident's body size, absolute and relative to his opponent.
+**In short:** residents treated neighbors and floaters alike; whether an encounter escalated depended on how much the males displayed, and display depended on the resident's own size, not on his opponent's, a pattern expected under self-assessment.
 
 ## Statistical analysis
 
