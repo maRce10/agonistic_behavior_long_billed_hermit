@@ -36,9 +36,9 @@ The analysis uses `r kr$n_interactions` agonistic interactions (`r kr$n_live` fr
 - **No dear enemy effect.** Interactions with neighbors and with floaters did not differ in display (`r fr(g(A, "neighbor", "Display"))`), duration (`r fr(g(A, "neighbor", "Duration"))`) or chase ending (`r fr(g(A, "neighbor", "Chase ending"))`); differences larger than two-fold in display or duration are very unlikely (posterior probability `r sprintf("%.3f", kr$equivalence$p_beyond_2[1])` and `r sprintf("%.3f", kr$equivalence$p_beyond_2[2])`). [Details](scripts/stats_v03_brms.qmd#sec-modelA)
 - **Display predicts escalation.** The odds that an interaction ended in a chase increased `r sprintf("%.1f", g(A, "display_z", "Chase ending")$ratio)`-fold per SD of display (`r fr(g(A, "display_z", "Chase ending"))`).
 
-![Fig. 5. Neighbors and floaters were treated alike: (a) raw data by opponent class; (b) posterior of the neighbor vs. floater ratio with regions of practical equivalence (0.80-1.25 and 0.67-1.50).](output/figures/web/Fig5_neighbor_floater.png)
-
 ![Fig. 1. Model A: effects on display, interaction duration and chase ending (filled symbols: pd > 0.975).](output/figures/web/Fig1_modelA_effects.png)
+
+![Fig. 2. Neighbors and floaters were treated alike: (a) raw data by opponent class; (b) posterior of the neighbor vs. floater ratio with regions of practical equivalence (0.80-1.25 and 0.67-1.50).](output/figures/web/Fig2_neighbor_floater.png)
 
 **Body size and experience**
 
@@ -46,9 +46,9 @@ The analysis uses `r kr$n_interactions` agonistic interactions (`r kr$n_live` fr
 - **Experience.** Interactions in which a first-year resident faced an experienced neighbor escalated less often (`r fr(g(B, "d_exp", "Chase ending"))`); first-year status alone was not credibly related to any outcome. Familiarity between neighbors (distance between their territories, earlier encounters) had no effect.
 - **Bill tip.** Bill-tip length was not credibly related to any outcome (display: `r fr(g(A, "tip_z", "Display"))`); without one influential male with the shortest bill tip and the most interactions, longer tips were associated with more display (`r fr(no176_tip)`).
 
-![Fig. 2. (a) Probability of a chase ending against display; (b) mean display of each resident against body size.](output/figures/web/Fig2_display_chase_size.png)
+![Fig. 3. (a) Probability of a chase ending against display; (b) mean display of each resident against body size.](output/figures/web/Fig3_display_chase_size.png)
 
-![Fig. 3. Self- or mutual assessment in neighbor contests: effects of the resident's and the intruder's traits. Only the resident's body size affected display.](output/figures/web/Fig3_assessment.png)
+![Fig. 4. Self- or mutual assessment in neighbor contests: effects of the resident's and the intruder's traits. Only the resident's body size affected display.](output/figures/web/Fig4_assessment.png)
 
 **Lek position, territory and tenure**
 
@@ -61,7 +61,7 @@ The analysis uses `r kr$n_interactions` agonistic interactions (`r kr$n_live` fr
 - Display was repeatable within interactions with neighbors (`r fq(rn[rn$outcome == "Display" & grepl("neighbor", rn$quantity), ])`) but not within interactions with floaters (`r fq(rn[rn$outcome == "Display" & grepl("floater", rn$quantity), ])`); among neighbor interactions the resident accounted for `r sprintf("%.0f%%", 100 * srm$median[srm$outcome == "Display" & srm$quantity == "Resident"])` of the variance in display and the intruder and pair for very little. Whether males differ in how they respond to the two opponent classes could not be resolved. [Details](scripts/stats_v03_brms.qmd#sec-reaction-norms)
 
 ::: {layout-ncol=2}
-![Fig. 4. Repeatability within floater and within neighbor interactions.](output/figures/web/Fig4_repeatability.png)
+![Fig. 5. Repeatability within floater and within neighbor interactions.](output/figures/web/Fig5_repeatability.png)
 
 ![Fig. 6. Neighbor contests: share of variance attributable to the resident, the intruder, the pair, the male-day and the residual.](output/figures/web/Fig6_variance_partition.png)
 :::
@@ -73,17 +73,17 @@ The analysis uses `r kr$n_interactions` agonistic interactions (`r kr$n_live` fr
 ::: {layout-ncol=2}
 ![Fig. S1. Correlations among the morphological traits of the residents.](output/figures/web/FigS1_morphology_correlations.png)
 
-![Fig. S2. Mean display of each resident against bill-tip length (SUR 176 labelled).](output/figures/web/FigS2_tip_display.png)
+![Fig. S2. Each resident's behavior toward floaters and toward neighbors.](output/figures/web/FigS2_within_male.png)
 
-![Fig. S3. Display, duration and chase ending against distance to the lek center, by opponent class.](output/figures/web/FigS3_distance_by_class.png)
+![Fig. S3. Neighbor and floater intrusion rates per resident (live sessions).](output/figures/web/FigS3_intrusion_rates.png)
 
-![Fig. S4. Each resident's behavior toward floaters and toward neighbors.](output/figures/web/FigS4_within_male.png)
+![Fig. S4. Probability of a chase ending by resident and intruder experience.](output/figures/web/FigS4_experience_chase.png)
 
-![Fig. S5. Years territorial after 2013 against the 2013 interaction rate.](output/figures/web/FigS5_tenure.png)
+![Fig. S5. Mean display of each resident against bill-tip length (SUR 176 labelled).](output/figures/web/FigS5_tip_display.png)
 
-![Fig. S6. Neighbor and floater intrusion rates per resident (live sessions).](output/figures/web/FigS6_intrusion_rates.png)
+![Fig. S6. Display, duration and chase ending against distance to the lek center, by opponent class.](output/figures/web/FigS6_distance_by_class.png)
 
-![Fig. S7. Probability of a chase ending by resident and intruder experience.](output/figures/web/FigS7_experience_chase.png)
+![Fig. S7. Years territorial after 2013 against the 2013 interaction rate.](output/figures/web/FigS7_tenure.png)
 :::
 
 ## Statistical analysis
