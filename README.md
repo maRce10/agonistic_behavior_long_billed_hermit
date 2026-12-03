@@ -79,4 +79,4 @@ Fitted models are cached in `output/models/` (not tracked), so a first run refit
 
 ## Citation
 
-Gonzalez, P., Araya-Salas, M., *et al.* (in preparation). *Behavioral Ecology*. Please cite the paper once published; until then, cite this repository.
+Araya-Salas, M., Gonzalez, P., *et al.* (in preparation). *Behavioral Ecology*. Please cite the paper once published; until then, cite this repository.

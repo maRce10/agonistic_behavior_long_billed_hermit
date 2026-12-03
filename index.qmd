@@ -11,7 +11,7 @@ This site holds the statistical analysis and data behind the manuscript on agoni
 ::: {.alert .alert-warning}
 **Please cite the paper as:**
 
-Gonzalez, P., Araya-Salas, M., *et al.* (in preparation). Display, body size and experience shape escalation in the agonistic encounters of a lekking hummingbird (working title). *Behavioral Ecology*. DOI: TBD
+Araya-Salas, M., Gonzalez, P., *et al.* (in preparation). Display, body size and experience shape escalation in the agonistic encounters of a lekking hummingbird (working title). *Behavioral Ecology*. DOI: TBD
 :::
 
 The study asks whether territorial males treat neighboring territory holders and non-territorial floaters differently (dear enemy effect), whether display, body size, bill-tip (weapon) length and territorial experience predict how an encounter escalates, whether lek position matters, and whether males differ consistently in their agonistic behavior.
