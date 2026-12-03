@@ -1,9 +1,50 @@
-# dear_enemy_long_billed_hermit
+# Dear enemy effect and self-assessment in a lekking hummingbird
 
-Agonistic encounters of territorial Long-billed Hermits (*Phaethornis longirostris*) at three leks (CCL, LOC, SUR), La Selva Biological Station, Costa Rica, 2013: raw data, data rebuild, code and statistical analysis.
+Data, code and statistical analysis for a study of agonistic encounters between territorial male Long-billed Hermits (*Phaethornis longirostris*) at three leks (CCL, LOC and SUR) at La Selva Biological Station, Costa Rica, in 2013.
 
+- **Website** (results summary and full analysis): <https://marce10.github.io/dear_enemy_long_billed_hermit/>
 - **Repository**: <https://github.com/maRce10/dear_enemy_long_billed_hermit>
-- **Website**: <https://marce10.github.io/dear_enemy_long_billed_hermit/>
+
+## Background
+
+Male Long-billed Hermits defend small territories on leks, where they sing to attract females. Residents are challenged both by neighboring territory holders and by non-territorial floaters trying to take over a territory. Under the *dear enemy* hypothesis, residents should respond less aggressively to familiar neighbors, who are a smaller threat, than to floaters. Alternatively, how a contest escalates may depend less on who the opponent is than on differences in fighting ability, such as body size, weapon length (the hooked bill tip) and experience. In that case the key question is whether contestants judge only their own ability (self-assessment) or compare it with their opponent's (mutual assessment).
+
+## Questions
+
+1. Do residents treat neighbors and floaters differently (dear enemy effect)?
+2. Does display predict whether an encounter escalates to a chase?
+3. Do body size, bill-tip length and territorial experience shape agonistic behavior, and do they act through the resident's own traits (self-assessment) or through the difference between the two males (mutual assessment)?
+4. Do familiarity between neighbors, position in the lek, territory area or later territorial tenure relate to agonistic behavior?
+5. Do males differ consistently in their agonistic behavior?
+
+## Data
+
+- 277 coded agonistic interactions: 85 from live focal observations (72 sessions, about 70 h) and 192 from video recordings of single perches.
+- 25 color-banded territorial males on 102 male-days.
+- Opponents: territorial neighbors (167 interactions), floaters (54) and unidentified birds (56). Unidentified intruders are not a biological category, so they are never compared with the other two classes.
+- Each interaction was coded for the number of display elements, its duration and whether it ended in a chase.
+- Male traits: body size (first principal component of the morphology), bill-tip length, first-year vs. experienced territory holder, distance to the lek center and territory area.
+
+Rates of intrusion use live sessions only, because observers watched the whole territory while each video covered a single perch.
+
+## Analysis
+
+All models are Bayesian regressions fitted with [`brms`](https://paul-buerkner.github.io/brms/) and Stan (`cmdstanr`). Display (negative binomial), duration (Gamma) and chase ending (Bernoulli, with display as a predictor) are modeled jointly.
+
+- **Model A** (all interactions): opponent class, resident body size, bill tip and experience, with random effects for the resident, the intruder and the male-day.
+- **Model B** (interactions between two identified territorial males): resident-minus-intruder differences in size, bill tip and experience, with a multiple-membership random effect for the two males and a random effect for the pair. A variant with the two males' traits entered separately tests self- vs. mutual assessment.
+- Further analyses cover equivalence tests (regions of practical equivalence), sensitivity analyses, familiarity, lek position, chase initiation, intrusion rates, repeatability and variance partitioning, and tenure.
+
+## Main results
+
+- **No dear enemy effect.** Interactions with neighbors and floaters did not differ in display, duration or chase ending; differences larger than two-fold in display or duration are very unlikely.
+- **Display predicts escalation.** Each standard deviation of display increased the odds of a chase ending about four-fold.
+- **Self-assessment.** Larger residents displayed less, and in contests between neighbors only the resident's own size mattered; the intruder's size had no effect.
+- **Experience.** Interactions in which a first-year resident faced an experienced neighbor escalated less often.
+- **No effects** of familiarity between neighbors, lek position, territory area or later tenure.
+- **Individual consistency.** Display was repeatable within interactions with neighbors, and the resident accounted for about a third of its variance.
+
+Estimates, credible intervals, tables and figures are on the [website](https://marce10.github.io/dear_enemy_long_billed_hermit/).
 
 ## Structure
 
@@ -25,3 +66,17 @@ Agonistic encounters of territorial Long-billed Hermits (*Phaethornis longirostr
     │   └── models/                     # cached brms fits (not tracked)
     ├── manuscript/                     # manuscript versions (.docx)
     └── archive/                        # previous analyses no longer used (v02 analysis on the old processed data)
+
+## Reproducing the analysis
+
+Requires R with `brms`, `cmdstanr` (and CmdStan), `posterior`, `bayesplot`, `tidyverse`, `readxl`, `patchwork`, `viridis`, `corrplot`, `knitr`, `jsonlite` and `brmsish` (GitHub: maRce10/brmsish), plus [Quarto](https://quarto.org). From the project root:
+
+    Rscript scripts/build_data.R                  # data/raw -> data/processed
+    quarto render scripts/stats_v03_brms.qmd     # fits all models, writes figures and tables
+    quarto render index.qmd                      # results summary page
+
+Fitted models are cached in `output/models/` (not tracked), so a first run refits every model, which takes several hours.
+
+## Citation
+
+Gonzalez, P., Araya-Salas, M., *et al.* (in preparation). *Behavioral Ecology*. Please cite the paper once published; until then, cite this repository.
