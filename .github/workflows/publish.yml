@@ -31,7 +31,7 @@ jobs:
       # That is fine: _freeze/ (execute: freeze: true in _quarto.yml)
       # holds the cached chunk outputs from the local render, so this step only
       # needs knitr/rmarkdown to replay them. After changing any executed code,
-      # render locally (`quarto render scripts/stats_v02_brms.qmd` from the
+      # render locally (`quarto render scripts/stats_v03_brms.qmd` from the
       # project root) and commit the refreshed _freeze/ or the site will show
       # stale results.
       - name: Install R packages needed to assemble the (frozen) site

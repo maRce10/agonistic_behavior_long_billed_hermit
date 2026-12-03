@@ -28,7 +28,9 @@ Agonistic encounters of territorial Long-billed Hermits (*Phaethornis longirostr
 
 ## Updating the site
 
-The models are too heavy to refit on GitHub, so the site is built from cached results:
+GitHub Actions only assembles the site; it does not run any R analysis. The brms models are fitted locally and their results reach the site through files committed to the repository:
 
-1. From the project root, run `Rscript scripts/build_data.R` if the raw data changed, then `quarto render scripts/stats_v03_brms.qmd` (rendering the file explicitly re-executes it; a plain `quarto render` reuses the frozen results), then `quarto render index.qmd`.
-2. Commit the updated `_freeze/` and push to `main`.
+1. From the project root, rebuild the data if the raw files changed: `Rscript scripts/build_data.R`.
+2. Re-run the analysis: `quarto render scripts/stats_v03_brms.qmd`. Naming the file forces the code to run again; a plain `quarto render` only replays the cached results in `_freeze/`. Fitted models are cached in `output/models/` (not tracked), so on a fresh clone every model is refitted, which takes several hours.
+3. Update the landing page: `quarto render index.qmd`.
+4. Commit `_freeze/` and `output/figures/` and `output/tables/`, and push to `main`. The workflow then renders the site from these files and deploys it.
