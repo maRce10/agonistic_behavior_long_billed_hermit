@@ -1,5 +1,5 @@
 ---
-title: "Display, body size and experience shape escalation in the agonistic encounters of a lekking hummingbird"
+title: "Neighbors are not dear enemies on a hummingbird lek"
 subtitle: "Statistical analysis"
 author: "Marcelo Araya-Salas"
 date: last-modified
