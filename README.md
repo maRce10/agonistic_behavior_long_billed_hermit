@@ -1,4 +1,4 @@
-# Neighbors are not dear enemies on a hummingbird lek
+# Self-assessment rather than a dear enemy effect shapes agonistic encounters on a hummingbird lek
 
 Data, code and statistical analysis for a study of agonistic encounters between territorial male Long-billed Hermits (*Phaethornis longirostris*) at three leks (CCL, LOC and SUR) at La Selva Biological Station, Costa Rica, in 2013.
 
@@ -79,4 +79,4 @@ Fitted models are cached in `output/models/` (not tracked), so a first run refit
 
 ## Citation
 
-Araya-Salas, M., Gonzalez, P., *et al.* (in preparation). Neighbors are not dear enemies on a hummingbird lek. *Behavioral Ecology*. Please cite the paper once published; until then, cite this repository.
+Araya-Salas, M., Gonzalez, P., *et al.* (in preparation). Self-assessment rather than a dear enemy effect shapes agonistic encounters on a hummingbird lek. *Behavioral Ecology*. Please cite the paper once published; until then, cite this repository.

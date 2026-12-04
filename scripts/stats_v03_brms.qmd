@@ -1,5 +1,5 @@
 ---
-title: "Neighbors are not dear enemies on a hummingbird lek"
+title: "Self-assessment rather than a dear enemy effect shapes agonistic encounters on a hummingbird lek"
 subtitle: "Statistical analysis"
 author: "Marcelo Araya-Salas"
 date: last-modified
