@@ -1,4 +1,4 @@
-# Self-assessment rather than a dear enemy effect shapes agonistic encounters on a hummingbird lek
+# Resident body size rather than a dear enemy effect shapes agonistic encounters on a hummingbird lek
 
 Data, code and statistical analysis for a study of agonistic encounters between territorial male Long-billed Hermits (*Phaethornis longirostris*) at three leks (CCL, LOC and SUR) at La Selva Biological Station, Costa Rica, in 2013.
 
@@ -7,13 +7,13 @@ Data, code and statistical analysis for a study of agonistic encounters between 
 
 ## Background
 
-Male Long-billed Hermits defend small territories on leks, where they sing to attract females. Residents are challenged both by neighboring territory holders and by non-territorial floaters trying to take over a territory. Under the *dear enemy* hypothesis, residents should respond less aggressively to familiar neighbors, who are a smaller threat, than to floaters. Alternatively, how a contest escalates may depend less on who the opponent is than on differences in fighting ability, such as body size, weapon length (the hooked bill tip) and experience. In that case the key question is whether contestants judge only their own ability (self-assessment) or compare it with their opponent's (mutual assessment).
+Male Long-billed Hermits defend small territories on leks, where they sing to attract females. Residents are challenged both by neighboring territory holders and by non-territorial floaters trying to take over a territory. Under the *dear enemy* hypothesis, residents should respond less aggressively to familiar neighbors, who are a smaller threat, than to floaters. Alternatively, how a contest escalates may depend less on who the opponent is than on differences in fighting ability, such as body size, weapon length (the hooked bill tip) and experience. In that case a further question is how contestants assess ability: only their own (self-assessment), their own relative to the opponent's (mutual assessment), or only the opponent's (opponent-only assessment).
 
 ## Questions
 
 1. Do residents treat neighbors and floaters differently (dear enemy effect)?
 2. Does display predict whether an encounter escalates to a chase?
-3. Do body size, bill-tip length and territorial experience shape agonistic behavior, and do they act through the resident's own traits (self-assessment) or through the difference between the two males (mutual assessment)?
+3. Do body size, bill-tip length and territorial experience shape agonistic behavior, and do they act through the resident's traits, the intruder's traits or the difference between the two males?
 4. Do familiarity between neighbors, position in the lek, territory area or later territorial tenure relate to agonistic behavior?
 5. Do males differ consistently in their agonistic behavior?
 
@@ -39,7 +39,7 @@ All models are Bayesian regressions fitted with [`brms`](https://paul-buerkner.g
 
 - **No dear enemy effect.** Interactions with neighbors and floaters did not differ in display, duration or chase ending; differences larger than two-fold in display or duration are very unlikely.
 - **Display predicts escalation.** Each standard deviation of display increased the odds of a chase ending about four-fold.
-- **Self-assessment.** Larger residents displayed less, and in contests between neighbors only the resident's own size mattered; the intruder's size had no effect.
+- **Resident size.** Interactions with larger residents contained fewer display elements, and in contests between neighbors only the resident's size mattered. Display was scored for both males, so this fits either self-assessment by the resident or assessment of the resident by the intruder; an analysis of winner and loser sizes could not separate the two.
 - **Experience.** Interactions in which a first-year resident faced an experienced neighbor escalated less often.
 - **No effects** of familiarity between neighbors, lek position, territory area or later tenure.
 - **Individual consistency.** Display was repeatable within interactions with neighbors, and the resident accounted for about a third of its variance.
@@ -79,4 +79,4 @@ Fitted models are cached in `output/models/` (not tracked), so a first run refit
 
 ## Citation
 
-Araya-Salas, M., Gonzalez, P., *et al.* (in preparation). Self-assessment rather than a dear enemy effect shapes agonistic encounters on a hummingbird lek. *Behavioral Ecology*. Please cite the paper once published; until then, cite this repository.
+Araya-Salas, M., Gonzalez, P., *et al.* (in preparation). Resident body size rather than a dear enemy effect shapes agonistic encounters on a hummingbird lek. *Behavioral Ecology*. Please cite the paper once published; until then, cite this repository.

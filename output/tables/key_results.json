@@ -2301,6 +2301,83 @@
       "sum_Q97.5": 2.517503
     }
   ],
+  "winner_loser": [
+    {
+      "term": "size_w",
+      "ratio": 0.811544,
+      "Q2.5": 0.507804,
+      "Q97.5": 1.328458,
+      "pd": 0.8055,
+      "label": "Winner body size",
+      "outcome": "Display"
+    },
+    {
+      "term": "size_l",
+      "ratio": 0.878802,
+      "Q2.5": 0.630355,
+      "Q97.5": 1.247836,
+      "pd": 0.780417,
+      "label": "Loser body size",
+      "outcome": "Display"
+    },
+    {
+      "term": "res_won",
+      "ratio": 1.168546,
+      "Q2.5": 0.730284,
+      "Q97.5": 1.883214,
+      "pd": 0.736083,
+      "label": "Resident won",
+      "outcome": "Display"
+    },
+    {
+      "term": "size_w",
+      "ratio": 1.377595,
+      "Q2.5": 0.89994,
+      "Q97.5": 2.119445,
+      "pd": 0.9325,
+      "label": "Winner body size",
+      "outcome": "Duration"
+    },
+    {
+      "term": "size_l",
+      "ratio": 1.363709,
+      "Q2.5": 0.971862,
+      "Q97.5": 1.95817,
+      "pd": 0.96375,
+      "label": "Loser body size",
+      "outcome": "Duration"
+    },
+    {
+      "term": "res_won",
+      "ratio": 1.231986,
+      "Q2.5": 0.733988,
+      "Q97.5": 1.990416,
+      "pd": 0.796333,
+      "label": "Resident won",
+      "outcome": "Duration"
+    },
+    {
+      "term": "size_r",
+      "ratio": 1.187521,
+      "Q2.5": 0.449252,
+      "Q97.5": 3.059264,
+      "pd": 0.638333,
+      "label": "Resident body size",
+      "outcome": "Resident won"
+    },
+    {
+      "term": "size_i",
+      "ratio": 0.851906,
+      "Q2.5": 0.432475,
+      "Q97.5": 1.652344,
+      "pd": 0.6875,
+      "label": "Intruder body size",
+      "outcome": "Resident won"
+    }
+  ],
+  "n_wl": 90,
+  "n_wl_pairs": 25,
+  "n_wl_res_won": 72,
   "equivalence": [
     {
       "outcome": "Display",

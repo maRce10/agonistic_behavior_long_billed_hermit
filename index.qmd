@@ -1,5 +1,5 @@
 ---
-title: "Self-assessment rather than a dear enemy effect shapes agonistic encounters on a hummingbird lek"
+title: "Resident body size rather than a dear enemy effect shapes agonistic encounters on a hummingbird lek"
 subtitle: "Data and code repository"
 toc: false
 ---
@@ -11,7 +11,7 @@ This site holds the statistical analysis and data behind the manuscript on agoni
 ::: {.alert .alert-warning}
 **Please cite the paper as:**
 
-Araya-Salas, M., Gonzalez, P., *et al.* (in preparation). Self-assessment rather than a dear enemy effect shapes agonistic encounters on a hummingbird lek (working title). *Behavioral Ecology*. DOI: TBD
+Araya-Salas, M., Gonzalez, P., *et al.* (in preparation). Resident body size rather than a dear enemy effect shapes agonistic encounters on a hummingbird lek (working title). *Behavioral Ecology*. DOI: TBD
 :::
 
 The study asks whether territorial males treat neighboring territory holders and non-territorial floaters differently (dear enemy effect), whether display, body size, bill-tip (weapon) length and territorial experience predict how an encounter escalates, whether lek position matters, and whether males differ consistently in their agonistic behavior.
@@ -42,7 +42,8 @@ The analysis uses `r kr$n_interactions` agonistic interactions (`r kr$n_live` fr
 
 **Body size and experience**
 
-- **Residents display according to their own size.** Larger residents displayed less (`r fr(g(A, "size_z", "Display"))`). In interactions between neighbors, entering both males' sizes separately showed that only the resident's own size mattered (resident `r fr(kr$assessment[kr$assessment$model == "Separate size, bill tip and experience" & kr$assessment$term == "size_r" & kr$assessment$outcome == "Display", ])`; intruder `r fr(kr$assessment[kr$assessment$model == "Separate size, bill tip and experience" & kr$assessment$term == "size_i" & kr$assessment$outcome == "Display", ])`), as expected under self-assessment rather than mutual assessment. [Details](scripts/stats_v03_brms.qmd#sec-assessment)
+- **Display tracks the resident's size.** Interactions with larger residents contained fewer display elements (`r fr(g(A, "size_z", "Display"))`). In interactions between neighbors, entering both males' sizes separately showed that only the resident's own size mattered (resident `r fr(kr$assessment[kr$assessment$model == "Separate size, bill tip and experience" & kr$assessment$term == "size_r" & kr$assessment$outcome == "Display", ])`; intruder `r fr(kr$assessment[kr$assessment$model == "Separate size, bill tip and experience" & kr$assessment$term == "size_i" & kr$assessment$outcome == "Display", ])`). Display was scored for both males, so this fits either self-assessment by the resident or assessment of the resident by the intruder. [Details](scripts/stats_v03_brms.qmd#sec-assessment)
+- **Winners and losers.** In `r kr$n_wl` neighbor contests that ended in a directed chase (resident won `r kr$n_wl_res_won`), body size did not predict who won, and neither the winner's nor the loser's size was credibly related to display (winner `r fr(kr$winner_loser[kr$winner_loser$term == "size_w" & kr$winner_loser$outcome == "Display", ])`; loser `r fr(kr$winner_loser[kr$winner_loser$term == "size_l" & kr$winner_loser$outcome == "Display", ])`), so the assessment rule could not be identified. [Details](scripts/stats_v03_brms.qmd#sec-winner-loser)
 - **Experience.** Interactions in which a first-year resident faced an experienced neighbor escalated less often (`r fr(g(B, "d_exp", "Chase ending"))`); first-year status alone was not credibly related to any outcome. Familiarity between neighbors (distance between their territories, earlier encounters) had no effect.
 - **Bill tip.** Bill-tip length was not credibly related to any outcome (display: `r fr(g(A, "tip_z", "Display"))`); without one influential male with the shortest bill tip and the most interactions, longer tips were associated with more display (`r fr(no176_tip)`).
 
@@ -66,7 +67,7 @@ The analysis uses `r kr$n_interactions` agonistic interactions (`r kr$n_live` fr
 ![Fig. 6. Neighbor contests: share of variance attributable to the resident, the intruder, the pair, the male-day and the residual.](output/figures/web/Fig6_variance_partition.png)
 :::
 
-**In short:** residents treated neighbors and floaters alike; whether an encounter escalated depended on how much the males displayed, and display depended on the resident's own size, not on his opponent's, a pattern expected under self-assessment.
+**In short:** residents treated neighbors and floaters alike; whether an encounter escalated depended on how much the males displayed, and display depended on the resident's own size, not on his opponent's.
 
 ## Supplementary figures
 

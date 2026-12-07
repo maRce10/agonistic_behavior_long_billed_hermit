@@ -1,5 +1,5 @@
 ---
-title: "Self-assessment rather than a dear enemy effect shapes agonistic encounters on a hummingbird lek"
+title: "Resident body size rather than a dear enemy effect shapes agonistic encounters on a hummingbird lek"
 subtitle: "Statistical analysis"
 author: "Marcelo Araya-Salas"
 date: last-modified
@@ -647,7 +647,7 @@ Sampling: `r diag_text(fit_Bs)` (sizes and bill tips separate); `r diag_text(fit
 
 ```{r}
 #| label: fig3
-#| fig-cap: "Fig. 4. Self- or mutual assessment in interactions between territorial neighbors: effects of the resident's and the intruder's body size, bill-tip length and first-year status on display, interaction duration and chase ending (posterior medians with 50% and 95% credible intervals; ratio scale). Filled symbols: pd > 0.975. Mutual assessment predicts opposite effects of the two males' traits; self-assessment predicts effects of the resident's traits only."
+#| fig-cap: "Fig. 4. Resident and intruder traits in interactions between territorial neighbors: effects of the resident's and the intruder's body size, bill-tip length and first-year status on display, interaction duration and chase ending (posterior medians with 50% and 95% credible intervals; ratio scale). Filled symbols: pd > 0.975. Mutual assessment predicts opposite effects of the two males' traits; effects of the resident's traits only fit either self-assessment or assessment of the resident by the intruder."
 #| fig-width: 9
 #| fig-height: 3.6
 
@@ -686,6 +686,52 @@ figS7 <- ggplot(nd7, aes(Intruder, p, colour = Resident, group = Resident)) + ge
   coord_cartesian(ylim = c(0, 1)) + labs(x = "Intruder", y = "Probability of a chase ending", colour = NULL) + theme_bw(base_size = 12) + theme(legend.position = "top")
 figS7; save_fig(figS7, "FigS4_experience_chase", 5.5, 4)
 ```
+
+## Winner and loser sizes {#sec-winner-loser}
+
+The display count includes elements by both males, so an effect of the resident's size alone fits more than one assessment rule: the resident assessing only himself (self-assessment), or the intruder assessing the resident (opponent-only assessment; Elwood & Arnott 2012). The standard test uses the sizes of the contest winner and loser (Taylor & Elwood 2003; Arnott & Elwood 2009). Interactions between identified neighbors that ended in a chase whose direction was recorded are used, and the male that chased the other away is taken as the winner. Predictions for display and duration:
+
+| Assessment rule | Loser's size | Winner's size |
+|---|---|---|
+| Pure self-assessment (energetic war of attrition) | positive | none |
+| Cumulative assessment | positive | weak negative |
+| Mutual assessment | positive | negative |
+| Loser assesses the winner only (opponent-only) | none | negative |
+
+- **Models:** `display ~ winner size + loser size + resident won + source + Lek + (1 | mm(resident, intruder)) + (1 | pair) + (1 | male:day)` (negative binomial) and the same for duration (Gamma, log link). Whether the resident won is included because residents won most contests.
+- **Outcome:** `resident won ~ resident size + intruder size + source + Lek + (1 | mm(resident, intruder))` (Bernoulli) tests whether body size predicts who wins, i.e. whether it reflects fighting ability.
+
+```{r}
+#| label: winner-loser
+#| results: hide
+
+W <- Bs %>% filter(chase_focal | chase_intruder) %>%
+  mutate(res_won = as.integer(chase_focal), size_w = ifelse(res_won == 1, size_r, size_i), size_l = ifelse(res_won == 1, size_i, size_r))
+wl_prior <- prior(gamma(2, 1), class = "shape")
+fit_wl_disp <- fit_uni(display_n ~ size_w + size_l + res_won + source + Lek + (1 | mm(male, intr)) + (1 | dyad) + (1 | day), W,
+                       negbinomial(), "v3_winloser_display", wl_prior)
+fit_wl_dur <- fit_uni(dur ~ size_w + size_l + res_won + source + Lek + (1 | mm(male, intr)) + (1 | dyad) + (1 | day), filter(W, dur_ok),
+                      Gamma("log"), "v3_winloser_duration", wl_prior)
+fit_wl_win <- fit_uni(res_won ~ size_r + size_i + source + Lek + (1 | mm(male, intr)), W, bernoulli(), "v3_winloser_outcome",
+                      prior(normal(0, 1.5), class = "Intercept"))
+wl_terms <- c(size_w = "Winner body size", size_l = "Loser body size", res_won = "Resident won", size_r = "Resident body size", size_i = "Intruder body size")
+wl_row <- function(fit, outcome, terms) { dr <- as_draws_df(fit)
+  bind_rows(lapply(terms, function(t) rsum(dr[[paste0("b_", t)]], t))) %>% mutate(label = wl_terms[term], outcome = outcome) }
+wl <- bind_rows(wl_row(fit_wl_disp, "Display", c("size_w", "size_l", "res_won")),
+                wl_row(fit_wl_dur, "Duration", c("size_w", "size_l", "res_won")),
+                wl_row(fit_wl_win, "Resident won", c("size_r", "size_i")))
+```
+
+```{r}
+#| label: winner-loser-table
+
+wl %>% transmute(Outcome = outcome, Predictor = label, Ratio = round(ratio, 2), `95% CI` = sprintf("[%.2f, %.2f]", Q2.5, Q97.5), pd = round(pd, 3)) %>%
+  kable(caption = paste0("Table S10. Winner and loser body size in interactions between identified neighbors that ended in a directed chase (",
+                         nrow(W), " interactions, ", n_distinct(W$dyad), " pairs; resident won ", sum(W$res_won), ", intruder won ", sum(1 - W$res_won),
+                         "). Ratios per SD; odds ratios for the outcome model."))
+```
+
+Sampling: `r diag_text(fit_wl_disp)` (display); `r diag_text(fit_wl_dur)` (duration); `r diag_text(fit_wl_win)` (outcome).
 
 ```{r}
 #| label: modelB-checks
@@ -1138,7 +1184,7 @@ key_results <- list(
   modelA = tab_A, modelB = tab_B, modelA_repeatability = rep_A, modelA_correlations = cors_A, sensitivity = sens,
   lek_territory = lt, distance_by_class = cx_tab, rate_by_class = rc_tab, singing_presence = sp_tab, chase_initiation = ch_tab,
   n_chase_initiator = nrow(CH), p_resident_raw = mean(CH$res_start), random_slope_shares = rs_shares, per_male_counts = pm_counts,
-  assessment = tab_S, assessment_opposite = opp,
+  assessment = tab_S, assessment_opposite = opp, winner_loser = wl, n_wl = nrow(W), n_wl_pairs = n_distinct(W$dyad), n_wl_res_won = sum(W$res_won),
   equivalence = rope, familiarity = fam, n_familiarity = nrow(Bf), n_familiarity_pairs = n_distinct(Bf$dyad), observer_sd = obs_sd,
   n_observers = n_distinct(d$observer), reaction_norm = rn, predictability = dh, social_relations = srm, tenure = ten,
   repeatability_morph = repeatability_table, nB = nrow(B), nB_pairs = n_distinct(B$dyad), nB_birds = n_distinct(c(B$male, B$intr)),
@@ -1153,7 +1199,8 @@ jsonlite::write_json(key_results, file.path(results_dir, "key_results.json"), di
 |---|---|
 | Neighbor vs. floater | No difference in display, duration or chase ending (Model A); differences larger than 1.5-fold unlikely for display and duration |
 | Display and escalation | Display strongly predicted a chase ending (Models A and B) |
-| Body size | Larger residents displayed less; in neighbor contests only the resident's own size mattered, not the intruder's (self-assessment) |
+| Body size | Larger residents displayed less; in neighbor contests only the resident's own size mattered, not the intruder's; display was scored for both males, so self-assessment and assessment of the resident by the intruder cannot be separated |
+| Winners and losers | Body size did not predict who won; winner and loser sizes did not identify the assessment rule |
 | Experience | Interactions in which a first-year resident faced an experienced neighbor escalated less often; first-year status alone had no credible effect |
 | Familiarity | Territory distance and earlier encounters between neighbors had no effect |
 | Observer and date | Chase endings became less frequent later in the season; the body-size effect on display weakened to a trend |
