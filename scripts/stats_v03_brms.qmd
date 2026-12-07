@@ -733,6 +733,55 @@ wl %>% transmute(Outcome = outcome, Predictor = label, Ratio = round(ratio, 2), 
 
 Sampling: `r diag_text(fit_wl_disp)` (display); `r diag_text(fit_wl_dur)` (duration); `r diag_text(fit_wl_win)` (outcome).
 
+## Resident vs. opponent traits {#sec-res-vs-opp}
+
+Which male's traits help predict the course and the outcome of a contest? For interactions between identified neighbors, the resident's and the intruder's body size, bill-tip length and first-year status are used (i) in a model of who won (Bernoulli; contests that ended in a directed chase), and (ii) in a comparison of four versions of each outcome model: no traits, the resident's traits only, the intruder's traits only, and both males' traits. Models are compared by approximate leave-one-out cross-validation (expected log predictive density, ELPD; Vehtari et al. 2017) and by stacking weights. Floaters cannot be included because their traits were not measured; for them the only opponent information is the class, tested in Model A.
+
+```{r}
+#| label: res-vs-opp
+#| results: hide
+
+re_B <- "(1 | mm(male, intr)) + (1 | dyad) + (1 | day)"
+tr_r <- "size_r + tip_r + first_year"; tr_i <- "size_i + tip_i + first_year_i"
+sets <- c(None = "1", Resident = tr_r, Intruder = tr_i, Both = paste(tr_r, "+", tr_i))
+outs <- list(display = list(y = "display_n", data = Bs, fam = negbinomial(), base = "source + Lek", re = re_B, pr = prior(gamma(2, 1), class = "shape")),
+             duration = list(y = "dur", data = filter(Bs, dur_ok), fam = Gamma("log"), base = "source + Lek", re = re_B, pr = prior(gamma(2, 1), class = "shape")),
+             chase = list(y = "chase", data = Bs, fam = bernoulli(), base = "display_z + source + Lek", re = re_B, pr = prior(normal(0, 1.5), class = "Intercept")),
+             winner = list(y = "res_won", data = W, fam = bernoulli(), base = "source + Lek", re = "(1 | mm(male, intr))", pr = prior(normal(0, 1.5), class = "Intercept")))
+lab_out <- c(display = "Display", duration = "Duration", chase = "Chase ending", winner = "Resident won")
+cmp_fits <- list()
+for (o in names(outs)) for (k in names(sets)) {
+  oo <- outs[[o]]; f <- as.formula(paste(oo$y, "~", sets[[k]], "+", oo$base, "+", oo$re))
+  m <- brm(f, data = oo$data, family = oo$fam, prior = c(prior(normal(0, 1), class = "b"), prior(exponential(1), class = "sd"), oo$pr),
+           chains = 4, iter = 4000, warmup = 1000, seed = 2013, control = ctl, file = file.path(model_dir, paste0("v3_cmp_", o, "_", k)),
+           silent = 2, refresh = 0, init = 0)
+  cmp_fits[[o]][[k]] <- add_criterion(m, "loo", file = file.path(model_dir, paste0("v3_cmp_", o, "_", k)))
+}
+cmp <- bind_rows(lapply(names(outs), function(o) {
+  ll <- lapply(cmp_fits[[o]], function(m) loo(m)); names(ll) <- names(sets)
+  w <- loo::loo_model_weights(ll, method = "stacking")
+  base <- ll$None$estimates["elpd_loo", "Estimate"]
+  bind_rows(lapply(names(sets), function(k) {
+    data.frame(outcome = lab_out[[o]], traits = k, elpd = ll[[k]]$estimates["elpd_loo", "Estimate"],
+               d_elpd = ll[[k]]$estimates["elpd_loo", "Estimate"] - base,
+               se_d = if (k == "None") 0 else loo::loo_compare(ll[c("None", k)])[2, "se_diff"],
+               weight = unname(w[k]), high_k = sum(ll[[k]]$diagnostics$pareto_k > 0.7))
+  }))
+}))
+win_full <- bind_rows(lapply(c("size_r", "size_i", "tip_r", "tip_i", "first_year", "first_year_i"), function(t)
+  rsum(as_draws_df(cmp_fits$winner$Both)[[paste0("b_", t)]], t))) %>% mutate(label = labs_S[term])
+```
+
+```{r}
+#| label: res-vs-opp-tables
+
+win_full %>% transmute(Predictor = label, `Odds ratio` = round(ratio, 2), `95% CI` = sprintf("[%.2f, %.2f]", Q2.5, Q97.5), pd = round(pd, 3)) %>%
+  kable(caption = paste0("Table S11. Probability that the resident won, as a function of both males' traits (", nrow(W), " contests between neighbors that ended in a directed chase)."))
+cmp %>% transmute(Outcome = outcome, Traits = traits, `ELPD difference vs. no traits` = sprintf("%.1f (SE %.1f)", d_elpd, se_d),
+                  `Stacking weight` = round(weight, 2), `Pareto k > 0.7` = high_k) %>%
+  kable(caption = "Table S12. Predictive comparison of models with no traits, the resident's traits, the intruder's traits or both males' traits (size, bill tip, first-year status), by approximate leave-one-out cross-validation. Positive ELPD differences mean better prediction than the model without traits; differences smaller than about twice their SE are not distinguishable.")
+```
+
 ```{r}
 #| label: modelB-checks
 #| fig-width: 10
@@ -1184,7 +1233,7 @@ key_results <- list(
   modelA = tab_A, modelB = tab_B, modelA_repeatability = rep_A, modelA_correlations = cors_A, sensitivity = sens,
   lek_territory = lt, distance_by_class = cx_tab, rate_by_class = rc_tab, singing_presence = sp_tab, chase_initiation = ch_tab,
   n_chase_initiator = nrow(CH), p_resident_raw = mean(CH$res_start), random_slope_shares = rs_shares, per_male_counts = pm_counts,
-  assessment = tab_S, assessment_opposite = opp, winner_loser = wl, n_wl = nrow(W), n_wl_pairs = n_distinct(W$dyad), n_wl_res_won = sum(W$res_won),
+  assessment = tab_S, assessment_opposite = opp, winner_loser = wl, winner_full = win_full, res_vs_opp = cmp, n_wl = nrow(W), n_wl_pairs = n_distinct(W$dyad), n_wl_res_won = sum(W$res_won),
   equivalence = rope, familiarity = fam, n_familiarity = nrow(Bf), n_familiarity_pairs = n_distinct(Bf$dyad), observer_sd = obs_sd,
   n_observers = n_distinct(d$observer), reaction_norm = rn, predictability = dh, social_relations = srm, tenure = ten,
   repeatability_morph = repeatability_table, nB = nrow(B), nB_pairs = n_distinct(B$dyad), nB_birds = n_distinct(c(B$male, B$intr)),
@@ -1201,6 +1250,7 @@ jsonlite::write_json(key_results, file.path(results_dir, "key_results.json"), di
 | Display and escalation | Display strongly predicted a chase ending (Models A and B) |
 | Body size | Larger residents displayed less; in neighbor contests only the resident's own size mattered, not the intruder's; display was scored for both males, so self-assessment and assessment of the resident by the intruder cannot be separated |
 | Winners and losers | Body size did not predict who won; winner and loser sizes did not identify the assessment rule |
+| Resident vs. opponent traits | Only the resident's traits improved the prediction of display (cross-validation); no traits predicted duration, escalation or who won |
 | Experience | Interactions in which a first-year resident faced an experienced neighbor escalated less often; first-year status alone had no credible effect |
 | Familiarity | Territory distance and earlier encounters between neighbors had no effect |
 | Observer and date | Chase endings became less frequent later in the season; the body-size effect on display weakened to a trend |

@@ -39,7 +39,7 @@ All models are Bayesian regressions fitted with [`brms`](https://paul-buerkner.g
 
 - **No dear enemy effect.** Interactions with neighbors and floaters did not differ in display, duration or chase ending; differences larger than two-fold in display or duration are very unlikely.
 - **Display predicts escalation.** Each standard deviation of display increased the odds of a chase ending about four-fold.
-- **Resident size.** Interactions with larger residents contained fewer display elements, and in contests between neighbors only the resident's size mattered. Display was scored for both males, so this fits either self-assessment by the resident or assessment of the resident by the intruder; an analysis of winner and loser sizes could not separate the two.
+- **Resident size.** Interactions with larger residents contained fewer display elements, and in contests between neighbors only the resident's size mattered. Display was scored for both males, so this fits either self-assessment by the resident or assessment of the resident by the intruder; an analysis of winner and loser sizes could not separate the two. In a cross-validation comparison, only the resident's traits helped predict display, and no traits of either male helped predict duration, escalation or who won.
 - **Experience.** Interactions in which a first-year resident faced an experienced neighbor escalated less often.
 - **No effects** of familiarity between neighbors, lek position, territory area or later tenure.
 - **Individual consistency.** Display was repeatable within interactions with neighbors, and the resident accounted for about a third of its variance.

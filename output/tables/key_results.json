@@ -2375,6 +2375,202 @@
       "outcome": "Resident won"
     }
   ],
+  "winner_full": [
+    {
+      "term": "size_r",
+      "ratio": 1.381881,
+      "Q2.5": 0.504445,
+      "Q97.5": 3.727457,
+      "pd": 0.740667,
+      "label": "Resident body size"
+    },
+    {
+      "term": "size_i",
+      "ratio": 0.745255,
+      "Q2.5": 0.318826,
+      "Q97.5": 1.634861,
+      "pd": 0.771667,
+      "label": "Intruder body size"
+    },
+    {
+      "term": "tip_r",
+      "ratio": 0.632932,
+      "Q2.5": 0.331598,
+      "Q97.5": 1.227012,
+      "pd": 0.917583,
+      "label": "Resident bill-tip length"
+    },
+    {
+      "term": "tip_i",
+      "ratio": 1.662691,
+      "Q2.5": 0.631374,
+      "Q97.5": 4.805644,
+      "pd": 0.849667,
+      "label": "Intruder bill-tip length"
+    },
+    {
+      "term": "first_year",
+      "ratio": 1.350056,
+      "Q2.5": 0.334341,
+      "Q97.5": 5.036949,
+      "pd": 0.66675,
+      "label": "First-year resident"
+    },
+    {
+      "term": "first_year_i",
+      "ratio": 1.002576,
+      "Q2.5": 0.280177,
+      "Q97.5": 3.455884,
+      "pd": 0.500917,
+      "label": "First-year intruder"
+    }
+  ],
+  "res_vs_opp": [
+    {
+      "outcome": "Display",
+      "traits": "None",
+      "elpd": -309.82372,
+      "d_elpd": 0,
+      "se_d": 0,
+      "weight": 6.823265e-06,
+      "high_k": 4
+    },
+    {
+      "outcome": "Display",
+      "traits": "Resident",
+      "elpd": -302.142296,
+      "d_elpd": 7.681424,
+      "se_d": 3.554669,
+      "weight": 0.999991,
+      "high_k": 1
+    },
+    {
+      "outcome": "Display",
+      "traits": "Intruder",
+      "elpd": -309.269773,
+      "d_elpd": 0.553948,
+      "se_d": 1.284172,
+      "weight": 1.557507e-06,
+      "high_k": 4
+    },
+    {
+      "outcome": "Display",
+      "traits": "Both",
+      "elpd": -304.961657,
+      "d_elpd": 4.862063,
+      "se_d": 3.419995,
+      "weight": 3.65036e-07,
+      "high_k": 0
+    },
+    {
+      "outcome": "Duration",
+      "traits": "None",
+      "elpd": -942.705932,
+      "d_elpd": 0,
+      "se_d": 0,
+      "weight": 0.965507,
+      "high_k": 6
+    },
+    {
+      "outcome": "Duration",
+      "traits": "Resident",
+      "elpd": -945.042827,
+      "d_elpd": -2.336895,
+      "se_d": 1.064848,
+      "weight": 0.000077,
+      "high_k": 11
+    },
+    {
+      "outcome": "Duration",
+      "traits": "Intruder",
+      "elpd": -944.5613,
+      "d_elpd": -1.855368,
+      "se_d": 1.490325,
+      "weight": 0.034407,
+      "high_k": 6
+    },
+    {
+      "outcome": "Duration",
+      "traits": "Both",
+      "elpd": -947.076306,
+      "d_elpd": -4.370374,
+      "se_d": 1.766147,
+      "weight": 8.4683e-06,
+      "high_k": 13
+    },
+    {
+      "outcome": "Chase ending",
+      "traits": "None",
+      "elpd": -75.901172,
+      "d_elpd": 0,
+      "se_d": 0,
+      "weight": 0.462747,
+      "high_k": 0
+    },
+    {
+      "outcome": "Chase ending",
+      "traits": "Resident",
+      "elpd": -76.86115,
+      "d_elpd": -0.959979,
+      "se_d": 1.585835,
+      "weight": 0.009105,
+      "high_k": 0
+    },
+    {
+      "outcome": "Chase ending",
+      "traits": "Intruder",
+      "elpd": -75.832432,
+      "d_elpd": 0.068739,
+      "se_d": 1.588396,
+      "weight": 0.528144,
+      "high_k": 0
+    },
+    {
+      "outcome": "Chase ending",
+      "traits": "Both",
+      "elpd": -76.971387,
+      "d_elpd": -1.070216,
+      "se_d": 2.222276,
+      "weight": 3.239774e-06,
+      "high_k": 0
+    },
+    {
+      "outcome": "Resident won",
+      "traits": "None",
+      "elpd": -47.279465,
+      "d_elpd": 0,
+      "se_d": 0,
+      "weight": 0.999629,
+      "high_k": 0
+    },
+    {
+      "outcome": "Resident won",
+      "traits": "Resident",
+      "elpd": -48.280463,
+      "d_elpd": -1.000998,
+      "se_d": 1.433303,
+      "weight": 0.000369,
+      "high_k": 0
+    },
+    {
+      "outcome": "Resident won",
+      "traits": "Intruder",
+      "elpd": -48.757138,
+      "d_elpd": -1.477674,
+      "se_d": 0.843147,
+      "weight": 6.097588e-07,
+      "high_k": 0
+    },
+    {
+      "outcome": "Resident won",
+      "traits": "Both",
+      "elpd": -49.544421,
+      "d_elpd": -2.264957,
+      "se_d": 2.001448,
+      "weight": 1.824126e-06,
+      "high_k": 0
+    }
+  ],
   "n_wl": 90,
   "n_wl_pairs": 25,
   "n_wl_res_won": 72,
