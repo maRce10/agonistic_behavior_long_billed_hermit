@@ -8,8 +8,8 @@ project:
 
 website:
   title: "LBH agonistic behavior"
-  site-url: https://marce10.github.io/dear_enemy_long_billed_hermit/
-  repo-url: https://github.com/maRce10/dear_enemy_long_billed_hermit
+  site-url: https://marce10.github.io/agonistic_behavior_long_billed_hermit/
+  repo-url: https://github.com/maRce10/agonistic_behavior_long_billed_hermit
   description: "Agonistic behavior in lekking Long-billed Hermit hummingbirds -- statistical analysis and data"
   navbar:
     background: light
@@ -22,7 +22,7 @@ website:
         text: "Statistical analysis"
     right:
       - icon: github
-        href: https://github.com/maRce10/dear_enemy_long_billed_hermit
+        href: https://github.com/maRce10/agonistic_behavior_long_billed_hermit
         aria-label: GitHub repository
 
 format:

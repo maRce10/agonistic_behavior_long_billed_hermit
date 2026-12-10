@@ -38,8 +38,8 @@ Territorial males of the Long-billed Hermit, a lekking hummingbird, defend small
 
 ## Data
 
-Raw input files are in [`data/raw/`](https://github.com/maRce10/dear_enemy_long_billed_hermit/tree/main/data/raw) and the processed tables in [`data/processed/`](https://github.com/maRce10/dear_enemy_long_billed_hermit/tree/main/data/processed). `scripts/build_data.R` builds the processed tables from the raw files (run from the project root).
+Raw input files are in [`data/raw/`](https://github.com/maRce10/agonistic_behavior_long_billed_hermit/tree/main/data/raw) and the processed tables in [`data/processed/`](https://github.com/maRce10/agonistic_behavior_long_billed_hermit/tree/main/data/processed). `scripts/build_data.R` builds the processed tables from the raw files (run from the project root).
 
 ---
 
-Source code and data: [github.com/maRce10/dear_enemy_long_billed_hermit](https://github.com/maRce10/dear_enemy_long_billed_hermit).
+Source code and data: [github.com/maRce10/agonistic_behavior_long_billed_hermit](https://github.com/maRce10/agonistic_behavior_long_billed_hermit).

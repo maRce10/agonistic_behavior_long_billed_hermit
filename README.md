@@ -2,8 +2,8 @@
 
 Data, code and statistical analysis for a study of agonistic encounters between territorial male Long-billed Hermits (*Phaethornis longirostris*) at three leks (CCL, LOC and SUR) at La Selva Biological Station, Costa Rica, in 2013.
 
-- **Website** (results summary and full analysis): <https://marce10.github.io/dear_enemy_long_billed_hermit/>
-- **Repository**: <https://github.com/maRce10/dear_enemy_long_billed_hermit>
+- **Website** (results summary and full analysis): <https://marce10.github.io/agonistic_behavior_long_billed_hermit/>
+- **Repository**: <https://github.com/maRce10/agonistic_behavior_long_billed_hermit>
 
 ## Background
 
@@ -43,7 +43,7 @@ All models are Bayesian regressions fitted with [`brms`](https://paul-buerkner.g
 - **No effects** of familiarity between neighbors, lek position, territory area or later tenure.
 - **Individual consistency.** Display was repeatable within interactions with neighbors, and the resident accounted for about a third of its variance.
 
-Estimates, credible intervals, tables and figures are on the [website](https://marce10.github.io/dear_enemy_long_billed_hermit/).
+Estimates, credible intervals, tables and figures are on the [website](https://marce10.github.io/agonistic_behavior_long_billed_hermit/).
 
 ## Structure
 
