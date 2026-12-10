@@ -2571,6 +2571,179 @@
       "high_k": 0
     }
   ],
+  "matching": [
+    {
+      "label": "Body size difference",
+      "term": "d_size",
+      "ratio": 0.71397,
+      "Q2.5": 0.530332,
+      "Q97.5": 0.938552,
+      "pd": 0.991583,
+      "outcome": "Display"
+    },
+    {
+      "label": "Bill-tip difference",
+      "term": "d_tip",
+      "ratio": 0.888756,
+      "Q2.5": 0.673687,
+      "Q97.5": 1.197274,
+      "pd": 0.792,
+      "outcome": "Display"
+    },
+    {
+      "label": "First-year resident vs.\nexperienced intruder",
+      "term": "d_exp",
+      "ratio": 1.185558,
+      "Q2.5": 0.686787,
+      "Q97.5": 1.932241,
+      "pd": 0.740417,
+      "outcome": "Display"
+    },
+    {
+      "label": "|Body size difference|",
+      "term": "abs_size",
+      "ratio": 0.760433,
+      "Q2.5": 0.435164,
+      "Q97.5": 1.324066,
+      "pd": 0.8415,
+      "outcome": "Display"
+    },
+    {
+      "label": "|Bill-tip difference|",
+      "term": "abs_tip",
+      "ratio": 0.890949,
+      "Q2.5": 0.556049,
+      "Q97.5": 1.444382,
+      "pd": 0.686,
+      "outcome": "Display"
+    },
+    {
+      "label": "Experience mismatch",
+      "term": "abs_exp",
+      "ratio": 1.037331,
+      "Q2.5": 0.538364,
+      "Q97.5": 2.349332,
+      "pd": 0.542417,
+      "outcome": "Display"
+    },
+    {
+      "label": "Body size difference",
+      "term": "d_size",
+      "ratio": 0.896036,
+      "Q2.5": 0.710592,
+      "Q97.5": 1.124453,
+      "pd": 0.829167,
+      "outcome": "Duration"
+    },
+    {
+      "label": "Bill-tip difference",
+      "term": "d_tip",
+      "ratio": 0.988608,
+      "Q2.5": 0.79941,
+      "Q97.5": 1.228333,
+      "pd": 0.5395,
+      "outcome": "Duration"
+    },
+    {
+      "label": "First-year resident vs.\nexperienced intruder",
+      "term": "d_exp",
+      "ratio": 0.906947,
+      "Q2.5": 0.610236,
+      "Q97.5": 1.331989,
+      "pd": 0.688333,
+      "outcome": "Duration"
+    },
+    {
+      "label": "|Body size difference|",
+      "term": "abs_size",
+      "ratio": 0.855093,
+      "Q2.5": 0.529998,
+      "Q97.5": 1.352577,
+      "pd": 0.74825,
+      "outcome": "Duration"
+    },
+    {
+      "label": "|Bill-tip difference|",
+      "term": "abs_tip",
+      "ratio": 1.336786,
+      "Q2.5": 0.916385,
+      "Q97.5": 1.944055,
+      "pd": 0.935583,
+      "outcome": "Duration"
+    },
+    {
+      "label": "Experience mismatch",
+      "term": "abs_exp",
+      "ratio": 1.626192,
+      "Q2.5": 0.972348,
+      "Q97.5": 2.860202,
+      "pd": 0.968417,
+      "outcome": "Duration"
+    },
+    {
+      "label": "Display (per SD)",
+      "term": "display_z",
+      "ratio": 6.737038,
+      "Q2.5": 3.684982,
+      "Q97.5": 13.38859,
+      "pd": 1,
+      "outcome": "Chase ending"
+    },
+    {
+      "label": "Body size difference",
+      "term": "d_size",
+      "ratio": 0.667043,
+      "Q2.5": 0.378635,
+      "Q97.5": 1.161517,
+      "pd": 0.923833,
+      "outcome": "Chase ending"
+    },
+    {
+      "label": "Bill-tip difference",
+      "term": "d_tip",
+      "ratio": 1.287361,
+      "Q2.5": 0.77586,
+      "Q97.5": 2.094647,
+      "pd": 0.840667,
+      "outcome": "Chase ending"
+    },
+    {
+      "label": "First-year resident vs.\nexperienced intruder",
+      "term": "d_exp",
+      "ratio": 0.359408,
+      "Q2.5": 0.152329,
+      "Q97.5": 0.837339,
+      "pd": 0.990667,
+      "outcome": "Chase ending"
+    },
+    {
+      "label": "|Body size difference|",
+      "term": "abs_size",
+      "ratio": 0.754781,
+      "Q2.5": 0.257869,
+      "Q97.5": 2.164088,
+      "pd": 0.69875,
+      "outcome": "Chase ending"
+    },
+    {
+      "label": "|Bill-tip difference|",
+      "term": "abs_tip",
+      "ratio": 0.810625,
+      "Q2.5": 0.361602,
+      "Q97.5": 1.807285,
+      "pd": 0.691833,
+      "outcome": "Chase ending"
+    },
+    {
+      "label": "Experience mismatch",
+      "term": "abs_exp",
+      "ratio": 2.128783,
+      "Q2.5": 0.723087,
+      "Q97.5": 6.362904,
+      "pd": 0.91425,
+      "outcome": "Chase ending"
+    }
+  ],
   "n_wl": 90,
   "n_wl_pairs": 25,
   "n_wl_res_won": 72,
