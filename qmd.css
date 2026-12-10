@@ -126,3 +126,20 @@ a.orcid {
 a.orcid:hover {
     transform: scale(1.25);
 }
+
+/* main findings box on the landing page */
+.main-findings {
+    background-color: #c9ebf8;
+    border: 1px solid skyblue;
+    border-left: 8px solid skyblue;
+    border-radius: 6px;
+    color: #182125;
+    font-weight: 400;
+    padding: 1em 1.5em 0.5em 1.5em;
+    margin: 1.5em 0;
+}
+
+.main-findings h2 {
+    margin-top: 0;
+    border-bottom: none;
+}
