@@ -183,3 +183,8 @@ a.orcid:hover {
         grid-template-columns: 1fr;
     }
 }
+
+/* let long links wrap on narrow screens */
+main a {
+    overflow-wrap: anywhere;
+}
