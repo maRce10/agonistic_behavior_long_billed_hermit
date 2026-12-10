@@ -19,11 +19,10 @@ This document reproduces every analysis, table and figure of the manuscript on a
 **Questions.**
 
 1. Do residents treat territorial neighbors and non-territorial floaters differently (dear enemy effect)?
-2. Does display predict whether an interaction escalates to a chase?
-3. Do the resident's body size, bill-tip (weapon) length and territorial experience, and the same traits relative to a neighboring opponent, predict display, duration and escalation?
-4. Do lek position and territory area predict agonistic behavior?
-5. Do males differ consistently (repeatability), and do they differ in how they respond to the two opponent classes (plasticity)?
-6. Does agonistic behavior in 2013 predict subsequent territorial tenure?
+2. Do the resident's body size, bill-tip (weapon) length and territorial experience, and the same traits relative to a neighboring opponent, predict display, duration and escalation?
+3. Do lek position and territory area predict agonistic behavior?
+4. Do males differ consistently (repeatability), and do they differ in how they respond to the two opponent classes (plasticity)?
+5. Does agonistic behavior in 2013 predict subsequent territorial tenure?
 
 **Approach.** Two pre-specified models answer questions 1--3:
 
@@ -299,7 +298,7 @@ kable(tab1, caption = "Table 1. Resident males: experience, later tenure, intera
 
 # Model A: opponent class, traits, experience and escalation {#sec-modelA}
 
-- **Question:** do display, duration and escalation differ between neighbor and floater intruders, and do the resident's body size, bill-tip length and experience predict them? Does display predict the chase ending?
+- **Question:** do display, duration and escalation differ between neighbor and floater intruders, and do the resident's body size, bill-tip length and experience predict them? Display is included as a covariate in the chase model: display and chase are successive stages of the same interaction, so the question is whether the predictors explain a chase beyond the amount of display.
 - **Model:** `outcome ~ neighbor + unid + size + tip + first_year + source + Lek + (1 | p | male) + (1 | q | intruder) + (1 | r | male:day)`, fitted jointly for display count (negative binomial), duration (Gamma, log link; interactions with a duration > 0 s) and chase ending (Bernoulli, with display as an additional predictor). The `|p|`, `|q|` and `|r|` labels estimate the correlations among outcomes at each level. Each unidentified or floater intruder gets its own intruder level (no repeat visits assumed).
 
 ```{r}
@@ -420,7 +419,7 @@ brmsish::extended_summary(fit_A, highlight = TRUE, trace.palette = viridis::mako
 
 ::: {.callout-note appearance="simple"}
 - **Opponent class:** neighbors and floaters did not differ in display (`r fmt_r(gA("displayn", "neighbor"))`), duration (`r fmt_r(gA("dur", "neighbor"))`) or chase ending (`r fmt_r(gA("chase", "neighbor"))`).
-- **Escalation:** display strongly predicted a chase ending (odds ratio per SD `r fmt_r(gA("chase", "display_z"))`).
+- **Graded escalation:** interactions with more display more often went on to a chase (odds ratio per SD `r fmt_r(gA("chase", "display_z"))`). The chase always comes last, so this describes how contests escalate (and partly that longer interactions have more opportunity to end in a chase) rather than a cause of escalation.
 - **Body size:** larger residents displayed less (`r fmt_r(gA("displayn", "size_z"))`); body size did not predict duration or chase ending.
 - **Bill tip:** residents with longer bill tips tended to display more (`r fmt_r(gA("displayn", "tip_z"))`).
 - **Experience:** first-year status was not credibly related to display (`r fmt_r(gA("displayn", "first_year"))`), duration (`r fmt_r(gA("dur", "first_year"))`) or chase ending.
@@ -568,9 +567,9 @@ plot_forest(forest(fit_B, labs_B_short, c("d_size", "d_tip", "d_exp", "display_z
 
 ::: {.callout-note appearance="simple"}
 - **Relative size:** the larger the resident relative to the intruder, the less display (`r fmt_r(gB("displayn", "d_size"))`).
-- **Relative experience:** a first-year resident facing an experienced neighbor was less likely to end in a chase (`r fmt_r(gB("chase", "d_exp"))`).
+- **Relative experience:** a first-year resident facing an experienced neighbor was less likely to end in a chase (`r fmt_r(gB("chase", "d_exp"))`). The interval nearly reaches 1, and adding either male's first-year status did not improve the cross-validated prediction of chases (@sec-res-vs-opp), so this is suggestive at most.
 - **Relative bill tip:** no credible effect on any outcome.
-- **Escalation:** display again strongly predicted a chase ending (`r fmt_r(gB("chase", "display_z"))`).
+- **Graded escalation:** interactions with more display again more often ended in a chase (`r fmt_r(gB("chase", "display_z"))`).
 :::
 
 ## Familiarity between neighbors {#sec-familiarity}
@@ -1247,11 +1246,11 @@ jsonlite::write_json(key_results, file.path(results_dir, "key_results.json"), di
 | Question | Result |
 |---|---|
 | Neighbor vs. floater | No difference in display, duration or chase ending (Model A); differences larger than 1.5-fold unlikely for display and duration |
-| Display and escalation | Display strongly predicted a chase ending (Models A and B) |
+| Graded escalation | Interactions with more display more often went on to a chase (Models A and B); display is a covariate, not a driver |
 | Body size | Larger residents displayed less; in neighbor contests only the resident's own size mattered, not the intruder's; display was scored for both males, so self-assessment and assessment of the resident by the intruder cannot be separated |
 | Winners and losers | Body size did not predict who won; winner and loser sizes did not identify the assessment rule |
 | Resident vs. opponent traits | Only the resident's traits improved the prediction of display (cross-validation); no traits predicted duration, escalation or who won |
-| Experience | Interactions in which a first-year resident faced an experienced neighbor escalated less often; first-year status alone had no credible effect |
+| Relative condition | Apart from the resident's size, no difference between the males predicted display, duration or chases; a first-year resident facing an experienced neighbor ended in a chase less often, but weakly and not supported by cross-validation |
 | Familiarity | Territory distance and earlier encounters between neighbors had no effect |
 | Observer and date | Chase endings became less frequent later in the season; the body-size effect on display weakened to a trend |
 | Bill tip | Trend toward more display with longer tips, credible only without SUR 176 |

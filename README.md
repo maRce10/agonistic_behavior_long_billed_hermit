@@ -12,10 +12,9 @@ Male Long-billed Hermits defend small territories on leks, where they sing to at
 ## Questions
 
 1. Do residents treat neighbors and floaters differently (dear enemy effect)?
-2. Does display predict whether an encounter escalates to a chase?
-3. Do body size, bill-tip length and territorial experience shape agonistic behavior, and do they act through the resident's traits, the intruder's traits or the difference between the two males?
-4. Do familiarity between neighbors, position in the lek, territory area or later territorial tenure relate to agonistic behavior?
-5. Do males differ consistently in their agonistic behavior?
+2. Do body size, bill-tip length and territorial experience shape agonistic behavior, and do they act through the resident's traits, the intruder's traits or the difference between the two males?
+3. Do familiarity between neighbors, position in the lek, territory area or later territorial tenure relate to agonistic behavior?
+4. Do males differ consistently in their agonistic behavior?
 
 ## Data
 
@@ -38,9 +37,9 @@ All models are Bayesian regressions fitted with [`brms`](https://paul-buerkner.g
 ## Main results
 
 - **No dear enemy effect.** Interactions with neighbors and floaters did not differ in display, duration or chase ending; differences larger than two-fold in display or duration are very unlikely.
-- **Display predicts escalation.** Each standard deviation of display increased the odds of a chase ending about four-fold.
 - **Resident size.** Interactions with larger residents contained fewer display elements, and in contests between neighbors only the resident's size mattered. Display was scored for both males, so this fits either self-assessment by the resident or assessment of the resident by the intruder; an analysis of winner and loser sizes could not separate the two. In a cross-validation comparison, only the resident's traits helped predict display, and no traits of either male helped predict duration, escalation or who won.
-- **Experience.** Interactions in which a first-year resident faced an experienced neighbor escalated less often.
+- **Relative condition.** No difference between the two males in size, bill tip or experience clearly predicted display, duration or chases. Interactions in which a first-year resident faced an experienced neighbor ended in a chase less often, but this effect was weak and not supported by cross-validation.
+- **Graded escalation.** Display and chases are successive stages of the same interaction: interactions with more display more often went on to a chase. This describes how contests escalate rather than what drives escalation, so display was used as a covariate in the chase model.
 - **No effects** of familiarity between neighbors, lek position, territory area or later tenure.
 - **Individual consistency.** Display was repeatable within interactions with neighbors, and the resident accounted for about a third of its variance.
 
