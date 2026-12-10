@@ -506,7 +506,7 @@ obs_sd <- bind_rows(lapply(names(resp), function(r) qsum(as_draws_df(fit_A_obs)[
 
 sens %>% mutate(est = sprintf("%.2f [%.2f, %.2f]; %.3f", ratio, Q2.5, Q97.5, pd)) %>%
   select(Predictor = label, Outcome = outcome, model, est) %>% pivot_wider(names_from = model, values_from = est) %>%
-  kable(caption = "Table S4. Model A sensitivity analyses: ratio [95% CI]; pd.")
+  kable(caption = "Table S2. Model A sensitivity analyses: ratio [95% CI]; pd.")
 obs_sd %>% transmute(Outcome = quantity, `Among-observer SD (log scale)` = fmt_q(obs_sd)) %>% kable(caption = "Model A with observer and date: among-observer standard deviation.")
 pm_tip <- A %>% group_by(male) %>% summarise(display = mean(display_n), n = n(), tip_z = first(tip_z), .groups = "drop")
 ```
@@ -597,7 +597,7 @@ fam_cor <- Bf %>% distinct(dyad, focal_id, pair_dist, d_exp) %>% summarise(r_dis
 #| label: familiarity-table
 
 fam %>% transmute(Model = model, Predictor = label, Outcome = outcome, Ratio = round(ratio, 2), `95% CI` = sprintf("[%.2f, %.2f]", Q2.5, Q97.5), pd = round(pd, 3)) %>%
-  kable(caption = paste0("Table S8. Familiarity between neighbors (", nrow(Bf), " interactions, ", n_distinct(Bf$dyad), " pairs; territory distance median ",
+  kable(caption = paste0("Table S4. Familiarity between neighbors (", nrow(Bf), " interactions, ", n_distinct(Bf$dyad), " pairs; territory distance median ",
                          round(median(Bf$pair_dist)), " m, range ", round(min(Bf$pair_dist)), "-", round(max(Bf$pair_dist)), " m)."))
 ```
 
@@ -636,7 +636,7 @@ opp <- bind_rows(lapply(names(resp), function(r) {
 
 tab_S %>% filter(!term %in% c("display_z")) %>%
   transmute(Model = model, Predictor = label, Outcome = outcome, Ratio = round(ratio, 2), `95% CI` = sprintf("[%.2f, %.2f]", Q2.5, Q97.5), pd = round(pd, 3)) %>%
-  kable(caption = paste0("Table S9. Model B with resident and intruder traits as separate predictors (", nrow(Bs), " interactions)."))
+  kable(caption = paste0("Table S6. Model B with resident and intruder traits as separate predictors (", nrow(Bs), " interactions)."))
 opp %>% transmute(Outcome = outcome, `P(opposite signs)` = round(p_opposite, 2), `P(resident < 0 and intruder > 0)` = round(p_res_neg_int_pos, 2),
                   `Resident + intruder effect (ratio)` = sprintf("%.2f [%.2f, %.2f]", sum_ratio, sum_Q2.5, sum_Q97.5)) %>%
   kable(caption = "Body size: probability that resident and intruder effects have opposite signs (mutual assessment), and their sum (zero under pure mutual assessment of the size difference).")
@@ -704,10 +704,10 @@ tab_M <- mv_table(fit_Bm, labs_M)
 ```{r}
 #| label: matching-table
 
-write.csv(tab_M, file.path(results_dir, "TableS13_matching.csv"), row.names = FALSE)
+write.csv(tab_M, file.path(results_dir, "TableS10_matching.csv"), row.names = FALSE)
 tab_M %>% filter(term != "display_z") %>%
   transmute(Predictor = gsub("\n", " ", label), Outcome = outcome, Ratio = round(ratio, 2), `95% CI` = sprintf("[%.2f, %.2f]", Q2.5, Q97.5), pd = round(pd, 3)) %>%
-  kable(caption = paste0("Table S13. Matching between contestants: Model B with signed and absolute resident-intruder differences (", nrow(Bm), " interactions; ratios, odds ratios for the chase ending). Mutual assessment predicts ratios below 1 for the absolute differences."))
+  kable(caption = paste0("Table S10. Matching between contestants: Model B with signed and absolute resident-intruder differences (", nrow(Bm), " interactions; ratios, odds ratios for the chase ending). Mutual assessment predicts ratios below 1 for the absolute differences."))
 gM <- function(r, t) tab_M[tab_M$term == t & tab_M$outcome == resp[[r]], ]
 ```
 
@@ -756,7 +756,7 @@ wl <- bind_rows(wl_row(fit_wl_disp, "Display", c("size_w", "size_l", "res_won"))
 #| label: winner-loser-table
 
 wl %>% transmute(Outcome = outcome, Predictor = label, Ratio = round(ratio, 2), `95% CI` = sprintf("[%.2f, %.2f]", Q2.5, Q97.5), pd = round(pd, 3)) %>%
-  kable(caption = paste0("Table S10. Winner and loser body size in interactions between identified neighbors that ended in a directed chase (",
+  kable(caption = paste0("Table S7. Winner and loser body size in interactions between identified neighbors that ended in a directed chase (",
                          nrow(W), " interactions, ", n_distinct(W$dyad), " pairs; resident won ", sum(W$res_won), ", intruder won ", sum(1 - W$res_won),
                          "). Ratios per SD; odds ratios for the outcome model."))
 ```
@@ -806,10 +806,10 @@ win_full <- bind_rows(lapply(c("size_r", "size_i", "tip_r", "tip_i", "first_year
 #| label: res-vs-opp-tables
 
 win_full %>% transmute(Predictor = label, `Odds ratio` = round(ratio, 2), `95% CI` = sprintf("[%.2f, %.2f]", Q2.5, Q97.5), pd = round(pd, 3)) %>%
-  kable(caption = paste0("Table S11. Probability that the resident won, as a function of both males' traits (", nrow(W), " contests between neighbors that ended in a directed chase)."))
+  kable(caption = paste0("Table S8. Probability that the resident won, as a function of both males' traits (", nrow(W), " contests between neighbors that ended in a directed chase)."))
 cmp %>% transmute(Outcome = outcome, Traits = traits, `ELPD difference vs. no traits` = sprintf("%.1f (SE %.1f)", d_elpd, se_d),
                   `Stacking weight` = round(weight, 2), `Pareto k > 0.7` = high_k) %>%
-  kable(caption = "Table S12. Predictive comparison of models with no traits, the resident's traits, the intruder's traits or both males' traits (size, bill tip, first-year status), by approximate leave-one-out cross-validation. Positive ELPD differences mean better prediction than the model without traits; differences smaller than about twice their SE are not distinguishable.")
+  kable(caption = "Table S9. Predictive comparison of models with no traits, the resident's traits, the intruder's traits or both males' traits (size, bill tip, first-year status), by approximate leave-one-out cross-validation. Positive ELPD differences mean better prediction than the model without traits; differences smaller than about twice their SE are not distinguishable.")
 ```
 
 ```{r}
@@ -851,7 +851,7 @@ ch_tab$pd <- c(NA, pd_fun(as_draws_df(fit_ch)$b_neighbor))
 #| label: chase-initiation-table
 
 ch_tab %>% transmute(Quantity = quantity, Estimate = fmt_q(ch_tab), pd = round(pd, 3)) %>%
-  kable(caption = paste0("Table S7. Chase initiation (", nrow(CH), " chases with a recorded initiator, ", n_distinct(CH$male), " males)."))
+  kable(caption = paste0("Table S5. Chase initiation (", nrow(CH), " chases with a recorded initiator, ", n_distinct(CH$male), " males)."))
 ```
 
 Residents started `r sprintf("%.0f%%", 100 * mean(CH$res_start))` of the `r nrow(CH)` chases with a recorded initiator. Sampling: `r diag_text(fit_ch)`.
@@ -947,9 +947,9 @@ lt <- bind_rows(
   uni_table(fit_rate, c("distlek_z", "size_z", "tip_z", "first_year")) %>% mutate(label = recode(term, !!!labs_A), outcome = "Interactions per hour (live)", model = "Interaction rate"),
   uni_table(fit_rate_area, c("area_z")) %>% mutate(label = recode(term, !!!labs_A), outcome = "Interactions per hour (live)", model = paste0("Interaction rate + area (", n_distinct(ses$male[!is.na(ses$area_z)]), " males)")),
   cx_tab, rc_tab, sp_tab)
-write.csv(lt, file.path(results_dir, "TableS1_lek_territory.csv"), row.names = FALSE)
+write.csv(lt, file.path(results_dir, "TableS3_lek_territory.csv"), row.names = FALSE)
 lt %>% transmute(Model = model, Predictor = label, Outcome = outcome, Ratio = round(ratio, 2), `95% CI` = sprintf("[%.2f, %.2f]", Q2.5, Q97.5), pd = round(pd, 3)) %>%
-  kable(caption = "Table S1. Lek position, territory area and interaction rate (ratios; odds ratios for the chase ending).")
+  kable(caption = "Table S3. Lek position, territory area and interaction rate (ratios; odds ratios for the chase ending).")
 gL <- function(m, r, t) lt[lt$model == m & lt$term == t & lt$outcome == r, ]
 ```
 
@@ -985,7 +985,7 @@ figS3; save_fig(figS3, "FigS6_distance_by_class", 10, 3.6)
 
 ```{r}
 #| label: figS6
-#| fig-cap: "Fig. S3. Intrusions per hour by neighbors and floaters in live sessions for each resident (lines join the same male; point size: hours observed). Neighbor intrusions were more frequent than floater intrusions (Table S1)."
+#| fig-cap: "Fig. S3. Intrusions per hour by neighbors and floaters in live sessions for each resident (lines join the same male; point size: hours observed). Neighbor intrusions were more frequent than floater intrusions (Table S3)."
 #| fig-width: 5
 #| fig-height: 4
 
@@ -1085,17 +1085,17 @@ pm_counts <- pmc %>% pivot_longer(c(Display, Duration, `Chase ending`), names_to
 #| label: reaction-norm-tables
 
 rn %>% transmute(Outcome = outcome, Quantity = quantity, Estimate = fmt_q(rn), `P(r > 0)` = round(p_positive, 2)) %>%
-  kable(caption = "Table S2. Character-state models: repeatability within each opponent class and cross-context correlation (latent scale).")
+  kable(caption = "Table S11. Character-state models: repeatability within each opponent class and cross-context correlation (latent scale).")
 dh %>% transmute(Outcome = outcome, `Among-male SD of log shape` = sd_shape, `ELPD difference (location-scale minus character-state)` = round(elpd_diff, 1),
                  SE = round(se, 1), `Observations with Pareto k > 0.7` = high_k) %>% kable(caption = "Predictability: location-scale models.")
 srm %>% transmute(Outcome = outcome, Component = quantity, Share = fmt_q(srm)) %>%
-  pivot_wider(names_from = Component, values_from = Share) %>% kable(caption = "Table S3. Interactions between identified neighbors: share of the latent variance by component.")
+  pivot_wider(names_from = Component, values_from = Share) %>% kable(caption = "Table S12. Interactions between identified neighbors: share of the latent variance by component.")
 rs_shares %>% transmute(Outcome = outcome, Component = quantity, Share = fmt_q(rs_shares)) %>%
   pivot_wider(names_from = Outcome, values_from = Share) %>% kable(caption = "Random-slope models: share of the latent variance by component.")
 pm_counts %>% rename(Outcome = outcome, `Males with both classes` = males, `Higher with neighbors` = higher_with_neighbors,
                      `Lower with neighbors` = lower_with_neighbors, Equal = equal) %>%
   kable(caption = "Per-male comparison of mean display, geometric mean duration and proportion of chase endings in neighbor vs. floater interactions.")
-write.csv(bind_rows(rn, srm, rs_shares), file.path(results_dir, "TableS2_S3_reaction_norms.csv"), row.names = FALSE)
+write.csv(bind_rows(rn, srm, rs_shares), file.path(results_dir, "TableS11_S12_reaction_norms.csv"), row.names = FALSE)
 ```
 
 ```{r}
@@ -1170,7 +1170,7 @@ ten <- bind_rows(lapply(c("rate_z", "dur_z"), function(v) bind_rows(
 
 ten %>% transmute(Predictor = recode(term, rate_z = "Interaction rate 2013", dur_z = "Mean interaction duration 2013"), Model = model,
                   Ratio = round(ratio, 2), `95% CI` = sprintf("[%.2f, %.2f]", Q2.5, Q97.5), pd = round(pd, 3)) %>%
-  kable(caption = paste0("Table S5. Years territorial after 2013 (negative binomial, n = ", nrow(T1), " males with live effort)."))
+  kable(caption = paste0("Table S13. Years territorial after 2013 (negative binomial, n = ", nrow(T1), " males with live effort)."))
 ```
 
 Years territorial after 2013 ranged from `r min(T1$years_after)` to `r max(T1$years_after)` (median `r median(T1$years_after)`), so this test has little power. Neither predictor was credibly related to later tenure.
@@ -1245,7 +1245,7 @@ repeatability_table <- bind_rows(repeatability_list) %>% arrange(desc(R))
 #| label: repeatability-print
 
 kable(repeatability_table %>% mutate(across(c(R, Q2.5, Q97.5), ~ round(.x, 2))),
-      caption = "Table S6. Within-year repeatability of morphological traits (posterior median and 95% CI).")
+      caption = "Table S1. Within-year repeatability of morphological traits (posterior median and 95% CI).")
 ```
 
 Traits whose repeatability credible interval reaches zero (tarsus length, unflattened wing length, caliper and photographic bill height, mandible color) are not used. Bill-tip length is the most repeatable trait (R = `r sprintf("%.2f", repeatability_table$R[repeatability_table$trait == "tip_length_mm (photo)"])`).
