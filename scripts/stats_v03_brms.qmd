@@ -567,7 +567,7 @@ plot_forest(forest(fit_B, labs_B_short, c("d_size", "d_tip", "d_exp", "display_z
 
 ::: {.callout-note appearance="simple"}
 - **Relative size:** the larger the resident relative to the intruder, the less display (`r fmt_r(gB("displayn", "d_size"))`).
-- **Relative experience:** a first-year resident facing an experienced neighbor was less likely to end in a chase (`r fmt_r(gB("chase", "d_exp"))`). The interval nearly reaches 1, and adding either male's first-year status did not improve the cross-validated prediction of chases (@sec-res-vs-opp), so this is suggestive at most.
+- **Relative experience:** a first-year resident facing an experienced neighbor was less likely to end in a chase (`r fmt_r(gB("chase", "d_exp"))`). The interval nearly reaches 1, and the experience difference did not clearly improve the cross-validated prediction of chases ([experience on its own](#sec-experience)), so this is suggestive.
 - **Relative bill tip:** no credible effect on any outcome.
 - **Graded escalation:** interactions with more display again more often ended in a chase (`r fmt_r(gB("chase", "display_z"))`).
 :::
@@ -811,6 +811,50 @@ cmp %>% transmute(Outcome = outcome, Traits = traits, `ELPD difference vs. no tr
                   `Stacking weight` = round(weight, 2), `Pareto k > 0.7` = high_k) %>%
   kable(caption = "Table S9. Predictive comparison of models with no traits, the resident's traits, the intruder's traits or both males' traits (size, bill tip, first-year status), by approximate leave-one-out cross-validation. Positive ELPD differences mean better prediction than the model without traits; differences smaller than about twice their SE are not distinguishable.")
 ```
+
+### Experience on its own {#sec-experience}
+
+The comparison above tests experience only together with size and bill tip. Here body size and experience are tested separately: the resident's size, his first-year status and both as predictors of display, and the experience difference (+1 = first-year resident vs. experienced intruder, -1 = the reverse) as predictor of the chase ending. Because few males contribute most of the encounters between males of different experience, the chase model is also refitted without each of the three residents with most of them.
+
+```{r}
+#| label: experience-alone
+#| results: hide
+
+fit_x <- function(rhs, o, data, name) {
+  oo <- outs[[o]]
+  m <- brm(as.formula(paste(oo$y, "~", rhs, "+", oo$base, "+", oo$re)), data = data, family = oo$fam,
+           prior = c(prior(normal(0, 1), class = "b"), prior(exponential(1), class = "sd"), oo$pr), chains = 4, iter = 4000, warmup = 1000,
+           seed = 2013, control = ctl, file = file.path(model_dir, name), silent = 2, refresh = 0, init = 0)
+  add_criterion(m, "loo", file = file.path(model_dir, name))
+}
+xf <- list(size = fit_x("size_r", "display", Bs, "v3_exp_display_size"), exp = fit_x("first_year", "display", Bs, "v3_exp_display_exp"),
+           both = fit_x("size_r + first_year", "display", Bs, "v3_exp_display_both"), chase = fit_x("d_exp", "chase", Bs, "v3_exp_chase"))
+d_loo <- function(m, ref) { d <- loo(m)$pointwise[, "elpd_loo"] - loo(ref)$pointwise[, "elpd_loo"]; c(sum(d), sqrt(length(d) * var(d))) }
+x_row <- function(m, t, ref, outcome, predictor, vs) { dl <- d_loo(m, ref)
+  rsum(as_draws_df(m)[[paste0("b_", t)]], t) %>% mutate(outcome = outcome, predictor = predictor, vs = vs, d_elpd = dl[1], se_d = dl[2]) }
+exp_alone <- bind_rows(
+  x_row(xf$size, "size_r", cmp_fits$display$None, "Display", "Resident body size", "No traits"),
+  x_row(xf$exp, "first_year", cmp_fits$display$None, "Display", "First-year resident", "No traits"),
+  x_row(xf$both, "first_year", xf$size, "Display", "First-year resident, with body size in the model", "Body size"),
+  x_row(xf$chase, "d_exp", cmp_fits$chase$None, "Chase ending", "First-year resident vs. experienced intruder", "No traits"))
+exp_n <- Bs %>% group_by(d_exp) %>% summarise(n = n(), pairs = n_distinct(dyad), residents = n_distinct(male), top_male = max(table(as.character(male))))
+top_exp <- Bs %>% filter(d_exp != 0) %>% mutate(male = as.character(male)) %>% count(male, sort = TRUE) %>% slice_head(n = 3)
+exp_drop <- bind_rows(lapply(top_exp$male, function(m)
+  rsum(as_draws_df(fit_x("d_exp", "chase", filter(Bs, male != m), paste0("v3_exp_chase_no_", gsub("[^A-Za-z0-9]", "_", m))))$b_d_exp, "d_exp") %>%
+    mutate(without = m, n_mismatched = top_exp$n[top_exp$male == m])))
+```
+
+```{r}
+#| label: experience-alone-tables
+
+exp_alone %>% transmute(Outcome = outcome, Predictor = predictor, Ratio = round(ratio, 2), `95% CI` = sprintf("[%.2f, %.2f]", Q2.5, Q97.5), pd = round(pd, 3),
+                        `Compared with` = vs, `ELPD difference` = sprintf("%.1f (SE %.1f)", d_elpd, se_d)) %>%
+  kable(caption = "Table S9 (continued). Body size and experience tested separately in interactions between neighbors (ratios; odds ratio for the chase ending).")
+exp_drop %>% transmute(`Without resident` = without, `Mismatched encounters dropped` = n_mismatched, `Odds ratio` = round(ratio, 2), `95% CI` = sprintf("[%.2f, %.2f]", Q2.5, Q97.5), pd = round(pd, 3)) %>%
+  kable(caption = "Effect of the experience difference on the chase ending without each of the residents with most encounters between males of different experience.")
+```
+
+Body size improved the prediction of display by itself; experience did not clearly improve the prediction of display or chases. The experience results are therefore reported as suggestive. Of the encounters between males of different experience, `r exp_n$n[exp_n$d_exp == 1]` involved a first-year resident and an experienced intruder (`r exp_n$pairs[exp_n$d_exp == 1]` pairs) and `r exp_n$n[exp_n$d_exp == -1]` the reverse (`r exp_n$pairs[exp_n$d_exp == -1]` pairs), and one resident accounted for `r exp_n$top_male[exp_n$d_exp == -1]` of the latter.
 
 ```{r}
 #| label: modelB-checks
@@ -1263,7 +1307,7 @@ key_results <- list(
   modelA = tab_A, modelB = tab_B, modelA_repeatability = rep_A, modelA_correlations = cors_A, sensitivity = sens,
   lek_territory = lt, distance_by_class = cx_tab, rate_by_class = rc_tab, singing_presence = sp_tab, chase_initiation = ch_tab,
   n_chase_initiator = nrow(CH), p_resident_raw = mean(CH$res_start), random_slope_shares = rs_shares, per_male_counts = pm_counts,
-  assessment = tab_S, assessment_opposite = opp, winner_loser = wl, winner_full = win_full, res_vs_opp = cmp, matching = tab_M, n_wl = nrow(W), n_wl_pairs = n_distinct(W$dyad), n_wl_res_won = sum(W$res_won),
+  assessment = tab_S, assessment_opposite = opp, winner_loser = wl, winner_full = win_full, res_vs_opp = cmp, matching = tab_M, experience_alone = exp_alone, experience_drop = exp_drop, experience_n = exp_n, n_wl = nrow(W), n_wl_pairs = n_distinct(W$dyad), n_wl_res_won = sum(W$res_won),
   equivalence = rope, familiarity = fam, n_familiarity = nrow(Bf), n_familiarity_pairs = n_distinct(Bf$dyad), observer_sd = obs_sd,
   n_observers = n_distinct(d$observer), reaction_norm = rn, predictability = dh, social_relations = srm, tenure = ten,
   repeatability_morph = repeatability_table, nB = nrow(B), nB_pairs = n_distinct(B$dyad), nB_birds = n_distinct(c(B$male, B$intr)),
@@ -1282,7 +1326,8 @@ jsonlite::write_json(key_results, file.path(results_dir, "key_results.json"), di
 | Winners and losers | Body size did not predict who won; winner and loser sizes did not identify the assessment rule |
 | Resident vs. opponent traits | Only the resident's traits improved the prediction of display (cross-validation); no traits predicted duration, escalation or who won |
 | Matching | Evenly matched neighbors (body size, bill tip, experience) did not have longer or more escalated contests; experience mismatch, if anything, lengthened interactions |
-| Relative condition | Apart from the resident's size, no difference between the males predicted display, duration or chases; a first-year resident facing an experienced neighbor ended in a chase less often, but weakly and not supported by cross-validation |
+| Relative condition | Apart from the resident's size, no difference between the males clearly predicted display, duration or chases |
+| Experience (suggestive) | In neighbor contests, first-year residents tended to display more, yet their encounters with experienced neighbors tended to end in a chase less often; neither clearly improved prediction |
 | Familiarity | Territory distance and earlier encounters between neighbors had no effect |
 | Observer and date | Chase endings became less frequent later in the season; the body-size effect on display weakened to a trend |
 | Bill tip | Trend toward more display with longer tips, credible only without SUR 176 |

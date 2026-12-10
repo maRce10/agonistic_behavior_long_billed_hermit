@@ -2744,6 +2744,108 @@
       "outcome": "Chase ending"
     }
   ],
+  "experience_alone": [
+    {
+      "term": "size_r",
+      "ratio": 0.486635,
+      "Q2.5": 0.321665,
+      "Q97.5": 0.725421,
+      "pd": 0.999917,
+      "outcome": "Display",
+      "predictor": "Resident body size",
+      "vs": "No traits",
+      "d_elpd": 6.110291,
+      "se_d": 2.968807
+    },
+    {
+      "term": "first_year",
+      "ratio": 1.47523,
+      "Q2.5": 0.672857,
+      "Q97.5": 2.93798,
+      "pd": 0.843583,
+      "outcome": "Display",
+      "predictor": "First-year resident",
+      "vs": "No traits",
+      "d_elpd": -0.912433,
+      "se_d": 1.112058
+    },
+    {
+      "term": "first_year",
+      "ratio": 2.12604,
+      "Q2.5": 1.075602,
+      "Q97.5": 3.918958,
+      "pd": 0.98475,
+      "outcome": "Display",
+      "predictor": "First-year resident, with body size in the model",
+      "vs": "Body size",
+      "d_elpd": 1.982295,
+      "se_d": 1.795989
+    },
+    {
+      "term": "d_exp",
+      "ratio": 0.499934,
+      "Q2.5": 0.229797,
+      "Q97.5": 1.053593,
+      "pd": 0.966583,
+      "outcome": "Chase ending",
+      "predictor": "First-year resident vs. experienced intruder",
+      "vs": "No traits",
+      "d_elpd": 1.222694,
+      "se_d": 1.521758
+    }
+  ],
+  "experience_drop": [
+    {
+      "term": "d_exp",
+      "ratio": 0.589118,
+      "Q2.5": 0.204284,
+      "Q97.5": 1.603214,
+      "pd": 0.845333,
+      "without": "CCL 146",
+      "n_mismatched": 28
+    },
+    {
+      "term": "d_exp",
+      "ratio": 0.447071,
+      "Q2.5": 0.18609,
+      "Q97.5": 0.974331,
+      "pd": 0.977833,
+      "without": "SUR 176",
+      "n_mismatched": 18
+    },
+    {
+      "term": "d_exp",
+      "ratio": 0.546003,
+      "Q2.5": 0.225613,
+      "Q97.5": 1.2748,
+      "pd": 0.91875,
+      "without": "CCL 184",
+      "n_mismatched": 6
+    }
+  ],
+  "experience_n": [
+    {
+      "d_exp": -1,
+      "n": 35,
+      "pairs": 9,
+      "residents": 5,
+      "top_male": 28
+    },
+    {
+      "d_exp": 0,
+      "n": 86,
+      "pairs": 19,
+      "residents": 16,
+      "top_male": 25
+    },
+    {
+      "d_exp": 1,
+      "n": 39,
+      "pairs": 16,
+      "residents": 9,
+      "top_male": 18
+    }
+  ],
   "n_wl": 90,
   "n_wl_pairs": 25,
   "n_wl_res_won": 72,

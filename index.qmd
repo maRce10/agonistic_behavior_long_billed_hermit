@@ -26,7 +26,8 @@ Territorial males of the Long-billed Hermit, a lekking hummingbird, defend small
 
 - **No dear enemy effect** (Fig. 2). Residents treated neighbors and floaters alike, even though neighbors intruded about three times as often.
 - **Resident size matters** (Fig. 3b). Encounters with larger residents involved less display. Which male does the assessing (the resident himself, or the intruder sizing up the resident) could not be resolved.
-- **The relative condition of the two males had no clear effect** (Fig. 4). Only the resident's own size was related to display. Neither differences between the males nor how evenly matched they were clearly predicted how far an encounter escalated or who won.
+- **The relative condition of the two males had no clear effect** (Fig. 4). Only the resident's own size was clearly related to display. Neither differences between the males nor how evenly matched they were clearly predicted how far an encounter escalated or who won.
+- **Experience may matter, but the evidence is weak** (Fig. 4). In contests between neighbors, first-year residents tended to display more, yet their encounters with experienced neighbors tended to end in a chase less often.
 - **Contests escalate in steps** (Fig. 3a). Encounters with more display more often went on to a chase.
 - **Males are consistent** (Fig. 5). Residents differed consistently in how much they displayed toward neighbors.
 :::
