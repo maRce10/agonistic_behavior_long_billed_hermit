@@ -1,0 +1,20 @@
+---
+title: "Supplementary figures"
+number-sections: false
+---
+
+Supplementary figures of the manuscript, in order of citation. Full captions and the code that produces each figure are in the [statistical analysis](scripts/stats_v03_brms.qmd).
+
+![Fig. S1. Correlations among the morphological traits of the residents.](output/figures/web/FigS1_morphology_correlations.png)
+
+![Fig. S2. Each resident's behavior toward floaters and toward neighbors.](output/figures/web/FigS2_within_male.png)
+
+![Fig. S3. Neighbor and floater intrusion rates per resident (live sessions).](output/figures/web/FigS3_intrusion_rates.png)
+
+![Fig. S4. Probability of a chase ending by resident and intruder experience.](output/figures/web/FigS4_experience_chase.png)
+
+![Fig. S5. Mean display of each resident against bill-tip length (SUR 176 labelled).](output/figures/web/FigS5_tip_display.png)
+
+![Fig. S6. Display, duration and chase ending against distance to the lek center, by opponent class.](output/figures/web/FigS6_distance_by_class.png)
+
+![Fig. S7. Years territorial after 2013 against the 2013 interaction rate.](output/figures/web/FigS7_tenure.png)

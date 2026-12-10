@@ -51,6 +51,7 @@ Estimates, credible intervals, tables and figures are on the [website](https://m
     ├── .github/workflows/publish.yml   # renders & deploys the site to GitHub Pages on push
     ├── _quarto.yml                     # website config
     ├── index.qmd                       # landing page (summary of main results)
+    ├── supplementary.qmd               # supplementary figures page
     ├── qmd.css, fig_download.html      # styling / figure download buttons
     ├── _freeze/                        # cached chunk outputs used by the site build
     ├── scripts/
