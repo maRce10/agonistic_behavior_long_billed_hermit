@@ -3,7 +3,7 @@ project:
   output-dir: _site
   render:
     - index.qmd
-    - supplementary.qmd
+    - figures.qmd
     - scripts/stats_v03_brms.qmd
 
 website:
@@ -16,8 +16,8 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: supplementary.qmd
-        text: "Supplementary figures"
+      - href: figures.qmd
+        text: "Figures"
       - href: scripts/stats_v03_brms.qmd
         text: "Statistical analysis"
     right:
