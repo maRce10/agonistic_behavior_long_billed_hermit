@@ -21,24 +21,62 @@ Araya-Salas, M., Gonzalez, P., *et al.* (in preparation). Resident body size rat
 
 Territorial males of the Long-billed Hermit, a lekking hummingbird, defend small singing territories against two kinds of intruders: neighboring territory holders and non-territorial floaters. Under the *dear enemy* hypothesis, residents should be less aggressive toward familiar neighbors. We tested this with 277 natural agonistic encounters involving 25 color-banded males, and asked whether body size, weapon (bill-tip) length and territorial experience shape how encounters escalate.
 
-::: {.main-findings}
+:::::: {.main-findings .column-page}
 ## Main findings
 
-- **No dear enemy effect** (Fig. 2). Residents treated neighbors and floaters alike, even though neighbors intruded about three times as often.
-- **Resident size matters** (Fig. 3b). Encounters with larger residents involved less display. Which male does the assessing (the resident himself, or the intruder sizing up the resident) could not be resolved.
-- **The relative condition of the two males had no clear effect** (Fig. 4). Only the resident's own size was clearly related to display. Neither differences between the males nor how evenly matched they were clearly predicted how far an encounter escalated or who won.
-- **Experience may matter, but the evidence is weak** (Fig. 4). In contests between neighbors, first-year residents tended to display more, yet their encounters with experienced neighbors tended to end in a chase less often.
-- **Contests escalate in steps** (Fig. 3a). Encounters with more display more often went on to a chase.
-- **Males are consistent** (Fig. 5). Residents differed consistently in how much they displayed toward neighbors.
-:::
+::::: {.finding}
+:::: {.finding-text}
+**No dear enemy effect.** Residents treated neighbors and floaters alike, even though neighbors intruded about three times as often.
+::::
 
-![Fig. 2. Neighbors and floaters were treated alike: (a) display, duration and chases by opponent class; (b) estimated neighbor vs. floater ratio (1 = no difference).](output/figures/web/Fig2_neighbor_floater.png)
+:::: {.finding-fig}
+![Fig. 2. (a) Display, duration and chases by opponent class; (b) estimated neighbor vs. floater ratio (1 = no difference).](output/figures/web/Fig2_neighbor_floater.png)
+::::
+:::::
 
-![Fig. 3. (a) Encounters with more display more often ended in a chase; (b) larger residents were involved in encounters with less display.](output/figures/web/Fig3_display_chase_size.png)
+::::: {.finding}
+:::: {.finding-text}
+**Resident size matters.** Encounters with larger residents involved less display. Which male does the assessing (the resident himself, or the intruder sizing up the resident) could not be resolved.
+::::
 
-![Fig. 4. Effects of the resident's and the intruder's traits in contests between neighbors (1 = no effect). Only the resident's body size was credibly related to display (filled symbol).](output/figures/web/Fig4_assessment.png)
+:::: {.finding-fig}
+![Fig. 3b. Mean display in the encounters of each resident against his body size.](output/figures/web/Fig3b_size_display.png)
+::::
+:::::
 
-![Fig. 5. Consistency of individual residents (repeatability) toward floaters and toward neighbors. Display was repeatable toward neighbors.](output/figures/web/Fig5_repeatability.png)
+::::: {.finding}
+:::: {.finding-text}
+**The relative condition of the two males had no clear effect.** Only the resident's own size was clearly related to display. Neither differences between the males nor how evenly matched they were clearly predicted how far an encounter escalated or who won.
+
+**Experience may matter, but the evidence is weak.** In contests between neighbors, first-year residents tended to display more, yet their encounters with experienced neighbors tended to end in a chase less often.
+::::
+
+:::: {.finding-fig}
+![Fig. 4. Effects of the resident's and the intruder's traits in contests between neighbors (1 = no effect; filled symbol: credible effect).](output/figures/web/Fig4_assessment.png)
+::::
+:::::
+
+::::: {.finding}
+:::: {.finding-text}
+**Contests escalate in steps.** Encounters with more display more often went on to a chase.
+::::
+
+:::: {.finding-fig}
+![Fig. 3a. Probability that an encounter ended in a chase against the amount of display.](output/figures/web/Fig3a_display_chase.png)
+::::
+:::::
+
+::::: {.finding}
+:::: {.finding-text}
+**Males are consistent.** Residents differed consistently in how much they displayed toward neighbors.
+::::
+
+:::: {.finding-fig}
+![Fig. 5. Consistency of individual residents (repeatability) toward floaters and toward neighbors.](output/figures/web/Fig5_repeatability.png)
+::::
+:::::
+
+::::::
 
 Figures are numbered as in the manuscript; the rest are on the [Figures](figures.qmd) page.
 

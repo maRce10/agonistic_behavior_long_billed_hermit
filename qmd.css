@@ -143,3 +143,43 @@ a.orcid:hover {
     margin-top: 0;
     border-bottom: none;
 }
+
+/* each finding next to its graph; stacked on narrow screens */
+.finding {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 1.5em;
+    align-items: center;
+    padding: 1em 0;
+}
+
+.finding + .finding {
+    border-top: 1px solid skyblue;
+}
+
+.finding-text p:last-child, .finding-fig p, .finding-fig figure {
+    margin-bottom: 0;
+}
+
+.finding-fig img {
+    background-color: white;
+    border-radius: 4px;
+    padding: 6px;
+    width: 100%;
+}
+
+.main-findings .finding-fig figcaption {
+    color: #3b4a52;
+    font-size: 0.8em;
+    font-weight: 400;
+}
+
+.main-findings .fig-download {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .finding {
+        grid-template-columns: 1fr;
+    }
+}

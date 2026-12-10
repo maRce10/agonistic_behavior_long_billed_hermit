@@ -476,6 +476,9 @@ fig2b <- ggplot(pm, aes(size_z, display)) + geom_ribbon(data = nd2, aes(y = y, y
   geom_point(aes(size = n), shape = 21, fill = mako_pal(1, 0.45, 0.45), colour = "black", alpha = 0.8) +
   scale_size_area(max_size = 7) + labs(x = "Body size (PC1, z)", y = "Display elements per interaction", size = "Interactions", tag = "b") + theme_bw(base_size = 12)
 fig2 <- fig2a + fig2b; fig2; save_fig(fig2, "Fig3_display_chase_size", 9, 4)
+# single panels for the landing page
+ggsave(file.path(fig_dir, "web", "Fig3a_display_chase.png"), fig2a, width = 6, height = 3.6, dpi = 150)
+ggsave(file.path(fig_dir, "web", "Fig3b_size_display.png"), fig2b, width = 6, height = 3.6, dpi = 150)
 ```
 
 ## Sensitivity analyses {#sec-sensitivity}
